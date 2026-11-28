@@ -19,7 +19,7 @@ const INFO = {
       "Welcome to my portfolio. I am thrilled you’ve come to visit my showcase of work that I’ve compiled over the years, which includes a combination of school work and personal projects. Take a look and feel free to get in touch if you’d like to discuss potential opportunities to work together.",
   },
   about: {
-    title: "I’m Aryan. A Computer Science in Real-Time Interactive Simulation undergrad based in Singapore.",
+    title: "Comp Sci in Real Time Interactive Simulations Undergrad in Digipen Singapore",
     description:
       "I'm a Computer Science undergraduate with hands-on experience in game development, C/C++ software engineering, and live-service project management. I'm passionate about play as a uniting and uplifting experience, and excited to leverage technology to craft polished, player-first experiences that bring people together. I enjoy working across disciplines (art, design, and engineering) and building the tools that help teams ship on time. When I'm not Coding, I spend my time and money on 4 other C's: Concerts 🎟️, Cards 🎴, Climbs 🧗‍♂️, and Cats 😼",
   },
