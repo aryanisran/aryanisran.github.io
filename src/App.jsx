@@ -19,11 +19,23 @@ const INFO = {
       "Welcome to my portfolio. I am thrilled you’ve come to visit my showcase of work that I’ve compiled over the years, which includes a combination of school work and personal projects. Take a look and feel free to get in touch if you’d like to discuss potential opportunities to work together.",
   },
   about: {
-    title: "I’m Aryan. A Game Design and Development graduate based in Singapore. I am currently working on broadening my horizons to software as a whole.",
+    title: "I’m Aryan. A Computer Science in Real-Time Interactive Simulation undergrad based in Singapore.",
     description:
-      "As a passionate and motivated individual, I’m constantly striving to improve my techniques, expand my skillset and find new opportunities to grow. Each of my projects - both solo and collaborative - have provided this growth and allowed me to establish myself within this competitive industry. Please enjoy my portfolio, and feel free to get in touch with any questions.",
+      "I'm a Computer Science undergraduate with hands-on experience in game development, C/C++ software engineering, and live-service project management. I'm passionate about play as a uniting and uplifting experience, and excited to leverage technology to craft polished, player-first experiences that bring people together. I enjoy working across disciplines (art, design, and engineering) and building the tools that help teams ship on time. When I'm not Coding, I spend my time and money on 4 other C's: Concerts 🎟️, Cards 🎴, Climbs 🧗‍♂️, and Cats 😼",
   },
   projects: [
+    {
+      title: "Beat Em Up!",
+      description: "A story-driven rhythm-action game blending fast-paced combat with music-driven gameplay, where battles, movement, and strikes are synchronized to the beat of the soundtrack. Built for GAM250 with a team of 8 (Team DonutDisturb), where I served as Programmer and Graphics Champion.",
+      linkText: "View Project",
+      link: "https://youtu.be/x6wfN5bpa0w",
+    },
+    {
+      title: "Unstable Rocket",
+      description: "A WebGL game developed as a submission for Ludum Dare 49 with the theme of Unstable. Developed in a team of 2 within 48 hours with Unity and C#. Art assets created by me in Blender.",
+      linkText: "View Project",
+      link: "https://github.com/aryanisran/LD49",
+    },
     {
       title: "Takopaki VR",
       description: "A VR game where you prepare and serve food made as my Final Year Project in Singapore Polytechnic. I was an Assistant Programmer with a team of 6 that worked on this over the course of 6 months. Developed in Unity with C# scripts.",
