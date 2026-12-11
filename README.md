@@ -2,7 +2,7 @@
 
 # Aryan's Portfolio
 
-**Personal developer portfolio built with React, Vite, and an interactive Three.js 3D background.**
+**Personal game & software developer portfolio built with React, Vite, and a hover-reactive Three.js 3D showcase.**
 
 [![React](https://img.shields.io/badge/React-19-61DAFB?style=flat-square&logo=react&logoColor=black)](https://react.dev/)
 [![Three.js](https://img.shields.io/badge/3D-Three.js-000000?style=flat-square&logo=threedotjs&logoColor=white)](https://threejs.org/)
@@ -15,7 +15,7 @@
 
 ## Overview
 
-My personal portfolio website showcasing industry experience and game development projects.
+My personal portfolio website showcasing games, graphics work, and interactive prototypes through visual media previews and a live reactive 3D stage.
 
 - **Live Site:** [https://aryanisran.github.io](https://aryanisran.github.io)
 
@@ -23,8 +23,9 @@ My personal portfolio website showcasing industry experience and game developmen
 
 ## Features
 
-- **Interactive 3D Background:** Full-screen Three.js scene featuring a starfield and a floating wireframe icosahedron with auto-orbit controls, built with `@react-three/fiber` and `@react-three/drei`.
-- **Glassmorphic Dark UI:** Sticky top navigation (`Home`, `Experience`, `Projects`) and translucent cards layered over the 3D canvas.
+- **Hover & Scroll-Reactive 3D Stage:** Full-screen Three.js scene (`@react-three/fiber` + `@react-three/drei`) that smoothly swaps 3D centerpieces and shifts lighting/particles as you hover cards on desktop or scroll through works on mobile—powered by real `.fbx` models (`rocket.fbx`, `takoyaki.fbx`), composite GBA hardware scenes, and custom procedural sculptures.
+- **Visual Media Showcase:** Featured spotlight card + responsive 16:9 media grid with hover/scroll-activated video or animated image previews, YouTube thumbnail integration, and bespoke kinetic artwork fallbacks.
+- **Project Detail Modal:** Clicking any project opens a modal with embedded YouTube gameplay/trailers or local HD video, key contributions, tech tags, and direct project links.
 - **Automated Deployment:** Builds and deploys to GitHub Pages via GitHub Actions on every push to `main`.
 
 ---
@@ -32,10 +33,21 @@ My personal portfolio website showcasing industry experience and game developmen
 ## Tech Stack
 
 - **Framework:** React 19, Vite 8
-- **3D Graphics:** Three.js, `@react-three/fiber`, `@react-three/drei`
+- **3D Graphics:** Three.js (`FBXLoader`), `@react-three/fiber`, `@react-three/drei`
 - **Styling:** CSS
 - **Linting:** Oxlint
 - **Hosting & CI/CD:** GitHub Pages & GitHub Actions
+
+---
+
+## Adding Media Clips & FBX Models
+
+All project entries live in [`src/data/portfolio.js`](src/data/portfolio.js).
+
+- **Gameplay Clips / Animated Thumbnails (`public/media/`):**
+  Drop `.mp4`, `.webm`, `.webp`, `.gif`, or `.png`/`.jpg` files into `public/media/` and set `media.video`, `media.animatedImage`, or `media.poster` on any project (for example, `video: '/media/beat-em-up.mp4'`). Videos automatically play on hover/scroll-focus and pause when idle.
+- **3D FBX Models (`public/models/`):**
+  Drop `.fbx` models (and optional diffuse texture maps) into `public/models/` and set `model3d: { type: 'fbx', src: '/models/your-model.fbx', textureMap: '/models/your-texture.png', materialMode: 'lit' }` (`'lit'`, `'hologram'`, or `'wireframe'`). `FbxModel` automatically centers and normalizes model scale.
 
 ---
 
@@ -69,8 +81,6 @@ npm run dev
 
 Pushing to the `main` branch (or running the workflow manually via `workflow_dispatch`) triggers [`.github/workflows/deploy.yml`](.github/workflows/deploy.yml), which installs dependencies, runs `npm run build`, uploads `./dist` as a Pages artifact, and deploys it to GitHub Pages.
 
-In the repository's **Settings → Pages → Build and deployment**, ensure **Source** is set to **GitHub Actions**.
-
 ---
 
 ## Project Structure
@@ -78,15 +88,31 @@ In the repository's **Settings → Pages → Build and deployment**, ensure **So
 ```text
 aryanisran.github.io/
 ├── .github/workflows/
-│   └── deploy.yml      # GitHub Actions workflow for GitHub Pages
-├── public/             # Static assets (logo, experience logos, favicon)
+│   └── deploy.yml                  # GitHub Actions workflow for GitHub Pages
+├── public/
+│   ├── media/                      # Project posters, clips, and animated thumbnails
+│   ├── models/                     # Drop-in .fbx 3D models and textures
+│   ├── favicon.ico / favicon.svg
+│   └── logo.png
 ├── src/
-│   ├── App.jsx         # Portfolio data, 3D scene, and page sections
-│   ├── index.css       # Global styles and glassmorphic layout
-│   └── main.jsx        # React entry point
-├── index.html          # HTML template
-├── LICENSE             # MIT License
-└── vite.config.js      # Vite configuration
+│   ├── components/
+│   │   ├── FbxModel.jsx            # Auto-normalized FBX loader + texture remapper
+│   │   ├── FeaturedProject.jsx     # Top spotlight showcase card
+│   │   ├── ProceduralModels.jsx    # GBA mesh, VoxelSnake, and procedural sculptures
+│   │   ├── ProjectCard.jsx         # Media-first grid card
+│   │   ├── ProjectMedia.jsx        # 16:9 video / animated image / kinetic backdrop
+│   │   ├── ProjectModal.jsx        # Detail modal with YouTube/video embed
+│   │   └── Scene3D.jsx             # Hover/scroll-reactive R3F background canvas
+│   ├── data/
+│   │   └── portfolio.js            # Personal info and structured project showcase data
+│   ├── hooks/
+│   │   └── useMobileScrollFocus.js # Touch-device IntersectionObserver scroll activation
+│   ├── App.jsx                     # Main layout, state orchestration, and HUD
+│   ├── index.css                   # Glassmorphic dark UI and kinetic styles
+│   └── main.jsx                    # React entry point
+├── index.html
+├── LICENSE
+└── vite.config.js
 ```
 
 ---
