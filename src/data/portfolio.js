@@ -1,0 +1,358 @@
+export const PORTFOLIO_INFO = {
+  main: {
+    title: "Aryan's Portfolio",
+    name: 'Aryan bin Mohamed Isran',
+    email: 'aryanisran@gmail.com',
+  },
+  socials: {
+    github: 'https://github.com/aryanisran',
+    linkedin: 'https://www.linkedin.com/in/aryanisran/',
+  },
+  homepage: {
+    title: 'Software Developer',
+    description:
+      "Welcome to my portfolio. I am thrilled you've come to visit my showcase of work that I've compiled over the years, which includes a combination of school work and personal projects. Take a look and feel free to get in touch if you'd like to discuss potential opportunities to work together.",
+  },
+  about: {
+    title: 'Comp Sci in Real Time Interactive Simulations Undergrad in Digipen Singapore',
+    description:
+      "I'm a Computer Science undergraduate at SIT-DigiPen Singapore specializing in Real-Time Interactive Simulation. I build custom 3D graphics engines, shaders, and simulation systems in C++ (Vulkan, OpenGL, Slang/GLSL) and Unity/C# — currently collaborating on a Vulkan + Slang 3D engine rendering at 144 FPS, after shipping a cross-platform OpenGL rhythm-action fighter. Seeking Software Engineering or Game Development internships starting May 2027. When I'm not coding, I spend my time and money on 4 other C's: Concerts 🎟️, Cards 🎴, Climbs 🧗‍♂️, and Cats 😼",
+  },
+};
+
+export const PROJECTS = [
+  {
+    id: 'beat-em-up',
+    featured: true,
+    title: 'Beat Em Up!',
+    role: 'Programmer & Graphics Champion',
+    team: 'Team of 8 · GAM250',
+    accentColor: '#ff4d8d',
+    tagline:
+      'Story-driven rhythm-action brawler where combat, movement, and visual impact lock to the soundtrack.',
+    description:
+      'A story-driven rhythm-action game blending fast-paced combat with music-driven gameplay, where battles, movement, and strikes are synchronized to the beat of the soundtrack. Built for GAM250 with a team of 8 (Team DonutDisturb), where I served as Programmer and Graphics Champion.',
+    highlights: [
+      'Built the custom cross-platform OpenGL/GLSL rendering stack: sprite, GUI, line, and video shaders, framebuffers, camera and GUI systems, FreeType font rendering, and MPEG video playback.',
+      'Architected the 2D animation runtime and in-editor art pipeline tools (Spritesheet Editor, Animator/State-Machine Editor, Animation Sequencer, Asset Browser, and Build Size Analyzer).',
+      'Collaborated across art, audio, design, and engineering inside an 8-person DigiPen team.',
+    ],
+    tags: ['C++', 'OpenGL', 'GLSL', 'C#', 'CMake'],
+    media: {
+      video: null, // Drop in '/media/beat-em-up.mp4' or '.webm'
+      animatedImage: null, // Or '/media/beat-em-up.webp' / '.gif'
+      poster: '/media/beat-em-up-poster.png',
+      youtubePlaylistId: 'PLFAdPNoei8MU',
+      fallbackTheme: 'rhythm',
+    },
+    model3d: {
+      type: 'procedural',
+      procedural: 'beat-core',
+    },
+    links: [
+      {
+        label: 'Watch Playlist',
+        url: 'https://youtu.be/playlist?list=PLFAdPNoei8MU',
+        type: 'video',
+      },
+    ],
+  },
+  {
+    id: 'seam-carving',
+    title: 'Content-Aware Seam Carving',
+    role: 'Algorithms & Systems Programmer',
+    team: 'Team of 5 · C++17 & Web',
+    accentColor: '#14b8a6',
+    tagline:
+      'C++17 content-aware image resizing engine comparing Dynamic Programming, Greedy, and Graph Cut solvers with a live web visualizer.',
+    description:
+      'A modular C++17 content-aware image resizing suite implementing Dynamic Programming, Greedy, and Graph Cut (Min-Cut / Max-Flow via Dinic and Edmonds-Karp) seam-finding algorithms, paired with empirical benchmarks and an interactive step-by-step web visualizer.',
+    highlights: [
+      'Built the C++17 core image resizing engine and Graph Cut (Min-Cut / Max-Flow) seam solver using Dinic and Edmonds-Karp algorithms with embedded stb_image I/O.',
+      'Optimized graph data structures and max-flow traversal for lower memory overhead and faster runtime, adding CLI timing and benchmarking harnesses.',
+      'Implemented the dual-gradient energy map, C++ unit test suite (test_graph_cut), and Makefile build setup for self-contained compilation.',
+    ],
+    tags: ['C++17', 'Algorithms', 'Graph Cut', 'Image Processing'],
+    media: {
+      video: null,
+      animatedImage: '/media/seam-carving.gif',
+      poster: '/media/seam-carving-poster.png',
+      fallbackTheme: 'rhythm',
+    },
+    model3d: {
+      type: 'procedural',
+      procedural: 'seam-grid',
+    },
+    links: [
+      {
+        label: 'Live Visualizer',
+        url: 'https://aryanisran.github.io/Seam-Carving/',
+        type: 'play',
+      },
+      {
+        label: 'View Source',
+        url: 'https://github.com/aryanisran/Seam-Carving',
+        type: 'github',
+      },
+    ],
+  },
+  {
+    id: 'tft-match-notes',
+    title: 'TFT Match Notes',
+    role: 'Solo Developer',
+    team: 'Personal Tool',
+    accentColor: '#f59e0b',
+    tagline:
+      'Python CLI pipeline that syncs Teamfight Tactics matches from the Riot Games API into structured Notion review pages.',
+    description:
+      'An automated Python workflow that pulls recent Teamfight Tactics match history from the Riot Games API, enriches internal IDs into readable unit, trait, item, and augment names via CommunityDragon, and creates structured Notion database pages for post-game review.',
+    highlights: [
+      'Built a Python CLI pipeline pulling Teamfight Tactics match history from the Riot Games API with regional routing and match deduplication.',
+      'Enriched internal unit, trait, item, and augment IDs into readable names via cached CommunityDragon datasets with automated patch and set parsing.',
+      'Implemented schema-adaptive Notion API database syncing with automated pytest coverage.',
+    ],
+    tags: ['Python', 'Riot API', 'Notion API', 'CLI'],
+    media: {
+      video: null,
+      animatedImage: null,
+      poster: '/media/tft-match-notes-poster.png',
+      fallbackTheme: 'vr',
+    },
+    model3d: {
+      type: 'procedural',
+      procedural: 'hex-board',
+    },
+    links: [
+      {
+        label: 'View Source',
+        url: 'https://github.com/aryanisran/tft-match-notes',
+        type: 'github',
+      },
+    ],
+  },
+  {
+    id: 'takopaki-vr',
+    title: 'Takopaki VR',
+    role: 'Assistant Programmer',
+    team: 'Team of 8 · Final Year Project (6 mo)',
+    accentColor: '#ffb347',
+    tagline:
+      'Tactile VR street-food cooking simulator where you grill, sauce, and serve takoyaki under pressure.',
+    description:
+      'A VR game where you prepare and serve food made as my Final Year Project in Singapore Polytechnic. I was an Assistant Programmer with a team of 6 that worked on this over the course of 6 months. Developed in Unity with C# scripts.',
+    highlights: [
+      'Built VR interaction mechanics for cooking, saucing, and serving customers in Unity.',
+      'Supported multi-stage order progression and physics-based prop handling.',
+      'Delivered a 6-month Final Year Project showcase in Singapore Polytechnic.',
+    ],
+    tags: ['Unity', 'C#', 'VR', 'Oculus / XR'],
+    media: {
+      video: null,
+      animatedImage: null,
+      poster: '/media/takopaki-vr-poster.png',
+      youtubePlaylistId: 'PLCzr9dnZgRXKWQ97qU5MoTBd5-ZFM0Iuj',
+      fallbackTheme: 'vr',
+    },
+    model3d: {
+      type: 'fbx-takoyaki',
+      src: '/models/takoyaki.fbx',
+      textureMap: '/models/takoyaki-diffuse.png',
+      materialMode: 'lit',
+      scale: 1,
+    },
+    links: [
+      {
+        label: 'Watch Playlist',
+        url: 'https://youtube.com/playlist?list=PLCzr9dnZgRXKWQ97qU5MoTBd5-ZFM0Iuj',
+        type: 'video',
+      },
+    ],
+  },
+  {
+    id: 'unstable-rocket',
+    title: 'Unstable Rocket',
+    role: 'Programmer & 3D Artist',
+    team: 'Team of 2 · Ludum Dare 49 (72h)',
+    accentColor: '#ff8c42',
+    tagline:
+      '72-hour WebGL arcade challenge built around volatile rocket physics and custom Blender 3D models.',
+    description:
+      'A WebGL game developed as a submission for Ludum Dare 49 with the theme of Unstable. Developed in a team of 2 within 72 hours with Unity and C#. Art assets created by me in Blender.',
+    highlights: [
+      'Modeled various 3D art assets from scratch in Blender for WebGL export.',
+      'Implemented erratic thrust, bounce, and power-up gameplay loops in Unity C#.',
+      'Shipped a complete playable WebGL jam entry in 72 hours as a two-person team.',
+    ],
+    tags: ['Unity', 'C#', 'Blender', 'WebGL'],
+    media: {
+      video: null,
+      animatedImage: '/media/unstable-rocket.gif',
+      poster: '/media/unstable-rocket-poster.png',
+      fallbackTheme: 'rocket',
+    },
+    model3d: {
+      type: 'fbx',
+      src: '/models/rocket.fbx',
+      enemySrc: '/models/enemy.fbx',
+      materialMode: 'lit',
+      scale: 1.05,
+      rotation: [0.15, 0, -0.22],
+      animation: 'wobble',
+    },
+    links: [
+      {
+        label: 'View Source',
+        url: 'https://github.com/aryanisran/LD49',
+        type: 'github',
+      },
+    ],
+  },
+  {
+    id: 'unstable-rocket-advance',
+    title: 'Unstable Rocket Advance',
+    role: 'Solo Developer',
+    team: 'Personal Exploration',
+    accentColor: '#a855f7',
+    tagline:
+      'Reimagining Unstable Rocket natively for Game Boy Advance hardware using C++ and Butano.',
+    description:
+      'A GBA game made as an exploration to learn C++ and the Butano engine.',
+    highlights: [
+      'Ported core arcade rocket concepts to Game Boy Advance constraints in C++.',
+      'Learned fixed-point math, sprite/tile management, and hardware-friendly loops with Butano.',
+      'Adapted desktop jam mechanics to handheld controls and memory limits.',
+    ],
+    tags: ['C++', 'Butano', 'GBA', 'Hardware'],
+    media: {
+      video: null,
+      animatedImage: '/media/unstable-rocket-advance.gif',
+      poster: '/media/unstable-rocket-advance-poster.png',
+      fallbackTheme: 'gba-rocket',
+    },
+    model3d: {
+      type: 'composite-gba-rocket',
+      src: '/models/rocket.fbx',
+      materialMode: 'lit',
+      scale: 1,
+    },
+    links: [
+      {
+        label: 'View Source',
+        url: 'https://github.com/aryanisran/unstable-rocket-advance',
+        type: 'github',
+      },
+    ],
+  },
+  {
+    id: 'weedwhacker',
+    title: 'WeedWhacker',
+    role: 'Solo Developer & Artist',
+    team: 'GMTK Game Jam 2020 (48h)',
+    accentColor: '#4ade80',
+    tagline:
+      '48-hour solo jam game where spinning blades spiral "Out of Control" across stylized turf.',
+    description:
+      'A WebGL game developed as a submission for the GMTK Game Jam 2020 with the theme of Out of Control. Developed by myself within 48 hours with Unity and C#, art assets created with Adobe Illustrator.',
+    highlights: [
+      'Designed, programmed, and illustrated all 2D vector art assets solo in 48 hours.',
+      'Built momentum-driven blade physics tailored to the "Out of Control" jam theme.',
+      'Published playable WebGL build directly on Itch.io.',
+    ],
+    tags: ['Unity', 'C#', 'WebGL', 'Illustrator'],
+    media: {
+      video: null,
+      animatedImage: '/media/weedwhacker.gif',
+      poster: '/media/weedwhacker-poster.png',
+      fallbackTheme: 'jam-blade',
+    },
+    model3d: {
+      type: 'procedural',
+      procedural: 'sawblade',
+    },
+    links: [
+      {
+        label: 'Play on Itch.io',
+        url: 'https://asdeph.itch.io/weedwhacker',
+        type: 'play',
+      },
+      {
+        label: 'View Source',
+        url: 'https://github.com/aryanisran/GMTK-Jam-2020',
+        type: 'github',
+      },
+    ],
+  },
+  {
+    id: 'snake-gba',
+    title: 'Snake GBA',
+    role: 'Solo Developer',
+    team: 'Personal Exploration',
+    accentColor: '#22d3ee',
+    tagline:
+      'Bare-metal C implementation of classic Snake running on Game Boy Advance via TONC.',
+    description:
+      'A simple snake game developed for the GBA as an exploration to learn C and the TONC library.',
+    highlights: [
+      'Wrote low-level C gameplay and rendering routines using the TONC GBA library.',
+      'Worked directly with GBA display registers, tilemaps, and input polling.',
+      'Shipped a playable ROM on Itch.io.',
+    ],
+    tags: ['C', 'TONC', 'GBA', 'Low-Level'],
+    media: {
+      video: null,
+      animatedImage: '/media/snake-gba.gif',
+      poster: '/media/snake-gba-poster.png',
+      fallbackTheme: 'gba-snake',
+    },
+    model3d: {
+      type: 'composite-gba-snake',
+    },
+    links: [
+      {
+        label: 'Play on Itch.io',
+        url: 'https://asdeph.itch.io/snake-gba',
+        type: 'play',
+      },
+      {
+        label: 'View Source',
+        url: 'https://github.com/aryanisran/snakegba',
+        type: 'github',
+      },
+    ],
+  },
+  {
+    id: 'demolition',
+    title: 'Demolition',
+    role: 'Gameplay & Network Programmer',
+    team: 'Team of 2 · 1-Week Module',
+    accentColor: '#f43f5e',
+    tagline:
+      'Fast-paced Windows online multiplayer brawler built in a week with Unity and Photon.',
+    description:
+      'A Windows Online Multiplayer game created by a partner and me within a week as a submission for Game Programming module in Singapore Polytechnic. Developed with Unity and Photon.',
+    highlights: [
+      'Integrated Photon networking for synchronized real-time multiplayer matches.',
+      'Implemented room matchmaking, player state replication, and combat physics.',
+      'Completed end-to-end multiplayer prototype in just 7 days.',
+    ],
+    tags: ['Unity', 'C#', 'Photon', 'Multiplayer'],
+    media: {
+      video: null,
+      animatedImage: null,
+      poster: null,
+      youtubeId: 'autDmr-LPg0',
+      fallbackTheme: 'demolition',
+    },
+    model3d: {
+      type: 'procedural',
+      procedural: 'wrecking-sphere',
+    },
+    links: [
+      {
+        label: 'Watch Gameplay',
+        url: 'https://youtu.be/autDmr-LPg0',
+        type: 'video',
+      },
+    ],
+  },
+];
