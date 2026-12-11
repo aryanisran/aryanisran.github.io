@@ -1,0 +1,336 @@
+import { useEffect, useMemo, useRef } from 'react';
+import { Canvas, useFrame } from '@react-three/fiber';
+import { AdaptiveDpr, Float, OrbitControls, Sparkles, Stars } from '@react-three/drei';
+import * as THREE from 'three';
+import { FbxModel } from './FbxModel';
+import { GbaConsoleMesh, ProceduralModel, VoxelSnake } from './ProceduralModels';
+
+function RocketStage({ model3d, accentColor }) {
+  const rocketGroupRef = useRef();
+  const thrusterRef = useRef();
+  const enemyOrbitRef = useRef();
+
+  useFrame((state, delta) => {
+    const t = state.clock.elapsedTime;
+    if (rocketGroupRef.current) {
+      rocketGroupRef.current.rotation.y += delta * 0.55;
+      rocketGroupRef.current.rotation.z =
+        (model3d.rotation?.[2] ?? -0.22) + Math.sin(t * 2.8) * 0.08;
+      rocketGroupRef.current.rotation.x =
+        (model3d.rotation?.[0] ?? 0.15) + Math.cos(t * 2.1) * 0.06;
+    }
+    if (thrusterRef.current) {
+      const flicker = 1 + Math.sin(t * 14) * 0.12;
+      thrusterRef.current.scale.setScalar(flicker);
+    }
+    if (enemyOrbitRef.current) {
+      const angle = t * 0.85;
+      enemyOrbitRef.current.position.set(
+        Math.cos(angle) * 2.35,
+        Math.sin(t * 1.6) * 0.55 + 0.15,
+        Math.sin(angle) * 2.35,
+      );
+      enemyOrbitRef.current.rotation.y = -angle + Math.PI / 2;
+      enemyOrbitRef.current.rotation.z = Math.sin(t * 2.4) * 0.12;
+    }
+  });
+
+  return (
+    <group>
+      <group ref={rocketGroupRef}>
+        <FbxModel
+          src={model3d.src}
+          materialMode={model3d.materialMode || 'lit'}
+          scale={model3d.scale || 1.05}
+          targetSize={3.6}
+          accentColor={accentColor}
+          fallback={<ProceduralModel variant="idle" accentColor={accentColor} />}
+        />
+        <mesh ref={thrusterRef} position={[0, -1.75, 0]} rotation={[Math.PI / 2, 0, 0]}>
+          <torusGeometry args={[0.55, 0.045, 12, 32]} />
+          <meshStandardMaterial
+            color={accentColor}
+            emissive={accentColor}
+            emissiveIntensity={1.6}
+          />
+        </mesh>
+      </group>
+
+      {model3d.enemySrc && (
+        <group ref={enemyOrbitRef}>
+          <FbxModel
+            src={model3d.enemySrc}
+            materialMode="lit"
+            targetSize={1.85}
+            accentColor="#ef4444"
+            fallback={null}
+          />
+        </group>
+      )}
+    </group>
+  );
+}
+
+function TakopakiStage({ model3d, accentColor }) {
+  const groupRef = useRef();
+  const orbitARef = useRef();
+  const orbitBRef = useRef();
+
+  useFrame((state, delta) => {
+    const t = state.clock.elapsedTime;
+    if (groupRef.current) {
+      groupRef.current.rotation.y += delta * 0.35;
+    }
+    if (orbitARef.current) {
+      orbitARef.current.position.set(
+        Math.cos(t * 0.9) * 2.05,
+        Math.sin(t * 1.4) * 0.55,
+        Math.sin(t * 0.9) * 2.05,
+      );
+      orbitARef.current.rotation.y += delta * 0.9;
+      orbitARef.current.rotation.x += delta * 0.45;
+    }
+    if (orbitBRef.current) {
+      orbitBRef.current.position.set(
+        Math.cos(t * 0.9 + Math.PI) * 2.15,
+        Math.cos(t * 1.2) * 0.65,
+        Math.sin(t * 0.9 + Math.PI) * 2.15,
+      );
+      orbitBRef.current.rotation.y -= delta * 0.8;
+      orbitBRef.current.rotation.z += delta * 0.4;
+    }
+  });
+
+  const fallback = <ProceduralModel variant="idle" accentColor={accentColor} />;
+
+  return (
+    <group ref={groupRef}>
+      <FbxModel
+        src={model3d.src}
+        textureMap={model3d.textureMap}
+        materialMode={model3d.materialMode || 'lit'}
+        targetSize={2.6}
+        scale={model3d.scale || 1}
+        accentColor={accentColor}
+        fallback={fallback}
+      />
+      <group ref={orbitARef}>
+        <FbxModel
+          src={model3d.src}
+          textureMap={model3d.textureMap}
+          materialMode={model3d.materialMode || 'lit'}
+          targetSize={0.95}
+          accentColor={accentColor}
+          fallback={null}
+        />
+      </group>
+      <group ref={orbitBRef}>
+        <FbxModel
+          src={model3d.src}
+          textureMap={model3d.textureMap}
+          materialMode={model3d.materialMode || 'lit'}
+          targetSize={0.8}
+          accentColor={accentColor}
+          fallback={null}
+        />
+      </group>
+      <mesh rotation={[Math.PI / 2.6, 0.25, 0]}>
+        <torusGeometry args={[2.35, 0.025, 12, 64]} />
+        <meshStandardMaterial
+          color="#00e5ff"
+          emissive="#00e5ff"
+          emissiveIntensity={0.85}
+          transparent
+          opacity={0.55}
+        />
+      </mesh>
+    </group>
+  );
+}
+
+function GbaRocketStage({ model3d, accentColor }) {
+  const stageRef = useRef();
+  const rocketRef = useRef();
+
+  useFrame((state, delta) => {
+    const t = state.clock.elapsedTime;
+    if (stageRef.current) {
+      stageRef.current.rotation.y = Math.sin(t * 0.55) * 0.22;
+    }
+    if (rocketRef.current) {
+      rocketRef.current.position.y = 0.3 + Math.sin(t * 2.3) * 0.14;
+      rocketRef.current.rotation.y += delta * 0.75;
+    }
+  });
+
+  return (
+    <group ref={stageRef}>
+      <GbaConsoleMesh
+        accentColor={accentColor}
+        position={[0, -0.15, -0.55]}
+        rotation={[0.12, -0.18, 0]}
+        scale={1.15}
+      />
+      <group ref={rocketRef} position={[0.1, 0.3, 0.95]} rotation={[0.2, 0.3, -0.35]}>
+        <FbxModel
+          src={model3d.src}
+          materialMode={model3d.materialMode || 'lit'}
+          targetSize={2.05}
+          scale={model3d.scale || 1}
+          accentColor={accentColor}
+          fallback={null}
+        />
+      </group>
+    </group>
+  );
+}
+
+function GbaSnakeStage({ accentColor }) {
+  const stageRef = useRef();
+
+  useFrame((state) => {
+    const t = state.clock.elapsedTime;
+    if (stageRef.current) {
+      stageRef.current.rotation.y = Math.sin(t * 0.5) * 0.22;
+    }
+  });
+
+  return (
+    <group ref={stageRef}>
+      <GbaConsoleMesh
+        accentColor={accentColor}
+        position={[0, -0.15, -0.55]}
+        rotation={[0.12, 0.16, 0]}
+        scale={1.15}
+      />
+      <VoxelSnake accentColor={accentColor} position={[0, 0.05, 0.75]} />
+    </group>
+  );
+}
+
+function StageContent({ activeProject }) {
+  const transitionRef = useRef();
+  const currentScaleRef = useRef(0.35);
+
+  const activeKey = activeProject?.id ?? 'idle';
+  const accentColor = activeProject?.accentColor ?? '#4facfe';
+
+  useEffect(() => {
+    currentScaleRef.current = 0.35;
+    if (transitionRef.current) {
+      transitionRef.current.scale.setScalar(0.35);
+    }
+  }, [activeKey]);
+
+  useFrame((_, delta) => {
+    currentScaleRef.current = THREE.MathUtils.damp(currentScaleRef.current, 1, 7.5, delta);
+    if (transitionRef.current) {
+      transitionRef.current.scale.setScalar(currentScaleRef.current);
+    }
+  });
+
+  const model3d = activeProject?.model3d;
+
+  let content = <ProceduralModel variant="idle" accentColor={accentColor} />;
+
+  if (model3d) {
+    switch (model3d.type) {
+      case 'fbx':
+        content = <RocketStage model3d={model3d} accentColor={accentColor} />;
+        break;
+      case 'fbx-takoyaki':
+        content = <TakopakiStage model3d={model3d} accentColor={accentColor} />;
+        break;
+      case 'composite-gba-rocket':
+        content = <GbaRocketStage model3d={model3d} accentColor={accentColor} />;
+        break;
+      case 'composite-gba-snake':
+        content = <GbaSnakeStage accentColor={accentColor} />;
+        break;
+      case 'procedural':
+      default:
+        content = (
+          <ProceduralModel
+            variant={model3d.procedural || 'idle'}
+            accentColor={accentColor}
+          />
+        );
+        break;
+    }
+  }
+
+  return (
+    <Float speed={1.8} rotationIntensity={0.35} floatIntensity={0.85}>
+      <group ref={transitionRef}>{content}</group>
+    </Float>
+  );
+}
+
+function DynamicLighting({ accentColor }) {
+  const accentLightRef = useRef();
+  const rimLightRef = useRef();
+  const targetColor = useMemo(() => new THREE.Color(accentColor), [accentColor]);
+
+  useFrame((_, delta) => {
+    const step = Math.min(1, delta * 4.5);
+    if (accentLightRef.current) {
+      accentLightRef.current.color.lerp(targetColor, step);
+    }
+    if (rimLightRef.current) {
+      rimLightRef.current.color.lerp(targetColor, step);
+    }
+  });
+
+  return (
+    <>
+      <ambientLight intensity={0.6} />
+      <hemisphereLight args={['#dbeafe', '#050816', 0.55]} />
+      <directionalLight position={[8, 10, 6]} intensity={1.4} color="#ffffff" />
+      <directionalLight
+        ref={rimLightRef}
+        position={[-7, -5, -4]}
+        intensity={1.15}
+        color={accentColor}
+      />
+      <pointLight
+        ref={accentLightRef}
+        position={[3, 2, 5]}
+        intensity={2.2}
+        distance={18}
+        color={accentColor}
+      />
+    </>
+  );
+}
+
+export function Scene3D({ activeProject }) {
+  const accentColor = activeProject?.accentColor ?? '#4facfe';
+
+  return (
+    <div className="canvas-container" aria-hidden="true">
+      <Canvas dpr={[1, 2]} camera={{ position: [0, 0, 8], fov: 45 }}>
+        <AdaptiveDpr pixelated />
+        <DynamicLighting accentColor={accentColor} />
+        <Stars
+          radius={100}
+          depth={50}
+          count={2600}
+          factor={4}
+          saturation={0}
+          fade
+          speed={0.45}
+        />
+        <Sparkles
+          count={45}
+          scale={[12, 8, 8]}
+          size={2.2}
+          speed={0.35}
+          opacity={0.45}
+          color={accentColor}
+        />
+        <StageContent activeProject={activeProject} />
+        <OrbitControls enableZoom={false} enablePan={false} autoRotate autoRotateSpeed={0.3} />
+      </Canvas>
+    </div>
+  );
+}
