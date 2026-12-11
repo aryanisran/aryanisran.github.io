@@ -139,7 +139,7 @@ export const PROJECTS = [
     tagline:
       'Tactile VR street-food cooking simulator where you grill, sauce, and serve takoyaki under pressure.',
     description:
-      'A VR game where you prepare and serve food made as my Final Year Project in Singapore Polytechnic. I was an Assistant Programmer with a team of 6 that worked on this over the course of 6 months. Developed in Unity with C# scripts.',
+      'A VR game where you prepare and serve food made as my Final Year Project in Singapore Polytechnic. I was an Assistant Programmer with a team of 8 that worked on this over the course of 6 months. Developed in Unity with C# scripts.',
     highlights: [
       'Built VR interaction mechanics for cooking, saucing, and serving customers in Unity.',
       'Supported multi-stage order progression and physics-based prop handling.',
