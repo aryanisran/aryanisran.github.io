@@ -1,120 +1,9 @@
 import { useRef } from 'react';
 import { useFrame } from '@react-three/fiber';
 
-export function GbaConsoleMesh({
-  accentColor = '#22d3ee',
-  position = [0, 0, 0],
-  rotation = [0, 0, 0],
-  scale = 1,
-}) {
-  return (
-    <group position={position} rotation={rotation} scale={scale}>
-      {/* Main GBA wide body */}
-      <mesh>
-        <boxGeometry args={[3.2, 1.75, 0.36]} />
-        <meshStandardMaterial
-          color="#1e1b4b"
-          emissive={accentColor}
-          emissiveIntensity={0.12}
-          roughness={0.38}
-          metalness={0.28}
-        />
-      </mesh>
-
-      {/* Subtle wireframe outer edge */}
-      <mesh scale={[1.006, 1.008, 1.02]}>
-        <boxGeometry args={[3.2, 1.75, 0.36]} />
-        <meshStandardMaterial
-          color={accentColor}
-          emissive={accentColor}
-          emissiveIntensity={0.55}
-          wireframe
-          transparent
-          opacity={0.35}
-        />
-      </mesh>
-
-      {/* L & R shoulder triggers */}
-      <mesh position={[-1.18, 0.89, 0]}>
-        <boxGeometry args={[0.76, 0.12, 0.28]} />
-        <meshStandardMaterial color="#312e81" roughness={0.4} metalness={0.4} />
-      </mesh>
-      <mesh position={[1.18, 0.89, 0]}>
-        <boxGeometry args={[0.76, 0.12, 0.28]} />
-        <meshStandardMaterial color="#312e81" roughness={0.4} metalness={0.4} />
-      </mesh>
-
-      {/* Screen bezel */}
-      <mesh position={[0, 0.08, 0.19]}>
-        <boxGeometry args={[1.68, 1.24, 0.04]} />
-        <meshStandardMaterial color="#0b1020" roughness={0.22} metalness={0.5} />
-      </mesh>
-
-      {/* Illuminated LCD screen */}
-      <mesh position={[0, 0.08, 0.215]}>
-        <planeGeometry args={[1.42, 0.96]} />
-        <meshStandardMaterial
-          color="#061326"
-          emissive={accentColor}
-          emissiveIntensity={0.48}
-          roughness={0.18}
-        />
-      </mesh>
-
-      {/* D-pad */}
-      <group position={[-1.15, 0.1, 0.21]}>
-        <mesh>
-          <boxGeometry args={[0.38, 0.13, 0.08]} />
-          <meshStandardMaterial color="#94a3b8" roughness={0.45} />
-        </mesh>
-        <mesh>
-          <boxGeometry args={[0.13, 0.38, 0.08]} />
-          <meshStandardMaterial color="#94a3b8" roughness={0.45} />
-        </mesh>
-      </group>
-
-      {/* A & B buttons */}
-      <mesh position={[1.25, 0.22, 0.21]} rotation={[Math.PI / 2, 0, 0]}>
-        <cylinderGeometry args={[0.11, 0.11, 0.08, 18]} />
-        <meshStandardMaterial
-          color={accentColor}
-          emissive={accentColor}
-          emissiveIntensity={0.65}
-          roughness={0.3}
-        />
-      </mesh>
-      <mesh position={[1.02, 0.02, 0.21]} rotation={[Math.PI / 2, 0, 0]}>
-        <cylinderGeometry args={[0.11, 0.11, 0.08, 18]} />
-        <meshStandardMaterial
-          color={accentColor}
-          emissive={accentColor}
-          emissiveIntensity={0.45}
-          roughness={0.3}
-        />
-      </mesh>
-
-      {/* Start & Select pills */}
-      <mesh position={[-1.08, -0.45, 0.2]} rotation={[0, 0, 0.25]}>
-        <boxGeometry args={[0.2, 0.07, 0.05]} />
-        <meshStandardMaterial color="#64748b" />
-      </mesh>
-      <mesh position={[-1.02, -0.6, 0.2]} rotation={[0, 0, 0.25]}>
-        <boxGeometry args={[0.2, 0.07, 0.05]} />
-        <meshStandardMaterial color="#64748b" />
-      </mesh>
-
-      {/* Power LED */}
-      <mesh position={[0.96, 0.62, 0.2]}>
-        <sphereGeometry args={[0.04, 12, 12]} />
-        <meshStandardMaterial color="#4ade80" emissive="#4ade80" emissiveIntensity={2} />
-      </mesh>
-    </group>
-  );
-}
-
 const SNAKE_SEGMENTS = Array.from({ length: 11 }, (_, i) => i);
 
-export function VoxelSnake({ accentColor = '#22d3ee', position = [0, 0, 0] }) {
+export function VoxelSnake({ snakeColor = '#22e54b', foodColor = '#f97316', position = [0, 0, 0] }) {
   const segmentRefs = useRef([]);
   const foodRef = useRef();
 
@@ -153,8 +42,8 @@ export function VoxelSnake({ accentColor = '#22d3ee', position = [0, 0, 0] }) {
           >
             <boxGeometry args={[size, size, size]} />
             <meshStandardMaterial
-              color={isHead ? '#ffffff' : accentColor}
-              emissive={accentColor}
+              color={isHead ? '#bbf7d0' : snakeColor}
+              emissive={snakeColor}
               emissiveIntensity={isHead ? 1.4 : Math.max(0.35, 1.0 - idx * 0.06)}
               roughness={0.22}
               metalness={0.25}
@@ -165,11 +54,11 @@ export function VoxelSnake({ accentColor = '#22d3ee', position = [0, 0, 0] }) {
 
       {/* Pulsing food pickup voxel */}
       <mesh ref={foodRef} position={[0.72, -0.35, 0.18]}>
-        <octahedronGeometry args={[0.16, 0]} />
+        <boxGeometry args={[0.24, 0.24, 0.24]} />
         <meshStandardMaterial
-          color="#ff4d8d"
-          emissive="#ff4d8d"
-          emissiveIntensity={1.5}
+          color={foodColor}
+          emissive={foodColor}
+          emissiveIntensity={1.35}
           roughness={0.2}
         />
       </mesh>

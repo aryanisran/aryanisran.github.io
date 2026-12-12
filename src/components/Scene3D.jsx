@@ -3,7 +3,9 @@ import { Canvas, useFrame } from '@react-three/fiber';
 import { AdaptiveDpr, Float, OrbitControls, Sparkles, Stars } from '@react-three/drei';
 import * as THREE from 'three';
 import { FbxModel } from './FbxModel';
-import { GbaConsoleMesh, ProceduralModel, VoxelSnake } from './ProceduralModels';
+import { ProceduralModel, VoxelSnake } from './ProceduralModels';
+
+const GBA_CONSOLE_MODEL_SRC = '/models/gba-console.fbx';
 
 function RocketStage({ model3d, accentColor }) {
   const rocketGroupRef = useRef();
@@ -165,11 +167,14 @@ function GbaRocketStage({ model3d, accentColor }) {
 
   return (
     <group ref={stageRef}>
-      <GbaConsoleMesh
-        accentColor={accentColor}
+      <FbxModel
+        src={model3d.consoleSrc || GBA_CONSOLE_MODEL_SRC}
+        materialMode="lit"
+        targetSize={3.68}
         position={[0, -0.15, -0.55]}
         rotation={[0.12, -0.18, 0]}
-        scale={1.15}
+        accentColor={accentColor}
+        fallback={null}
       />
       <group ref={rocketRef} position={[0.1, 0.3, 0.95]} rotation={[0.2, 0.3, -0.35]}>
         <FbxModel
@@ -185,7 +190,7 @@ function GbaRocketStage({ model3d, accentColor }) {
   );
 }
 
-function GbaSnakeStage({ accentColor }) {
+function GbaSnakeStage({ model3d, accentColor }) {
   const stageRef = useRef();
 
   useFrame((state) => {
@@ -197,13 +202,16 @@ function GbaSnakeStage({ accentColor }) {
 
   return (
     <group ref={stageRef}>
-      <GbaConsoleMesh
-        accentColor={accentColor}
+      <FbxModel
+        src={model3d?.src || GBA_CONSOLE_MODEL_SRC}
+        materialMode={model3d?.materialMode || 'lit'}
+        targetSize={3.68}
         position={[0, -0.15, -0.55]}
         rotation={[0.12, 0.16, 0]}
-        scale={1.15}
+        accentColor={accentColor}
+        fallback={null}
       />
-      <VoxelSnake accentColor={accentColor} position={[0, 0.05, 0.75]} />
+      <VoxelSnake foodColor={accentColor} position={[0, 0.05, 0.75]} />
     </group>
   );
 }
@@ -245,7 +253,7 @@ function StageContent({ activeProject }) {
         content = <GbaRocketStage model3d={model3d} accentColor={accentColor} />;
         break;
       case 'composite-gba-snake':
-        content = <GbaSnakeStage accentColor={accentColor} />;
+        content = <GbaSnakeStage model3d={model3d} accentColor={accentColor} />;
         break;
       case 'procedural':
       default:

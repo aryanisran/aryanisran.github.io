@@ -1,5 +1,5 @@
-import { Component, Suspense, useMemo } from 'react';
-import { useLoader } from '@react-three/fiber';
+import { Component, Suspense, useEffect, useMemo, useRef } from 'react';
+import { useFrame, useLoader } from '@react-three/fiber';
 import { useTexture } from '@react-three/drei';
 import * as THREE from 'three';
 import { FBXLoader } from 'three/examples/jsm/loaders/FBXLoader.js';
@@ -8,6 +8,7 @@ const TEXTURE_EXT_RE = /\.(png|jpe?g|tga|tif|tiff|psd|bmp)$/i;
 
 useLoader.preload(FBXLoader, '/models/rocket.fbx');
 useLoader.preload(FBXLoader, '/models/enemy.fbx');
+useLoader.preload(FBXLoader, '/models/gba-console.fbx');
 useLoader.preload(FBXLoader, '/models/takoyaki.fbx', (loader) => {
   loader.manager.setURLModifier((url) =>
     TEXTURE_EXT_RE.test(url) ? '/models/takoyaki-diffuse.png' : url,
@@ -33,7 +34,7 @@ class FbxErrorBoundary extends Component {
   }
 }
 
-function createStyledMaterial(sourceMaterial, { materialMode, accentColor, diffuseTexture }) {
+function createStyledMaterial(sourceMaterial, { materialMode, accentColor, diffuseTexture, meshName }) {
   const accent = new THREE.Color(accentColor || '#4facfe');
 
   if (materialMode === 'wireframe') {
@@ -60,6 +61,16 @@ function createStyledMaterial(sourceMaterial, { materialMode, accentColor, diffu
     });
   }
 
+  if ((meshName || '').toLowerCase() === 'screen_lcd') {
+    return new THREE.MeshStandardMaterial({
+      color: new THREE.Color('#061326'),
+      emissive: accent,
+      emissiveIntensity: 0.55,
+      roughness: 0.18,
+      metalness: 0.1,
+    });
+  }
+
   if (diffuseTexture) {
     return new THREE.MeshStandardMaterial({
       map: diffuseTexture,
@@ -73,6 +84,16 @@ function createStyledMaterial(sourceMaterial, { materialMode, accentColor, diffu
       color: accent,
       roughness: 0.45,
       metalness: 0.35,
+    });
+  }
+
+  if (sourceMaterial.map) {
+    const embeddedMap = sourceMaterial.map;
+    embeddedMap.colorSpace = THREE.SRGBColorSpace;
+    return new THREE.MeshStandardMaterial({
+      map: embeddedMap,
+      roughness: 0.55,
+      metalness: 0.1,
     });
   }
 
@@ -129,22 +150,36 @@ function createStyledMaterial(sourceMaterial, { materialMode, accentColor, diffu
 
 function buildNormalizedFbxGroup(fbx, { targetSize, scale, materialMode, accentColor, diffuseTexture }) {
   const clone = fbx.clone(true);
+  const screenMaterials = [];
 
   clone.traverse((child) => {
     if (!child.isMesh) return;
     child.castShadow = false;
     child.receiveShadow = false;
+    const isScreen = (child.name || '').toLowerCase() === 'screen_lcd';
 
     if (Array.isArray(child.material)) {
       child.material = child.material.map((m) =>
-        createStyledMaterial(m, { materialMode, accentColor, diffuseTexture }),
+        createStyledMaterial(m, {
+          materialMode,
+          accentColor,
+          diffuseTexture,
+          meshName: child.name,
+        }),
       );
+      if (isScreen) {
+        screenMaterials.push(...child.material);
+      }
     } else {
       child.material = createStyledMaterial(child.material, {
         materialMode,
         accentColor,
         diffuseTexture,
+        meshName: child.name,
       });
+      if (isScreen) {
+        screenMaterials.push(child.material);
+      }
     }
   });
 
@@ -169,7 +204,29 @@ function buildNormalizedFbxGroup(fbx, { targetSize, scale, materialMode, accentC
     -center.z * uniformScale,
   );
 
-  return clone;
+  return { group: clone, screenMaterials };
+}
+
+function useScreenFlicker(screenMaterials) {
+  const materialsRef = useRef([]);
+
+  useEffect(() => {
+    materialsRef.current = screenMaterials;
+  }, [screenMaterials]);
+
+  useFrame((state) => {
+    const materials = materialsRef.current;
+    if (!materials.length) return;
+    const t = state.clock.elapsedTime;
+    const hum = Math.sin(t * 24) * 0.045 + Math.sin(t * 53.7) * 0.03;
+    const glitch = Math.sin(t * 7.3) * Math.sin(t * 17.9) * Math.sin(t * 31.1);
+    const dip = glitch > 0.72 ? -0.32 : glitch < -0.78 ? 0.22 : 0;
+    const intensity = Math.max(0.18, 0.58 + hum + dip);
+
+    for (let i = 0; i < materials.length; i += 1) {
+      materials[i].emissiveIntensity = intensity;
+    }
+  });
 }
 
 function FbxRawMesh({ src, targetSize, scale, materialMode, accentColor }) {
@@ -187,7 +244,9 @@ function FbxRawMesh({ src, targetSize, scale, materialMode, accentColor }) {
     [fbx, targetSize, scale, materialMode, accentColor],
   );
 
-  return <primitive object={normalized} />;
+  useScreenFlicker(normalized.screenMaterials);
+
+  return <primitive object={normalized.group} />;
 }
 
 function FbxTexturedMesh({ src, textureMap, targetSize, scale, materialMode, accentColor }) {
@@ -217,7 +276,9 @@ function FbxTexturedMesh({ src, textureMap, targetSize, scale, materialMode, acc
     [fbx, targetSize, scale, materialMode, accentColor, srgbTexture],
   );
 
-  return <primitive object={normalized} />;
+  useScreenFlicker(normalized.screenMaterials);
+
+  return <primitive object={normalized.group} />;
 }
 
 export function FbxModel({
