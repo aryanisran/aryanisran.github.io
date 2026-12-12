@@ -23,7 +23,7 @@ My personal portfolio website showcasing games, graphics work, and interactive p
 
 ## Features
 
-- **Hover & Scroll-Reactive 3D Stage:** Full-screen Three.js scene (`@react-three/fiber` + `@react-three/drei`) that smoothly swaps 3D centerpieces and shifts lighting/particles as you hover cards on desktop or scroll through works on mobile—powered by real `.fbx` models (`rocket.fbx`, `takoyaki.fbx`), composite GBA hardware scenes, and custom procedural sculptures.
+- **Hover & Scroll-Reactive 3D Stage:** Full-screen Three.js scene (`@react-three/fiber` + `@react-three/drei`) that smoothly swaps 3D centerpieces and shifts lighting/particles as you hover cards on desktop or scroll through works on mobile—powered by real `.fbx` models (`rocket.fbx`, `takoyaki.fbx`, `gba-console.fbx`), and custom procedural sculptures.
 - **Visual Media Showcase:** Featured spotlight card + responsive 16:9 media grid with hover/scroll-activated video or animated image previews, YouTube thumbnail integration, and bespoke kinetic artwork fallbacks.
 - **Project Detail Modal:** Clicking any project opens a modal with embedded YouTube gameplay/trailers or local HD video, key contributions, tech tags, and direct project links.
 - **Automated Deployment:** Builds and deploys to GitHub Pages via GitHub Actions on every push to `main`.
@@ -98,7 +98,7 @@ aryanisran.github.io/
 │   ├── components/
 │   │   ├── FbxModel.jsx            # Auto-normalized FBX loader + texture remapper
 │   │   ├── FeaturedProject.jsx     # Top spotlight showcase card
-│   │   ├── ProceduralModels.jsx    # GBA mesh, VoxelSnake, and procedural sculptures
+│   │   ├── ProceduralModels.jsx    # VoxelSnake and procedural sculptures
 │   │   ├── ProjectCard.jsx         # Media-first grid card
 │   │   ├── ProjectMedia.jsx        # 16:9 video / animated image / kinetic backdrop
 │   │   ├── ProjectModal.jsx        # Detail modal with YouTube/video embed
