@@ -40,7 +40,7 @@ export const PROJECTS = [
     tags: ['C++', 'OpenGL', 'GLSL', 'C#', 'CMake'],
     media: {
       video: null, // Drop in '/media/beat-em-up.mp4' or '.webm'
-      animatedImage: null, // Or '/media/beat-em-up.webp' / '.gif'
+      animatedImage: '/media/beat-em-up.gif',
       poster: '/media/beat-em-up-poster.png',
       youtubePlaylistId: 'PLFAdPNoei8MU',
       fallbackTheme: 'rhythm',
@@ -111,7 +111,7 @@ export const PROJECTS = [
       'Enriched internal unit, trait, item, and augment IDs into readable names via cached CommunityDragon datasets with automated patch and set parsing.',
       'Implemented schema-adaptive Notion API database syncing with automated pytest coverage.',
     ],
-    tags: ['Python', 'Riot API', 'Notion API', 'CLI'],
+    tags: ['Python', 'REST API', 'CLI'],
     media: {
       video: null,
       animatedImage: null,
@@ -173,7 +173,7 @@ export const PROJECTS = [
     title: 'Unstable Rocket',
     role: 'Programmer & 3D Artist',
     team: 'Team of 2 · Ludum Dare 49 (72h)',
-    accentColor: '#ff8c42',
+    accentColor: '#ef4444',
     tagline:
       '72-hour WebGL arcade challenge built around volatile rocket physics and custom Blender 3D models.',
     description:
@@ -200,6 +200,11 @@ export const PROJECTS = [
       animation: 'wobble',
     },
     links: [
+      {
+        label: 'Play on Itch.io',
+        url: 'https://asdeph.itch.io/unstable-rocket',
+        type: 'play',
+      },
       {
         label: 'View Source',
         url: 'https://github.com/aryanisran/LD49',
@@ -232,10 +237,16 @@ export const PROJECTS = [
     model3d: {
       type: 'composite-gba-rocket',
       src: '/models/rocket.fbx',
+      consoleSrc: '/models/gba-console.fbx',
       materialMode: 'lit',
       scale: 1,
     },
     links: [
+      {
+        label: 'Play on Itch.io',
+        url: 'https://asdeph.itch.io/unstable-rocket-advance',
+        type: 'play',
+      },
       {
         label: 'View Source',
         url: 'https://github.com/aryanisran/unstable-rocket-advance',
@@ -287,7 +298,7 @@ export const PROJECTS = [
     title: 'Snake GBA',
     role: 'Solo Developer',
     team: 'Personal Exploration',
-    accentColor: '#22d3ee',
+    accentColor: '#f97316',
     tagline:
       'Bare-metal C implementation of classic Snake running on Game Boy Advance via TONC.',
     description:
@@ -306,6 +317,8 @@ export const PROJECTS = [
     },
     model3d: {
       type: 'composite-gba-snake',
+      src: '/models/gba-console.fbx',
+      materialMode: 'lit',
     },
     links: [
       {
