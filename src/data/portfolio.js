@@ -22,8 +22,41 @@ export const PORTFOLIO_INFO = {
 
 export const PROJECTS = [
   {
-    id: 'beat-em-up',
+    id: 'rovue',
     featured: true,
+    title: 'Rovue',
+    role: 'Technical Lead',
+    team: 'Team of 7 · GAM300',
+    accentColor: '#38bdf8',
+    tagline:
+      'Custom C++20/Vulkan 3D venue seat-preview and acoustic simulation suite for event organisers and concertgoers.',
+    description:
+      'A desktop venue simulation suite built on a custom C++20 and Vulkan engine with Qt6 tooling and FMOD spatial audio, enabling event organisers to author concert halls, validate seat sightlines, and bake room acoustics while letting attendees preview real 3D seat views and sound before booking.',
+    highlights: [
+      'Engineered the EnTT scene architecture, UUID-indexed ResourceManager with live OS FileWatcher hot-reloading, and Vulkan Memory Allocator (VMA) integration.',
+      'Built the Editor Sightline Check system: orthographic heatmap view, 11-ray stage visibility evaluator, SightlinePanel analytics, and diagonal wall BVH subdivision eliminating false back-row obstructions.',
+      'Mapped venue layout speakers into spatial FMOD emitters for live playback and offline acoustic baking, and produced real-world 3D seat, stage, and speaker assets with AI-agent assistance across 7 venues.',
+      'Set up GitHub Actions Windows CI, runtime debug-line rendering toggles, and DigiPen-compliant Inno Setup installers, while enforcing engine boundaries as Technical Lead through code reviews.',
+    ],
+    tags: ['C++20', 'Vulkan', 'Qt6', 'EnTT', 'FMOD', 'CMake'],
+    media: {
+      video: '/media/rovue.mp4',
+      animatedImage: null,
+      poster: '/media/rovue-poster.png',
+      fallbackTheme: 'venue',
+    },
+    model3d: {
+      type: 'composite-rovue-venue',
+      seatSrc: '/models/rovue-seat.obj',
+      speakerSrc: '/models/rovue-speaker.obj',
+      textureMap: '/models/rovue-venue-atlas.png',
+      materialMode: 'lit',
+      scale: 1,
+    },
+    links: [],
+  },
+  {
+    id: 'beat-em-up',
     title: 'Beat Em Up!',
     role: 'Programmer & Graphics Champion',
     team: 'Team of 8 · GAM250',
@@ -39,8 +72,8 @@ export const PROJECTS = [
     ],
     tags: ['C++', 'OpenGL', 'GLSL', 'C#', 'CMake'],
     media: {
-      video: null, // Drop in '/media/beat-em-up.mp4' or '.webm'
-      animatedImage: '/media/beat-em-up.gif',
+      video: '/media/beat-em-up.mp4',
+      animatedImage: null,
       poster: '/media/beat-em-up-poster.png',
       youtubePlaylistId: 'PLFAdPNoei8MU',
       fallbackTheme: 'rhythm',
@@ -74,8 +107,8 @@ export const PROJECTS = [
     ],
     tags: ['C++17', 'Algorithms', 'Graph Cut', 'Image Processing'],
     media: {
-      video: null,
-      animatedImage: '/media/seam-carving.gif',
+      video: '/media/seam-carving.mp4',
+      animatedImage: null,
       poster: '/media/seam-carving-poster.png',
       fallbackTheme: 'rhythm',
     },
@@ -149,7 +182,7 @@ export const PROJECTS = [
     media: {
       video: null,
       animatedImage: null,
-      poster: '/media/takopaki-vr-poster.png',
+      poster: '/media/takopaki-vr-poster.jpg',
       youtubePlaylistId: 'PLCzr9dnZgRXKWQ97qU5MoTBd5-ZFM0Iuj',
       fallbackTheme: 'vr',
     },
@@ -185,8 +218,8 @@ export const PROJECTS = [
     ],
     tags: ['Unity', 'C#', 'Blender', 'WebGL'],
     media: {
-      video: null,
-      animatedImage: '/media/unstable-rocket.gif',
+      video: '/media/unstable-rocket.mp4',
+      animatedImage: null,
       poster: '/media/unstable-rocket-poster.png',
       fallbackTheme: 'rocket',
     },
@@ -229,8 +262,8 @@ export const PROJECTS = [
     ],
     tags: ['C++', 'Butano', 'GBA', 'Hardware'],
     media: {
-      video: null,
-      animatedImage: '/media/unstable-rocket-advance.gif',
+      video: '/media/unstable-rocket-advance.mp4',
+      animatedImage: null,
       poster: '/media/unstable-rocket-advance-poster.png',
       fallbackTheme: 'gba-rocket',
     },
@@ -271,8 +304,8 @@ export const PROJECTS = [
     ],
     tags: ['Unity', 'C#', 'WebGL', 'Illustrator'],
     media: {
-      video: null,
-      animatedImage: '/media/weedwhacker.gif',
+      video: '/media/weedwhacker.mp4',
+      animatedImage: null,
       poster: '/media/weedwhacker-poster.png',
       fallbackTheme: 'jam-blade',
     },
@@ -310,8 +343,8 @@ export const PROJECTS = [
     ],
     tags: ['C', 'TONC', 'GBA', 'Low-Level'],
     media: {
-      video: null,
-      animatedImage: '/media/snake-gba.gif',
+      video: '/media/snake-gba.mp4',
+      animatedImage: null,
       poster: '/media/snake-gba-poster.png',
       fallbackTheme: 'gba-snake',
     },
