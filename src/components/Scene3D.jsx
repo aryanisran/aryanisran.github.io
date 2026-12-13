@@ -1,18 +1,37 @@
-import { useEffect, useMemo, useRef } from 'react';
-import { Canvas, useFrame } from '@react-three/fiber';
+import { useEffect, useMemo, useRef, useState } from 'react';
+import { Canvas, useFrame, useThree } from '@react-three/fiber';
 import { AdaptiveDpr, Float, OrbitControls, Sparkles, Stars } from '@react-three/drei';
 import * as THREE from 'three';
 import { FbxModel } from './FbxModel';
+import { ObjModel } from './ObjModel';
 import { ProceduralModel, VoxelSnake } from './ProceduralModels';
 
 const GBA_CONSOLE_MODEL_SRC = '/models/gba-console.fbx';
 
-function RocketStage({ model3d, accentColor }) {
+function useReducedMotion() {
+  const [reduced, setReduced] = useState(() => {
+    if (typeof window === 'undefined' || !window.matchMedia) return false;
+    return window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  });
+
+  useEffect(() => {
+    if (typeof window === 'undefined' || !window.matchMedia) return undefined;
+    const mq = window.matchMedia('(prefers-reduced-motion: reduce)');
+    const onChange = () => setReduced(mq.matches);
+    mq.addEventListener('change', onChange);
+    return () => mq.removeEventListener('change', onChange);
+  }, []);
+
+  return reduced;
+}
+
+function RocketStage({ model3d, accentColor, reducedMotion }) {
   const rocketGroupRef = useRef();
   const thrusterRef = useRef();
   const enemyOrbitRef = useRef();
 
   useFrame((state, delta) => {
+    if (reducedMotion) return;
     const t = state.clock.elapsedTime;
     if (rocketGroupRef.current) {
       rocketGroupRef.current.rotation.y += delta * 0.55;
@@ -73,12 +92,13 @@ function RocketStage({ model3d, accentColor }) {
   );
 }
 
-function TakopakiStage({ model3d, accentColor }) {
+function TakopakiStage({ model3d, accentColor, reducedMotion }) {
   const groupRef = useRef();
   const orbitARef = useRef();
   const orbitBRef = useRef();
 
   useFrame((state, delta) => {
+    if (reducedMotion) return;
     const t = state.clock.elapsedTime;
     if (groupRef.current) {
       groupRef.current.rotation.y += delta * 0.35;
@@ -150,11 +170,12 @@ function TakopakiStage({ model3d, accentColor }) {
   );
 }
 
-function GbaRocketStage({ model3d, accentColor }) {
+function GbaRocketStage({ model3d, accentColor, reducedMotion }) {
   const stageRef = useRef();
   const rocketRef = useRef();
 
   useFrame((state, delta) => {
+    if (reducedMotion) return;
     const t = state.clock.elapsedTime;
     if (stageRef.current) {
       stageRef.current.rotation.y = Math.sin(t * 0.55) * 0.22;
@@ -190,10 +211,11 @@ function GbaRocketStage({ model3d, accentColor }) {
   );
 }
 
-function GbaSnakeStage({ model3d, accentColor }) {
+function GbaSnakeStage({ model3d, accentColor, reducedMotion }) {
   const stageRef = useRef();
 
   useFrame((state) => {
+    if (reducedMotion) return;
     const t = state.clock.elapsedTime;
     if (stageRef.current) {
       stageRef.current.rotation.y = Math.sin(t * 0.5) * 0.22;
@@ -216,24 +238,131 @@ function GbaSnakeStage({ model3d, accentColor }) {
   );
 }
 
-function StageContent({ activeProject }) {
+const ROVUE_SEAT_SLOTS = [
+  { position: [-1.18, -0.58, 0.14], rotation: [0, Math.PI + 0.24, 0] },
+  { position: [0, -0.58, 0.36], rotation: [0, Math.PI, 0] },
+  { position: [1.18, -0.58, 0.14], rotation: [0, Math.PI - 0.24, 0] },
+];
+
+const ROVUE_SPEAKER_SLOTS = [
+  { position: [-1.45, 1.15, -0.35], rotation: [0.28, 0.32, -0.08] },
+  { position: [1.45, 1.15, -0.35], rotation: [0.28, -0.32, 0.08] },
+];
+
+function RovueStage({ model3d, accentColor, reducedMotion }) {
+  const stageRef = useRef();
+  const waveInnerRef = useRef();
+  const waveOuterRef = useRef();
+
+  useFrame((state) => {
+    if (reducedMotion) return;
+    const t = state.clock.elapsedTime;
+    if (stageRef.current) {
+      stageRef.current.rotation.y = Math.sin(t * 0.45) * 0.24;
+    }
+    if (waveInnerRef.current) {
+      const pulse = 1 + Math.sin(t * 2.4) * 0.08;
+      waveInnerRef.current.scale.setScalar(pulse);
+    }
+    if (waveOuterRef.current) {
+      const pulse = 1 + Math.sin(t * 2.4 - 0.9) * 0.1;
+      waveOuterRef.current.scale.setScalar(pulse);
+    }
+  });
+
+  const fallback = <ProceduralModel variant="idle" accentColor={accentColor} />;
+
+  return (
+    <group ref={stageRef}>
+      {ROVUE_SEAT_SLOTS.map((slot, idx) => (
+        <ObjModel
+          key={`seat-${idx}`}
+          src={model3d.seatSrc}
+          textureMap={model3d.textureMap}
+          materialMode={model3d.materialMode || 'lit'}
+          targetSize={1.55}
+          scale={model3d.scale || 1}
+          position={slot.position}
+          rotation={slot.rotation}
+          accentColor={accentColor}
+          fallback={idx === 1 ? fallback : null}
+        />
+      ))}
+
+      {ROVUE_SPEAKER_SLOTS.map((slot, idx) => (
+        <ObjModel
+          key={`speaker-${idx}`}
+          src={model3d.speakerSrc}
+          textureMap={model3d.textureMap}
+          materialMode={model3d.materialMode || 'lit'}
+          targetSize={1.08}
+          scale={model3d.scale || 1}
+          position={slot.position}
+          rotation={slot.rotation}
+          accentColor={accentColor}
+          roughness={0.34}
+          metalness={0.48}
+          emissive="#253652"
+          emissiveIntensity={0.45}
+          fallback={null}
+        />
+      ))}
+
+      <pointLight position={[0, 1.9, -1.6]} intensity={2.8} distance={8} color={accentColor} />
+      <pointLight position={[0, 2.2, 2.2]} intensity={1.8} distance={8} color="#e0f2fe" />
+
+      <mesh ref={waveInnerRef} position={[0, 0.18, -0.1]} rotation={[Math.PI / 2.35, 0, 0]}>
+        <torusGeometry args={[1.68, 0.022, 12, 64]} />
+        <meshStandardMaterial
+          color={accentColor}
+          emissive={accentColor}
+          emissiveIntensity={1.1}
+          transparent
+          opacity={0.55}
+        />
+      </mesh>
+      <mesh ref={waveOuterRef} position={[0, 0.35, -0.25]} rotation={[Math.PI / 2.25, 0, 0]}>
+        <torusGeometry args={[2.25, 0.018, 12, 64]} />
+        <meshStandardMaterial
+          color={accentColor}
+          emissive={accentColor}
+          emissiveIntensity={0.85}
+          transparent
+          opacity={0.35}
+        />
+      </mesh>
+    </group>
+  );
+}
+
+function StageContent({ activeProject, reducedMotion }) {
   const transitionRef = useRef();
+  const offsetRef = useRef();
   const currentScaleRef = useRef(0.35);
+  const viewportWidth = useThree((state) => state.viewport.width);
+  const targetX = viewportWidth > 8.5 ? 1.85 : 0;
 
   const activeKey = activeProject?.id ?? 'idle';
   const accentColor = activeProject?.accentColor ?? '#4facfe';
 
   useEffect(() => {
-    currentScaleRef.current = 0.35;
-    if (transitionRef.current) {
-      transitionRef.current.scale.setScalar(0.35);
-    }
-  }, [activeKey]);
-
-  useFrame((_, delta) => {
-    currentScaleRef.current = THREE.MathUtils.damp(currentScaleRef.current, 1, 7.5, delta);
+    currentScaleRef.current = reducedMotion ? 1 : 0.35;
     if (transitionRef.current) {
       transitionRef.current.scale.setScalar(currentScaleRef.current);
+    }
+  }, [activeKey, reducedMotion]);
+
+  useFrame((_, delta) => {
+    currentScaleRef.current = reducedMotion
+      ? 1
+      : THREE.MathUtils.damp(currentScaleRef.current, 1, 7.5, delta);
+    if (transitionRef.current) {
+      transitionRef.current.scale.setScalar(currentScaleRef.current);
+    }
+    if (offsetRef.current) {
+      offsetRef.current.position.x = reducedMotion
+        ? targetX
+        : THREE.MathUtils.damp(offsetRef.current.position.x, targetX, 6, delta);
     }
   });
 
@@ -244,16 +373,49 @@ function StageContent({ activeProject }) {
   if (model3d) {
     switch (model3d.type) {
       case 'fbx':
-        content = <RocketStage model3d={model3d} accentColor={accentColor} />;
+        content = (
+          <RocketStage
+            model3d={model3d}
+            accentColor={accentColor}
+            reducedMotion={reducedMotion}
+          />
+        );
         break;
       case 'fbx-takoyaki':
-        content = <TakopakiStage model3d={model3d} accentColor={accentColor} />;
+        content = (
+          <TakopakiStage
+            model3d={model3d}
+            accentColor={accentColor}
+            reducedMotion={reducedMotion}
+          />
+        );
         break;
       case 'composite-gba-rocket':
-        content = <GbaRocketStage model3d={model3d} accentColor={accentColor} />;
+        content = (
+          <GbaRocketStage
+            model3d={model3d}
+            accentColor={accentColor}
+            reducedMotion={reducedMotion}
+          />
+        );
         break;
       case 'composite-gba-snake':
-        content = <GbaSnakeStage model3d={model3d} accentColor={accentColor} />;
+        content = (
+          <GbaSnakeStage
+            model3d={model3d}
+            accentColor={accentColor}
+            reducedMotion={reducedMotion}
+          />
+        );
+        break;
+      case 'composite-rovue-venue':
+        content = (
+          <RovueStage
+            model3d={model3d}
+            accentColor={accentColor}
+            reducedMotion={reducedMotion}
+          />
+        );
         break;
       case 'procedural':
       default:
@@ -268,9 +430,15 @@ function StageContent({ activeProject }) {
   }
 
   return (
-    <Float speed={1.8} rotationIntensity={0.35} floatIntensity={0.85}>
-      <group ref={transitionRef}>{content}</group>
-    </Float>
+    <group ref={offsetRef} position={[targetX, 0, 0]}>
+      <Float
+        speed={reducedMotion ? 0 : 1.8}
+        rotationIntensity={reducedMotion ? 0 : 0.35}
+        floatIntensity={reducedMotion ? 0 : 0.85}
+      >
+        <group ref={transitionRef}>{content}</group>
+      </Float>
+    </group>
   );
 }
 
@@ -313,6 +481,7 @@ function DynamicLighting({ accentColor }) {
 
 export function Scene3D({ activeProject }) {
   const accentColor = activeProject?.accentColor ?? '#4facfe';
+  const reducedMotion = useReducedMotion();
 
   return (
     <div className="canvas-container" aria-hidden="true">
@@ -326,18 +495,23 @@ export function Scene3D({ activeProject }) {
           factor={4}
           saturation={0}
           fade
-          speed={0.45}
+          speed={reducedMotion ? 0 : 0.45}
         />
         <Sparkles
           count={45}
           scale={[12, 8, 8]}
           size={2.2}
-          speed={0.35}
+          speed={reducedMotion ? 0 : 0.35}
           opacity={0.45}
           color={accentColor}
         />
-        <StageContent activeProject={activeProject} />
-        <OrbitControls enableZoom={false} enablePan={false} autoRotate autoRotateSpeed={0.3} />
+        <StageContent activeProject={activeProject} reducedMotion={reducedMotion} />
+        <OrbitControls
+          enableZoom={false}
+          enablePan={false}
+          autoRotate={!reducedMotion}
+          autoRotateSpeed={0.3}
+        />
       </Canvas>
     </div>
   );
