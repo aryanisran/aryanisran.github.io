@@ -6,13 +6,17 @@ import { FBXLoader } from 'three/examples/jsm/loaders/FBXLoader.js';
 
 const TEXTURE_EXT_RE = /\.(png|jpe?g|tga|tif|tiff|psd|bmp)$/i;
 
+function assignTextureUrlModifier(loader, textureMap) {
+  const manager = new THREE.LoadingManager();
+  manager.setURLModifier((url) => (TEXTURE_EXT_RE.test(url) ? textureMap : url));
+  loader.manager = manager;
+}
+
 useLoader.preload(FBXLoader, '/models/rocket.fbx');
 useLoader.preload(FBXLoader, '/models/enemy.fbx');
 useLoader.preload(FBXLoader, '/models/gba-console.fbx');
 useLoader.preload(FBXLoader, '/models/takoyaki.fbx', (loader) => {
-  loader.manager.setURLModifier((url) =>
-    TEXTURE_EXT_RE.test(url) ? '/models/takoyaki-diffuse.png' : url,
-  );
+  assignTextureUrlModifier(loader, '/models/takoyaki-diffuse.png');
 });
 useTexture.preload('/models/takoyaki-diffuse.png');
 
@@ -251,9 +255,7 @@ function FbxRawMesh({ src, targetSize, scale, materialMode, accentColor }) {
 
 function FbxTexturedMesh({ src, textureMap, targetSize, scale, materialMode, accentColor }) {
   const fbx = useLoader(FBXLoader, src, (loader) => {
-    loader.manager.setURLModifier((url) =>
-      TEXTURE_EXT_RE.test(url) ? textureMap : url,
-    );
+    assignTextureUrlModifier(loader, textureMap);
   });
   const loadedTexture = useTexture(textureMap);
 
