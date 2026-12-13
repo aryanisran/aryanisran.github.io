@@ -9,10 +9,14 @@ export function ProjectCard({
 }) {
   const primaryLink = project.links?.[0];
 
-  const handleKeyDown = (e) => {
-    if (e.key === 'Enter' || e.key === ' ') {
-      e.preventDefault();
-      onSelect(project);
+  const handleCardClick = (e) => {
+    if (e.target.closest('a, button')) return;
+    onSelect(project);
+  };
+
+  const handleBlur = (e) => {
+    if (!e.currentTarget.contains(e.relatedTarget)) {
+      onDeactivate();
     }
   };
 
@@ -21,15 +25,11 @@ export function ProjectCard({
       className={`project-card ${isActive ? 'is-active' : ''}`}
       data-project-id={project.id}
       style={{ '--accent': project.accentColor }}
-      tabIndex={0}
-      role="button"
-      aria-label={`Inspect ${project.title}`}
       onPointerEnter={() => onActivate(project.id)}
       onPointerLeave={onDeactivate}
       onFocus={() => onActivate(project.id)}
-      onBlur={onDeactivate}
-      onClick={() => onSelect(project)}
-      onKeyDown={handleKeyDown}
+      onBlur={handleBlur}
+      onClick={handleCardClick}
     >
       <ProjectMedia project={project} isActive={isActive} />
 
@@ -52,14 +52,20 @@ export function ProjectCard({
         </div>
 
         <div className="project-card-footer">
-          <span className="card-inspect-hint">Details &rarr;</span>
+          <button
+            type="button"
+            className="card-inspect-btn"
+            aria-label={`Inspect ${project.title} details`}
+            onClick={() => onSelect(project)}
+          >
+            Details &rarr;
+          </button>
           {primaryLink && (
             <a
               href={primaryLink.url}
               target="_blank"
               rel="noreferrer"
               className="card-external-link"
-              onClick={(e) => e.stopPropagation()}
             >
               {primaryLink.label} ↗
             </a>

@@ -1,16 +1,49 @@
-import { useEffect } from 'react';
+import { useEffect, useRef } from 'react';
 import { ProjectMedia } from './ProjectMedia';
 
+const FOCUSABLE_SELECTOR =
+  'a[href], button:not([disabled]), textarea:not([disabled]), input:not([disabled]), select:not([disabled]), [tabindex]:not([tabindex="-1"])';
+
 export function ProjectModal({ project, onClose }) {
+  const dialogRef = useRef(null);
+  const closeBtnRef = useRef(null);
+
   useEffect(() => {
     if (!project) return undefined;
 
+    const previousFocus =
+      document.activeElement instanceof HTMLElement ? document.activeElement : null;
     const previousOverflow = document.body.style.overflow;
     document.body.style.overflow = 'hidden';
 
+    closeBtnRef.current?.focus();
+
     const handleKeyDown = (e) => {
       if (e.key === 'Escape') {
+        e.preventDefault();
         onClose();
+        return;
+      }
+
+      if (e.key === 'Tab' && dialogRef.current) {
+        const focusable = Array.from(dialogRef.current.querySelectorAll(FOCUSABLE_SELECTOR));
+        if (focusable.length === 0) return;
+
+        const first = focusable[0];
+        const last = focusable[focusable.length - 1];
+
+        if (e.shiftKey) {
+          if (document.activeElement === first || !dialogRef.current.contains(document.activeElement)) {
+            e.preventDefault();
+            last.focus();
+          }
+        } else if (
+          document.activeElement === last ||
+          !dialogRef.current.contains(document.activeElement)
+        ) {
+          e.preventDefault();
+          first.focus();
+        }
       }
     };
 
@@ -18,6 +51,9 @@ export function ProjectModal({ project, onClose }) {
     return () => {
       document.body.style.overflow = previousOverflow;
       window.removeEventListener('keydown', handleKeyDown);
+      if (previousFocus && previousFocus.isConnected) {
+        previousFocus.focus();
+      }
     };
   }, [project, onClose]);
 
@@ -38,10 +74,12 @@ export function ProjectModal({ project, onClose }) {
       style={{ '--accent': project.accentColor }}
     >
       <div
+        ref={dialogRef}
         className="modal-dialog"
         role="dialog"
         aria-modal="true"
         aria-labelledby="modal-project-title"
+        tabIndex={-1}
         onClick={(e) => e.stopPropagation()}
       >
         <div className="modal-topbar">
@@ -50,6 +88,7 @@ export function ProjectModal({ project, onClose }) {
             <span className="modal-team-text">{project.team}</span>
           </div>
           <button
+            ref={closeBtnRef}
             type="button"
             className="modal-close"
             onClick={onClose}
@@ -60,7 +99,15 @@ export function ProjectModal({ project, onClose }) {
         </div>
 
         <div className="modal-media-stage">
-          {media?.video ? (
+          {youtubeEmbedUrl ? (
+            <iframe
+              className="modal-iframe"
+              src={youtubeEmbedUrl}
+              title={`${project.title} video`}
+              allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+              allowFullScreen
+            />
+          ) : media?.video ? (
             <video
               className="modal-video"
               src={media.video}
@@ -70,14 +117,6 @@ export function ProjectModal({ project, onClose }) {
               muted
               loop
               playsInline
-            />
-          ) : youtubeEmbedUrl ? (
-            <iframe
-              className="modal-iframe"
-              src={youtubeEmbedUrl}
-              title={`${project.title} video`}
-              allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
-              allowFullScreen
             />
           ) : (
             <ProjectMedia project={project} isActive alwaysPlayVideo />
