@@ -1,8 +1,10 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
+import { ClientScene3D } from './components/ClientScene3D';
 import { FeaturedProject } from './components/FeaturedProject';
 import { ProjectCard } from './components/ProjectCard';
 import { ProjectModal } from './components/ProjectModal';
-import { Scene3D } from './components/Scene3D';
+import { SiteFooter } from './components/SiteFooter';
+import { SiteNav } from './components/SiteNav';
 import { PORTFOLIO_INFO, PROJECTS } from './data/portfolio';
 import { useMobileScrollFocus } from './hooks/useMobileScrollFocus';
 import './index.css';
@@ -13,6 +15,27 @@ function App() {
   const leaveTimerRef = useRef(null);
 
   const scrollFocusedProjectId = useMobileScrollFocus(!selectedProjectId);
+
+  useEffect(() => {
+    const rawHash = window.location.hash;
+    if (!rawHash || rawHash.length <= 1) return undefined;
+
+    let targetId;
+    try {
+      targetId = decodeURIComponent(rawHash.slice(1));
+    } catch {
+      targetId = rawHash.slice(1);
+    }
+
+    const frameId = requestAnimationFrame(() => {
+      const targetEl = document.getElementById(targetId);
+      if (targetEl) {
+        targetEl.scrollIntoView({ behavior: 'auto' });
+      }
+    });
+
+    return () => cancelAnimationFrame(frameId);
+  }, []);
 
   useEffect(
     () => () => {
@@ -75,20 +98,9 @@ function App() {
 
   return (
     <>
-      <Scene3D activeProject={activeProject} />
+      <ClientScene3D activeProject={activeProject} />
 
-      <nav className="navbar">
-        <div className="nav-content">
-          <a href="#home" className="nav-logo" aria-label="Go to top">
-            <img src="/logo.png" alt="Aryan" />
-            <span className="nav-brand">Aryan Isran</span>
-          </a>
-          <div className="nav-links">
-            <a href="#home">Home</a>
-            <a href="#projects">Works</a>
-          </div>
-        </div>
-      </nav>
+      <SiteNav currentPage="home" />
 
       <main className="content">
         <section id="home" className="hero">
@@ -147,6 +159,8 @@ function App() {
           </div>
         </section>
       </main>
+
+      <SiteFooter />
 
       <div
         className="stage-hud"

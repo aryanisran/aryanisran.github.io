@@ -2,3 +2,5 @@
 
 User-agent: *
 Allow: /
+
+Sitemap: https://aryanisran.github.io/sitemap.xml
