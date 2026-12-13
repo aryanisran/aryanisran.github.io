@@ -78,6 +78,13 @@ function KineticFallback({ theme, title }) {
           <span className="kinetic-glyph">PHOTON · PVP</span>
         </div>
       );
+    case 'venue':
+      return (
+        <div className="kinetic-art kinetic-vr" aria-label={title}>
+          <div className="kinetic-ring" />
+          <span className="kinetic-glyph">VULKAN · 3D VENUE</span>
+        </div>
+      );
     case 'vr':
     default:
       return (
@@ -99,13 +106,14 @@ export function ProjectMedia({ project, isActive = false, alwaysPlayVideo = fals
     ? `https://i.ytimg.com/vi/${media.youtubeId}/hqdefault.jpg`
     : null;
   const staticPoster = media?.poster || youtubePoster;
+  const shouldPlayVideo = Boolean(media?.video && (isActive || alwaysPlayVideo));
   const shouldPlayAnimated = Boolean((isActive || alwaysPlayVideo) && media?.animatedImage);
 
   useEffect(() => {
     const videoEl = videoRef.current;
     if (!videoEl) return;
 
-    if (isActive || alwaysPlayVideo) {
+    if (shouldPlayVideo) {
       const playPromise = videoEl.play();
       if (playPromise && typeof playPromise.catch === 'function') {
         playPromise.catch(() => {});
@@ -113,14 +121,34 @@ export function ProjectMedia({ project, isActive = false, alwaysPlayVideo = fals
     } else {
       videoEl.pause();
     }
-  }, [isActive, alwaysPlayVideo]);
+  }, [shouldPlayVideo]);
 
   return (
     <div
       className={`project-media ${isActive ? 'is-active' : ''}`}
       style={{ '--accent': accentColor }}
     >
-      {media?.video ? (
+      {media?.video && staticPoster && !imgFailed ? (
+        <>
+          <img
+            className="project-media-el"
+            src={staticPoster}
+            alt={`${title} visual preview`}
+            loading="lazy"
+            onError={() => setImgFailed(true)}
+          />
+          <video
+            ref={videoRef}
+            className={`project-media-el project-media-video ${shouldPlayVideo ? 'is-visible' : ''}`}
+            src={media.video}
+            muted
+            loop
+            playsInline
+            preload="metadata"
+            aria-hidden={!shouldPlayVideo}
+          />
+        </>
+      ) : media?.video ? (
         <video
           ref={videoRef}
           className="project-media-el"
