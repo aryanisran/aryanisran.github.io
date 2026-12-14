@@ -35,6 +35,14 @@ export function ContactPage() {
                 <dd>{CONTACT_PAGE_CONTENT.primaryContact.location}</dd>
               </div>
               <div>
+                <dt>Expected Graduation</dt>
+                <dd>{CONTACT_PAGE_CONTENT.primaryContact.graduation}</dd>
+              </div>
+              <div>
+                <dt>Internship Period</dt>
+                <dd>{CONTACT_PAGE_CONTENT.primaryContact.internshipPeriod}</dd>
+              </div>
+              <div>
                 <dt>Availability</dt>
                 <dd>{CONTACT_PAGE_CONTENT.primaryContact.availability}</dd>
               </div>

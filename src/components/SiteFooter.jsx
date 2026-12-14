@@ -12,10 +12,12 @@ export function SiteFooter() {
         </div>
         <nav className="footer-links" aria-label="Footer navigation">
           <a href="/">Home</a>
+          <a href="/rovue/">Rovue</a>
           <a href="/about/">About</a>
           <a href="/contact/">Contact</a>
           <a href="/privacy/">Privacy</a>
           <a href="/llms.txt">llms.txt</a>
+          <a href="/llms-full.txt">llms-full.txt</a>
           <a href="/sitemap.xml">Sitemap</a>
           <a href={`mailto:${PORTFOLIO_INFO.main.email}`}>{PORTFOLIO_INFO.main.email}</a>
         </nav>

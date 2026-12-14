@@ -17,6 +17,9 @@ export function SiteNav({ currentPage = 'home' }) {
             Home
           </a>
           <a href={isHome ? '#projects' : '/#projects'}>Works</a>
+          <a href="/rovue/" aria-current={currentPage === 'rovue' ? 'page' : undefined}>
+            Rovue
+          </a>
           <a href="/about/" aria-current={currentPage === 'about' ? 'page' : undefined}>
             About
           </a>

@@ -41,6 +41,9 @@ export function AboutPage() {
               <a href="/#projects" className="btn-primary">
                 Browse Selected Works &rarr;
               </a>
+              <a href="/rovue/" className="btn-ghost">
+                Rovue
+              </a>
               <a href="/contact/" className="btn-ghost">
                 Contact Information
               </a>

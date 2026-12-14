@@ -91,9 +91,13 @@ function App() {
     () => PROJECTS.find((p) => p.featured) ?? null,
     [],
   );
-  const gridProjects = useMemo(
-    () => (featuredProject ? PROJECTS.filter((p) => p.id !== featuredProject.id) : PROJECTS),
-    [featuredProject],
+  const primaryProjects = useMemo(
+    () => PROJECTS.filter((p) => !p.featured && p.tier === 'primary'),
+    [],
+  );
+  const moreProjects = useMemo(
+    () => PROJECTS.filter((p) => !p.featured && p.tier !== 'primary'),
+    [],
   );
 
   return (
@@ -104,14 +108,32 @@ function App() {
 
       <main className="content">
         <section id="home" className="hero">
-          <span className="hero-eyebrow">{PORTFOLIO_INFO.about.title}</span>
+          <span className="hero-eyebrow">{PORTFOLIO_INFO.internship.availabilityBadge}</span>
           <h1>{PORTFOLIO_INFO.main.name}</h1>
           <h2>{PORTFOLIO_INFO.homepage.title}</h2>
           <p>{PORTFOLIO_INFO.about.description}</p>
 
+          <dl className="internship-meta-strip">
+            <div>
+              <dt>Internship Period</dt>
+              <dd>{PORTFOLIO_INFO.internship.period}</dd>
+            </div>
+            <div>
+              <dt>Expected Graduation</dt>
+              <dd>{PORTFOLIO_INFO.internship.graduation}</dd>
+            </div>
+            <div>
+              <dt>Location</dt>
+              <dd>{PORTFOLIO_INFO.internship.location}</dd>
+            </div>
+          </dl>
+
           <div className="hero-cta-row">
             <a href="#projects" className="hero-cta">
               Explore Works &darr;
+            </a>
+            <a href="/rovue/" className="btn-ghost">
+              Rovue &rarr;
             </a>
             <div className="socials">
               <a href={PORTFOLIO_INFO.socials.github} target="_blank" rel="noreferrer">
@@ -130,7 +152,8 @@ function App() {
             <div>
               <h2>Selected Works</h2>
               <p className="section-subtitle">
-                Hover or tap any work to preview gameplay and shift the live 3D stage.
+                Flagship real-time graphics, engine tooling, and systems engineering projects. Hover
+                or tap any work to preview gameplay and shift the live 3D stage.
               </p>
             </div>
           </div>
@@ -145,8 +168,8 @@ function App() {
             />
           )}
 
-          <div className="projects-grid">
-            {gridProjects.map((project) => (
+          <div className="projects-grid projects-grid--primary">
+            {primaryProjects.map((project) => (
               <ProjectCard
                 key={project.id}
                 project={project}
@@ -158,6 +181,35 @@ function App() {
             ))}
           </div>
         </section>
+
+        <section id="more-projects" className="section section-more-projects">
+          <div className="section-header">
+            <div>
+              <h2>More Projects</h2>
+              <p className="section-subtitle">
+                Personal CLI tools, VR collaboration, Game Boy Advance homebrew, and game jam
+                entries.
+              </p>
+            </div>
+          </div>
+
+          <div className="projects-grid">
+            {moreProjects.map((project) => (
+              <ProjectCard
+                key={project.id}
+                project={project}
+                isActive={activeProject?.id === project.id}
+                onActivate={handleActivate}
+                onDeactivate={handleDeactivate}
+                onSelect={handleSelect}
+              />
+            ))}
+          </div>
+        </section>
+
+        <aside className="personal-note" aria-label="Personal interests">
+          <p>{PORTFOLIO_INFO.personalNote}</p>
+        </aside>
       </main>
 
       <SiteFooter />

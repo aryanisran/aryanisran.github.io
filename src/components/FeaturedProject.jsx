@@ -7,7 +7,7 @@ export function FeaturedProject({
   onDeactivate,
   onSelect,
 }) {
-  const primaryLink = project.links?.[0];
+  const links = project.links ?? [];
 
   const handleCardClick = (e) => {
     if (e.target.closest('a, button')) return;
@@ -22,6 +22,7 @@ export function FeaturedProject({
 
   return (
     <article
+      id={project.id}
       className={`featured-card ${isActive ? 'is-active' : ''}`}
       data-project-id={project.id}
       style={{ '--accent': project.accentColor }}
@@ -31,7 +32,7 @@ export function FeaturedProject({
       onBlur={handleBlur}
       onClick={handleCardClick}
     >
-      <ProjectMedia project={project} isActive={isActive} />
+      <ProjectMedia project={project} isActive={isActive} priority />
 
       <div className="featured-card-body">
         <div className="featured-eyebrow">
@@ -43,6 +44,10 @@ export function FeaturedProject({
 
         <h3>{project.title}</h3>
         <p className="featured-description">{project.description}</p>
+
+        {project.contribution && (
+          <p className="project-contribution">{project.contribution}</p>
+        )}
 
         <div className="project-tags">
           {project.tags.map((tag) => (
@@ -61,16 +66,24 @@ export function FeaturedProject({
           >
             Details &rarr;
           </button>
-          {primaryLink && (
-            <a
-              href={primaryLink.url}
-              target="_blank"
-              rel="noreferrer"
-              className="card-external-link"
-            >
-              {primaryLink.label} ↗
-            </a>
-          )}
+          <div className="project-card-links">
+            {project.caseStudyUrl && (
+              <a href={project.caseStudyUrl} className="card-external-link">
+                Case Study &rarr;
+              </a>
+            )}
+            {links.map((link) => (
+              <a
+                key={link.url}
+                href={link.url}
+                target="_blank"
+                rel="noreferrer"
+                className="card-external-link"
+              >
+                {link.label} ↗
+              </a>
+            ))}
+          </div>
         </div>
       </div>
     </article>

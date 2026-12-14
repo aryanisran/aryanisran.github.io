@@ -126,6 +126,9 @@ export function ProjectModal({ project, onClose }) {
         <div className="modal-body">
           <h2 id="modal-project-title">{project.title}</h2>
           <p className="modal-description">{project.description}</p>
+          {project.contribution && (
+            <p className="project-contribution">{project.contribution}</p>
+          )}
 
           {project.highlights?.length > 0 && (
             <div className="modal-highlights">
@@ -147,6 +150,11 @@ export function ProjectModal({ project, onClose }) {
           </div>
 
           <div className="modal-actions">
+            {project.caseStudyUrl && (
+              <a href={project.caseStudyUrl} className="btn-primary">
+                Read Technical Case Study &rarr;
+              </a>
+            )}
             {project.links?.map((link) => (
               <a
                 key={link.url}
