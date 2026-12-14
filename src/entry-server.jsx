@@ -5,10 +5,14 @@ import { AboutPage } from './pages/AboutPage.jsx';
 import { ContactPage } from './pages/ContactPage.jsx';
 import { NotFoundPage } from './pages/NotFoundPage.jsx';
 import { PrivacyPage } from './pages/PrivacyPage.jsx';
+import { RovueCaseStudyPage } from './pages/RovueCaseStudyPage.jsx';
 
 export function renderRoute(routeKey) {
   let page;
   switch (routeKey) {
+    case 'rovue':
+      page = <RovueCaseStudyPage />;
+      break;
     case 'about':
       page = <AboutPage />;
       break;

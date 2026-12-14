@@ -1,6 +1,24 @@
 const STATIC_ROUTES = {
   '/': { status: 200, routeKey: 'home', htmlPath: '/index.html', mdPath: '/index.md' },
   '/index.html': { status: 200, routeKey: 'home', htmlPath: '/index.html', mdPath: '/index.md' },
+  '/rovue': {
+    status: 200,
+    routeKey: 'rovue',
+    htmlPath: '/rovue/index.html',
+    mdPath: '/rovue.md',
+  },
+  '/rovue/': {
+    status: 200,
+    routeKey: 'rovue',
+    htmlPath: '/rovue/index.html',
+    mdPath: '/rovue.md',
+  },
+  '/rovue/index.html': {
+    status: 200,
+    routeKey: 'rovue',
+    htmlPath: '/rovue/index.html',
+    mdPath: '/rovue.md',
+  },
   '/about': { status: 200, routeKey: 'about', htmlPath: '/about/index.html', mdPath: '/about.md' },
   '/about/': { status: 200, routeKey: 'about', htmlPath: '/about/index.html', mdPath: '/about.md' },
   '/about/index.html': {

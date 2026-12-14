@@ -19,6 +19,8 @@ import {
 
 const DEV_MD_ROUTES = {
   '/index.md': 'home',
+  '/rovue.md': 'rovue',
+  '/rovue/index.md': 'rovue',
   '/about.md': 'about',
   '/about/index.md': 'about',
   '/contact.md': 'contact',

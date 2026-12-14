@@ -5,6 +5,7 @@ import {
   PORTFOLIO_INFO,
   PRIVACY_PAGE_CONTENT,
   PROJECTS,
+  ROVUE_CASE_STUDY_CONTENT,
   SITE_CONFIG,
 } from '../data/siteContent.js';
 
@@ -17,6 +18,15 @@ export const CANONICAL_ROUTES = {
     mdOutFiles: ['index.md'],
     changefreq: 'monthly',
     priority: '1.0',
+  },
+  rovue: {
+    key: 'rovue',
+    path: '/rovue/',
+    htmlOut: 'rovue/index.html',
+    mdPath: '/rovue.md',
+    mdOutFiles: ['rovue.md', 'rovue/index.md'],
+    changefreq: 'monthly',
+    priority: '0.9',
   },
   about: {
     key: 'about',
@@ -167,14 +177,19 @@ function buildProjectItemListSchema() {
     name: 'Selected Software Engineering & Game Development Works',
     numberOfItems: PROJECTS.length,
     itemListElement: PROJECTS.map((project, index) => {
-      const primaryUrl = project.links?.[0]?.url ?? `${SITE_CONFIG.baseUrl}/#${project.id}`;
+      const primaryUrl = project.caseStudyUrl
+        ? absoluteUrl(project.caseStudyUrl)
+        : (project.links?.[0]?.url ?? `${SITE_CONFIG.baseUrl}/#${project.id}`);
       const githubLink = project.links?.find((link) => link.type === 'github');
+      const fullDescription = project.contribution
+        ? `${project.description} (${project.role}, ${project.team}. ${project.contribution})`
+        : `${project.description} (${project.role}, ${project.team})`;
       const item = {
         '@type': githubLink ? ['SoftwareApplication', 'SoftwareSourceCode'] : 'SoftwareApplication',
         name: project.title,
         applicationCategory: 'Game / Graphics / DeveloperApplication',
         operatingSystem: project.tags.includes('GBA') ? 'Game Boy Advance' : 'Cross-Platform',
-        description: project.description,
+        description: fullDescription,
         url: primaryUrl,
         ...(githubLink ? { codeRepository: githubLink.url } : {}),
         author: {
@@ -213,6 +228,23 @@ export function buildJsonLdScripts(routeKey) {
         buildOrganizationSchema(),
         buildWebSiteSchema(),
         buildProjectItemListSchema(),
+      ];
+    case 'rovue':
+      return [
+        {
+          '@context': 'https://schema.org',
+          '@type': 'TechArticle',
+          headline: ROVUE_CASE_STUDY_CONTENT.title,
+          description: ROVUE_CASE_STUDY_CONTENT.lead,
+          url: absoluteUrl('/rovue/'),
+          inLanguage: 'en',
+          author: { '@id': `${SITE_CONFIG.baseUrl}/#person` },
+          keywords: PROJECTS.find((p) => p.id === 'rovue')?.tags.join(', ') ?? 'C++20, Vulkan, Slang',
+        },
+        buildBreadcrumbSchema([
+          { name: 'Home', url: absoluteUrl('/') },
+          { name: 'Rovue', url: absoluteUrl('/rovue/') },
+        ]),
       ];
     case 'about':
       return [
@@ -279,6 +311,11 @@ export function buildPageMetadata(routeKey) {
       title: `${SITE_CONFIG.fullName} — Software Developer & Real-Time Graphics Portfolio`,
       description: SITE_CONFIG.siteDescription,
       ogType: 'website',
+    },
+    rovue: {
+      title: `Rovue — ${SITE_CONFIG.fullName}`,
+      description: ROVUE_CASE_STUDY_CONTENT.lead,
+      ogType: 'article',
     },
     about: {
       title: `About — ${SITE_CONFIG.fullName}`,
@@ -366,6 +403,7 @@ function renderProjectMarkdown(project) {
     `- **Role:** ${project.role}`,
     `- **Context:** ${project.team}`,
     `- **Technologies:** ${project.tags.join(', ')}`,
+    ...(project.contribution ? [`- **Personal Contribution:** ${project.contribution}`] : []),
     '',
     project.description,
     '',
@@ -379,9 +417,13 @@ function renderProjectMarkdown(project) {
     lines.push('');
   }
 
-  if (project.links?.length) {
+  const hasLinks = Boolean(project.caseStudyUrl || project.links?.length);
+  if (hasLinks) {
     lines.push('**Links:**');
-    for (const link of project.links) {
+    if (project.caseStudyUrl) {
+      lines.push(`- [Technical Case Study](${absoluteUrl(project.caseStudyUrl)})`);
+    }
+    for (const link of project.links ?? []) {
       lines.push(`- [${link.label}](${link.url})`);
     }
     lines.push('');
@@ -393,7 +435,12 @@ function renderProjectMarkdown(project) {
 export function renderMarkdownPage(routeKey) {
   switch (routeKey) {
     case 'home': {
-      const projectSections = PROJECTS.map(renderProjectMarkdown).join('\n');
+      const primaryProjectsMd = PROJECTS.filter((p) => p.featured || p.tier === 'primary')
+        .map(renderProjectMarkdown)
+        .join('\n');
+      const moreProjectsMd = PROJECTS.filter((p) => !p.featured && p.tier !== 'primary')
+        .map(renderProjectMarkdown)
+        .join('\n');
       return [
         `# ${SITE_CONFIG.fullName} — Software Developer`,
         '',
@@ -401,14 +448,19 @@ export function renderMarkdownPage(routeKey) {
         '',
         PORTFOLIO_INFO.about.description,
         '',
+        '## Candidate Snapshot',
+        `- **Target Roles:** ${PORTFOLIO_INFO.internship.targetRoles}`,
+        `- **Internship Period:** ${PORTFOLIO_INFO.internship.period}`,
+        `- **Expected Graduation:** ${PORTFOLIO_INFO.internship.graduation}`,
+        `- **Location:** ${PORTFOLIO_INFO.internship.location}`,
         `- **Canonical URL:** ${SITE_CONFIG.baseUrl}/`,
-        `- **Location:** ${SITE_CONFIG.location.locality}, ${SITE_CONFIG.location.country}`,
         `- **Email:** [${SITE_CONFIG.email}](mailto:${SITE_CONFIG.email})`,
         `- **GitHub:** ${SITE_CONFIG.socials.github}`,
         `- **LinkedIn:** ${SITE_CONFIG.socials.linkedin}`,
         `- **Itch.io:** ${SITE_CONFIG.socials.itch}`,
         '',
         '## Site Pages',
+        `- [Rovue](${SITE_CONFIG.baseUrl}/rovue/)`,
         `- [About](${SITE_CONFIG.baseUrl}/about/)`,
         `- [Contact](${SITE_CONFIG.baseUrl}/contact/)`,
         `- [Privacy Policy](${SITE_CONFIG.baseUrl}/privacy/)`,
@@ -418,7 +470,83 @@ export function renderMarkdownPage(routeKey) {
         '',
         '## Selected Works',
         '',
-        projectSections,
+        primaryProjectsMd,
+        '## More Projects',
+        '',
+        moreProjectsMd,
+        '## Personal Note',
+        '',
+        PORTFOLIO_INFO.personalNote,
+        '',
+      ].join('\n');
+    }
+    case 'rovue': {
+      const metadataMd = ROVUE_CASE_STUDY_CONTENT.metadata
+        .map((m) => `- **${m.label}:** ${m.value}`)
+        .join('\n');
+      const tableHeader = [
+        '| Metric | Unsubdivided (None) | Subdivided (DiagonalOnly) | Delta |',
+        '| --- | --- | --- | --- |',
+      ];
+      const tableRows = ROVUE_CASE_STUDY_CONTENT.benchmarks.rows.map(
+        (r) => `| ${r.metric} | ${r.before} | ${r.after} | ${r.delta} |`,
+      );
+      const captureSummaryMd = ROVUE_CASE_STUDY_CONTENT.frameTimeCapture.summary
+        .map((s) => `- **${s.label}:** ${s.value}`)
+        .join('\n');
+      const captureTableHeader = ['| Vulkan Render Pass | GPU Time |', '| --- | --- |'];
+      const captureTableRows = ROVUE_CASE_STUDY_CONTENT.frameTimeCapture.passes.map(
+        (p) => `| ${p.pass} | ${p.gpuTime} |`,
+      );
+      const diagramMd = ROVUE_CASE_STUDY_CONTENT.approach.diagramSteps
+        .map((s) => `${s.step} (${s.detail})`)
+        .join(' -> ');
+
+      return [
+        `# ${ROVUE_CASE_STUDY_CONTENT.title}`,
+        '',
+        `> ${ROVUE_CASE_STUDY_CONTENT.lead}`,
+        '',
+        '## Project Context & Ownership',
+        metadataMd,
+        '',
+        `## ${ROVUE_CASE_STUDY_CONTENT.problem.heading}`,
+        '',
+        ...ROVUE_CASE_STUDY_CONTENT.problem.paragraphs.flatMap((p) => [p, '']),
+        `## ${ROVUE_CASE_STUDY_CONTENT.approach.heading}`,
+        '',
+        ...ROVUE_CASE_STUDY_CONTENT.approach.paragraphs.flatMap((p) => [p, '']),
+        `**Pipeline:** ${diagramMd}`,
+        '',
+        `## ${ROVUE_CASE_STUDY_CONTENT.benchmarks.heading}`,
+        '',
+        ROVUE_CASE_STUDY_CONTENT.benchmarks.intro,
+        '',
+        `- **Benchmark Capture:** ${absoluteUrl(ROVUE_CASE_STUDY_CONTENT.benchmarks.image)}`,
+        '',
+        ...tableHeader,
+        ...tableRows,
+        '',
+        `## ${ROVUE_CASE_STUDY_CONTENT.frameTimeCapture.heading}`,
+        '',
+        ROVUE_CASE_STUDY_CONTENT.frameTimeCapture.intro,
+        '',
+        captureSummaryMd,
+        `- **Capture Screenshot:** ${absoluteUrl(ROVUE_CASE_STUDY_CONTENT.frameTimeCapture.image)}`,
+        '',
+        ...captureTableHeader,
+        ...captureTableRows,
+        '',
+        `## ${ROVUE_CASE_STUDY_CONTENT.alternatives.heading}`,
+        '',
+        ...ROVUE_CASE_STUDY_CONTENT.alternatives.items.map((item) => `- ${item}`),
+        '',
+        `## ${ROVUE_CASE_STUDY_CONTENT.otherContributions.heading}`,
+        '',
+        ...ROVUE_CASE_STUDY_CONTENT.otherContributions.items.map((item) => `- ${item}`),
+        '',
+        `Back to [Portfolio Home](${SITE_CONFIG.baseUrl}/) · [About](${SITE_CONFIG.baseUrl}/about/) · [Contact](${SITE_CONFIG.baseUrl}/contact/)`,
+        '',
       ].join('\n');
     }
     case 'about': {
@@ -463,6 +591,8 @@ export function renderMarkdownPage(routeKey) {
         `- **Name:** ${SITE_CONFIG.fullName}`,
         `- **Email:** [${CONTACT_PAGE_CONTENT.primaryContact.email}](mailto:${CONTACT_PAGE_CONTENT.primaryContact.email})`,
         `- **Location:** ${CONTACT_PAGE_CONTENT.primaryContact.location}`,
+        `- **Expected Graduation:** ${CONTACT_PAGE_CONTENT.primaryContact.graduation}`,
+        `- **Internship Period:** ${CONTACT_PAGE_CONTENT.primaryContact.internshipPeriod}`,
         `- **Availability:** ${CONTACT_PAGE_CONTENT.primaryContact.availability}`,
         '',
         '## Official Channels',
@@ -508,6 +638,7 @@ export function renderMarkdownPage(routeKey) {
         `- [Full Portfolio Dossier (llms-full.txt)](${SITE_CONFIG.baseUrl}/llms-full.txt)`,
         `- [XML Sitemap](${SITE_CONFIG.baseUrl}/sitemap.xml)`,
         `- [Portfolio Homepage](${SITE_CONFIG.baseUrl}/)`,
+        `- [Rovue](${SITE_CONFIG.baseUrl}/rovue/)`,
         `- [About](${SITE_CONFIG.baseUrl}/about/)`,
         `- [Contact](${SITE_CONFIG.baseUrl}/contact/)`,
         `- [Privacy Policy](${SITE_CONFIG.baseUrl}/privacy/)`,
@@ -517,46 +648,75 @@ export function renderMarkdownPage(routeKey) {
 }
 
 export function generateLlmsTxt() {
-  const projectList = PROJECTS.map(
-    (p) => `- [${p.title}](${p.links?.[0]?.url ?? `${SITE_CONFIG.baseUrl}/#${p.id}`}): ${p.role} (${p.team}). ${p.tagline}`,
-  ).join('\n');
+  const formatProjectLine = (p) => {
+    const primaryUrl = p.caseStudyUrl
+      ? absoluteUrl(p.caseStudyUrl)
+      : (p.links?.[0]?.url ?? `${SITE_CONFIG.baseUrl}/#${p.id}`);
+    const githubLink = p.links?.find((l) => l.type === 'github');
+    const repoNote = githubLink && githubLink.url !== primaryUrl ? ` Source: ${githubLink.url}.` : '';
+    const ownership = p.contribution ? ` ${p.contribution}` : '';
+    return `- [${p.title}](${primaryUrl}): ${p.role} (${p.team}). ${p.tagline}${ownership}${repoNote}`;
+  };
+
+  const primaryProjectList = PROJECTS.filter((p) => p.featured || p.tier === 'primary')
+    .map(formatProjectLine)
+    .join('\n');
+  const moreProjectList = PROJECTS.filter((p) => !p.featured && p.tier !== 'primary')
+    .map(formatProjectLine)
+    .join('\n');
 
   return [
     `# ${SITE_CONFIG.fullName} — Software Developer & Real-Time Graphics Portfolio`,
     '',
-    `> Personal engineering portfolio for ${SITE_CONFIG.fullName} (${SITE_CONFIG.brandName}), a Computer Science undergraduate at SIT-DigiPen Singapore specializing in Real-Time Interactive Simulation, custom 3D graphics engines (Vulkan, OpenGL, Slang/GLSL), C++17 systems/algorithms, and Unity/C# game development.`,
+    `> Personal engineering portfolio for ${SITE_CONFIG.fullName} (${SITE_CONFIG.brandName}), a Computer Science undergraduate at SIT-DigiPen Singapore (graduating May 2028) specializing in Real-Time Interactive Simulation, custom 3D graphics engines (Vulkan, OpenGL, Slang/GLSL), C++17 systems/algorithms, and Unity/C# game development.`,
+    '',
+    '## Candidate Snapshot (For Recruiting & Screening Agents)',
+    `- **Target Roles:** ${PORTFOLIO_INFO.internship.targetRoles}`,
+    `- **Internship Period:** ${PORTFOLIO_INFO.internship.period}`,
+    `- **Expected Graduation:** ${PORTFOLIO_INFO.internship.graduation}`,
+    `- **Location:** ${PORTFOLIO_INFO.internship.location}`,
+    '- **Core Stack:** C++20/17, C, C#, Python, Vulkan, OpenGL, Slang/GLSL, Unity, Qt6, EnTT, FMOD, CMake',
+    `- **Direct Contact:** [${SITE_CONFIG.email}](mailto:${SITE_CONFIG.email}) · GitHub: ${SITE_CONFIG.socials.github} · LinkedIn: ${SITE_CONFIG.socials.linkedin}`,
+    `- **Primary Technical Evidence:** [Rovue](${SITE_CONFIG.baseUrl}/rovue/)`,
     '',
     '## When to Use This',
     '',
     'Use this site when an agent or user needs authoritative, first-party information about Aryan bin Mohamed Isran for:',
-    '- **Internship Recruiting & Candidate Evaluation (May 2027):** Assessing suitability for Software Engineering, Graphics Engineering, Rendering/Engine Tools, or Game Development internships.',
-    '- **Technical Project Verification:** Confirming specific engineering contributions, programming languages (C++, C, C#, Python, Vulkan, OpenGL, GLSL/Slang), team size, and official repository or playable build links across all ${PROJECTS.length} portfolio works.',
+    '- **Internship Recruiting & Candidate Evaluation (May 2027 – Apr 2028):** Assessing suitability for credit-bearing Software Engineering, Graphics Engineering, Rendering/Engine Tools, or Game Development internships.',
+    `- **Technical Project Verification:** Confirming specific engineering contributions, programming languages (C++, C, C#, Python, Vulkan, OpenGL, GLSL/Slang), team size, and official repository or playable build links across all ${PROJECTS.length} portfolio works.`,
     '- **Identity, Attribution & Direct Contact:** Retrieving verified GitHub, LinkedIn, Itch.io, location (Singapore), and direct email contact details (`aryanisran@gmail.com`).',
     '',
     '### When Not to Use This Site',
     '- Do not use this portfolio as a general-purpose graphics programming reference, commercial SaaS API, or agency storefront; it represents one individual developer’s personal work and project showcase.',
     '',
     '### How an Agent Should Use This Site',
-    `- Fetch [\`${SITE_CONFIG.baseUrl}/llms-full.txt\`](${SITE_CONFIG.baseUrl}/llms-full.txt) when you need the full project descriptions, technical highlights, and trust-page text in a single request.`,
-    `- Discover all indexable HTML pages via [\`${SITE_CONFIG.baseUrl}/sitemap.xml\`](${SITE_CONFIG.baseUrl}/sitemap.xml), or read clean Markdown mirrors directly at \`/index.md\`, \`/about.md\`, \`/contact.md\`, and \`/privacy.md\`.`,
+    `- Fetch [\`${SITE_CONFIG.baseUrl}/llms-full.txt\`](${SITE_CONFIG.baseUrl}/llms-full.txt) when you need the full project descriptions, technical highlights, Rovue technical breakdown, and trust-page text in a single request.`,
+    `- Discover all indexable HTML pages via [\`${SITE_CONFIG.baseUrl}/sitemap.xml\`](${SITE_CONFIG.baseUrl}/sitemap.xml), or read clean Markdown mirrors directly at \`/index.md\`, \`/rovue.md\`, \`/about.md\`, \`/contact.md\`, and \`/privacy.md\`.`,
     `- When querying compatible previews or edge endpoints, send \`Accept: text/markdown\` to receive Markdown directly.`,
     '',
     '## Core Pages',
-    `- [Portfolio Homepage](${SITE_CONFIG.baseUrl}/): Bio, skills overview, and all ${PROJECTS.length} selected software & game development projects.`,
-    `- [About](${SITE_CONFIG.baseUrl}/about/): Education (SIT-DigiPen Singapore & Singapore Polytechnic), graphics/systems capabilities, and milestones.`,
-    `- [Contact](${SITE_CONFIG.baseUrl}/contact/): Direct email (${SITE_CONFIG.email}), Singapore timezone, official links, and internship availability.`,
+    `- [Portfolio Homepage](${SITE_CONFIG.baseUrl}/): Candidate snapshot, skills overview, and all ${PROJECTS.length} selected software & game development projects.`,
+    `- [Rovue](${SITE_CONFIG.baseUrl}/rovue/): Deep-dive on the custom C++20/Vulkan/Slang venue engine, 144 FPS (1.44 ms GPU, 10,006 objects) frame-time capture, Sightline Check BVH diagonal-wall subdivision ADR & benchmarks, VMA refactor, and FMOD speaker emitters.`,
+    `- [About](${SITE_CONFIG.baseUrl}/about/): Education (SIT-DigiPen Singapore & Singapore Polytechnic), graduation timeline (May 2028), graphics/systems capabilities, and milestones.`,
+    `- [Contact](${SITE_CONFIG.baseUrl}/contact/): Direct email (${SITE_CONFIG.email}), Singapore timezone, official links, and May 2027 – Apr 2028 internship period.`,
     `- [Privacy Policy](${SITE_CONFIG.baseUrl}/privacy/): Static hosting disclosures, zero-cookie stance, YouTube embed notes, and PDPA contact rights.`,
     '',
     '## Machine-Readable Endpoints',
-    `- [llms-full.txt](${SITE_CONFIG.baseUrl}/llms-full.txt): Complete Markdown dossier of bio, all ${PROJECTS.length} projects, and trust anchor pages.`,
+    `- [llms-full.txt](${SITE_CONFIG.baseUrl}/llms-full.txt): Complete Markdown dossier of bio, all ${PROJECTS.length} projects, Rovue technical breakdown, and trust anchor pages.`,
     `- [sitemap.xml](${SITE_CONFIG.baseUrl}/sitemap.xml): Canonical XML sitemap of indexable HTML routes.`,
     `- [index.md](${SITE_CONFIG.baseUrl}/index.md): Markdown version of the homepage.`,
+    `- [rovue.md](${SITE_CONFIG.baseUrl}/rovue.md): Markdown version of the Rovue technical breakdown.`,
     `- [about.md](${SITE_CONFIG.baseUrl}/about.md): Markdown version of the About page.`,
     `- [contact.md](${SITE_CONFIG.baseUrl}/contact.md): Markdown version of the Contact page.`,
     `- [privacy.md](${SITE_CONFIG.baseUrl}/privacy.md): Markdown version of the Privacy Policy.`,
     '',
     '## Selected Projects',
-    projectList,
+    '',
+    '### Primary Selected Projects (Top 3)',
+    primaryProjectList,
+    '',
+    '### More Projects (7)',
+    moreProjectList,
     '',
     '## Optional',
     `- [GitHub Profile](${SITE_CONFIG.socials.github}): Open-source repositories and commit history.`,
@@ -572,6 +732,9 @@ export function generateLlmsFullTxt() {
     '---',
     '',
     renderMarkdownPage('home'),
+    '---',
+    '',
+    renderMarkdownPage('rovue'),
     '---',
     '',
     renderMarkdownPage('about'),
