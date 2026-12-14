@@ -44,6 +44,7 @@ function extractJsonLdBlocks(html) {
 
 const INDEXABLE_HTML_PAGES = [
   { file: 'index.html', canonical: 'https://aryanisran.github.io/' },
+  { file: 'rovue/index.html', canonical: 'https://aryanisran.github.io/rovue/' },
   { file: 'about/index.html', canonical: 'https://aryanisran.github.io/about/' },
   { file: 'contact/index.html', canonical: 'https://aryanisran.github.io/contact/' },
   { file: 'privacy/index.html', canonical: 'https://aryanisran.github.io/privacy/' },
@@ -120,6 +121,36 @@ test('homepage dist/index.html contains valid JSON-LD and discoverable keywords'
       `Homepage visible text missing keyword "${kw}"`,
     );
   }
+
+  assert.match(html, /id="rovue"/);
+  assert.match(html, /href="\/rovue\/"/);
+  assert.match(html, /May 2028/);
+  assert.match(html, /May 2027/);
+  assert.match(html, /144 FPS/);
+  assert.match(html, /10,006/);
+  assert.doesNotMatch(html, /Glutinous_Green/i);
+
+  const rovueHtml = await fs.readFile(path.join(DIST_DIR, 'rovue', 'index.html'), 'utf8');
+  assert.match(rovueHtml, /rovue-frame-time\.png/);
+  assert.match(rovueHtml, /rovue-bvh-benchmark\.png/);
+  assert.match(rovueHtml, /1\.44 ms/);
+  assert.match(rovueHtml, /10,006/);
+  assert.match(rovueHtml, /8\.187 ms/);
+
+  const contributionMatches = html.match(/class="project-contribution"/g) ?? [];
+  assert.equal(contributionMatches.length, 6, 'Expected 6 team projects with visible I built lines');
+
+  const expectedPublicRepos = [
+    'https://github.com/aryanisran/Seam-Carving',
+    'https://github.com/aryanisran/tft-match-notes',
+    'https://github.com/aryanisran/LD49',
+    'https://github.com/aryanisran/unstable-rocket-advance',
+    'https://github.com/aryanisran/GMTK-Jam-2020',
+    'https://github.com/aryanisran/snakegba',
+  ];
+  for (const repoUrl of expectedPublicRepos) {
+    assert.ok(html.includes(`href="${repoUrl}"`), `Homepage HTML missing link ${repoUrl}`);
+  }
 });
 
 test('dist contains valid machine-readable files, sitemap, robots, og-image, and markdown mirrors', async () => {
@@ -127,6 +158,7 @@ test('dist contains valid machine-readable files, sitemap, robots, og-image, and
     '404.html',
     '404.md',
     'index.md',
+    'rovue.md',
     'about.md',
     'contact.md',
     'privacy.md',
@@ -170,6 +202,20 @@ test('accessibility, reduced-motion CSS, and optimized media poster checks', asy
   assert.ok(
     takopakiStat.size < 600 * 1024,
     `Expected optimized takopaki-vr-poster.jpg < 600 KB, got ${Math.round(takopakiStat.size / 1024)} KB`,
+  );
+
+  const captureStat = await fs.stat(path.join(DIST_DIR, 'media', 'rovue-frame-time.png'));
+  assert.ok(captureStat.size > 0, 'rovue-frame-time.png is empty');
+  assert.ok(
+    captureStat.size < 600 * 1024,
+    `Expected rovue-frame-time.png < 600 KB, got ${Math.round(captureStat.size / 1024)} KB`,
+  );
+
+  const bvhStat = await fs.stat(path.join(DIST_DIR, 'media', 'rovue-bvh-benchmark.png'));
+  assert.ok(bvhStat.size > 0, 'rovue-bvh-benchmark.png is empty');
+  assert.ok(
+    bvhStat.size < 600 * 1024,
+    `Expected rovue-bvh-benchmark.png < 600 KB, got ${Math.round(bvhStat.size / 1024)} KB`,
   );
 
   const mediaDir = path.join(DIST_DIR, 'media');

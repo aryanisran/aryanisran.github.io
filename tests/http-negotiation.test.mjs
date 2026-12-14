@@ -76,7 +76,7 @@ test('vite preview serves negotiated Markdown, HTML, machine files, and 404s', a
   });
 
   await t.test('trust anchor routes serve HTML and Markdown', async () => {
-    for (const route of ['/about/', '/contact/', '/privacy/']) {
+    for (const route of ['/rovue/', '/about/', '/contact/', '/privacy/']) {
       const htmlRes = await fetch(`${baseUrl}${route}`, { headers: { Accept: 'text/html' } });
       assert.equal(htmlRes.status, 200, `${route} HTML status`);
       assert.match(htmlRes.headers.get('content-type') || '', /^text\/html\b/i);
@@ -150,7 +150,7 @@ test('vite dev serves routes, machine endpoints, Markdown negotiation, and 404s'
 
   await waitForServer(baseUrl);
 
-  for (const route of ['/', '/about/', '/contact/', '/privacy/']) {
+  for (const route of ['/', '/rovue/', '/about/', '/contact/', '/privacy/']) {
     const htmlRes = await fetch(`${baseUrl}${route}`, { headers: { Accept: 'text/html' } });
     assert.equal(htmlRes.status, 200, `dev ${route} HTML status`);
     assert.match(htmlRes.headers.get('vary') || '', /\baccept\b/i);

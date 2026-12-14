@@ -37,6 +37,8 @@ test('resolveStaticRoute and isDirectAssetPath handle pages, 404s, and static as
     htmlPath: '/index.html',
     mdPath: '/index.md',
   });
+  assert.equal(resolveStaticRoute('/rovue').routeKey, 'rovue');
+  assert.equal(resolveStaticRoute('/rovue/').status, 200);
   assert.equal(resolveStaticRoute('/about').routeKey, 'about');
   assert.equal(resolveStaticRoute('/about/').status, 200);
   assert.equal(resolveStaticRoute('/contact/').routeKey, 'contact');
@@ -111,6 +113,15 @@ test('llms.txt, llms-full.txt, sitemap.xml, robots.txt, and 404.md satisfy proto
   assert.match(llms, /^> /m);
   assert.match(llms, /^## When to Use This/m);
   assert.match(llms, /When Not to Use This Site/);
+  assert.match(llms, /## Candidate Snapshot/);
+  assert.match(llms, /May 2028/);
+  assert.match(llms, /May 2027 – Apr 2028/);
+  assert.match(llms, /https:\/\/aryanisran\.github\.io\/rovue\//);
+  assert.match(llms, /144 FPS/);
+  assert.match(llms, /1\.44 ms/);
+  assert.match(llms, /10,006/);
+  assert.doesNotMatch(llms, /\$\{/);
+  assert.doesNotMatch(llms, /Glutinous_Green/i);
   assert.match(llms, /https:\/\/aryanisran\.github\.io\/llms-full\.txt/);
   assert.match(llms, /https:\/\/aryanisran\.github\.io\/sitemap\.xml/);
 
@@ -120,9 +131,30 @@ test('llms.txt, llms-full.txt, sitemap.xml, robots.txt, and 404.md satisfy proto
   assert.match(llmsFull, /Beat Em Up!/);
   assert.match(llmsFull, /Privacy Policy/);
 
+  const mdRovue = renderMarkdownPage('rovue');
+  assert.match(mdRovue, /679/);
+  assert.match(mdRovue, /0\.190 ms/);
+  assert.match(mdRovue, /8\.187 ms/);
+  assert.match(mdRovue, /36\.3 KB/);
+  assert.match(mdRovue, /144 FPS/);
+  assert.match(mdRovue, /6\.93 ms/);
+  assert.match(mdRovue, /1\.44 ms/);
+  assert.match(mdRovue, /0\.42 ms/);
+  assert.match(mdRovue, /0\.12 ms/);
+  assert.match(mdRovue, /0\.84 ms/);
+  assert.match(mdRovue, /0\.06 ms/);
+  assert.match(mdRovue, /10,006/);
+  assert.match(mdRovue, /rovue-bvh-benchmark\.png/);
+  assert.match(mdRovue, /rovue-frame-time\.png/);
+
+  const rovueSchemas = buildJsonLdScripts('rovue');
+  assert.ok(rovueSchemas.some((s) => s['@type'] === 'TechArticle'));
+  assert.ok(rovueSchemas.some((s) => s['@type'] === 'BreadcrumbList'));
+
   const sitemap = generateSitemapXml('2026-12-12');
   assert.match(sitemap, /^<\?xml version="1\.0" encoding="UTF-8"\?>/);
   assert.match(sitemap, /<loc>https:\/\/aryanisran\.github\.io\/<\/loc>/);
+  assert.match(sitemap, /<loc>https:\/\/aryanisran\.github\.io\/rovue\/<\/loc>/);
   assert.match(sitemap, /<loc>https:\/\/aryanisran\.github\.io\/about\/<\/loc>/);
   assert.match(sitemap, /<loc>https:\/\/aryanisran\.github\.io\/contact\/<\/loc>/);
   assert.match(sitemap, /<loc>https:\/\/aryanisran\.github\.io\/privacy\/<\/loc>/);
