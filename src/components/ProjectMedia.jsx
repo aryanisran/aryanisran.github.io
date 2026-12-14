@@ -96,7 +96,12 @@ function KineticFallback({ theme, title }) {
   }
 }
 
-export function ProjectMedia({ project, isActive = false, alwaysPlayVideo = false }) {
+export function ProjectMedia({
+  project,
+  isActive = false,
+  alwaysPlayVideo = false,
+  priority = false,
+}) {
   const { media, title, accentColor } = project;
   const videoRef = useRef(null);
   const [imgFailed, setImgFailed] = useState(false);
@@ -134,19 +139,23 @@ export function ProjectMedia({ project, isActive = false, alwaysPlayVideo = fals
             className="project-media-el"
             src={staticPoster}
             alt={`${title} visual preview`}
-            loading="lazy"
+            loading={priority ? 'eager' : 'lazy'}
+            fetchPriority={priority ? 'high' : undefined}
+            decoding="async"
             onError={() => setImgFailed(true)}
           />
-          <video
-            ref={videoRef}
-            className={`project-media-el project-media-video ${shouldPlayVideo ? 'is-visible' : ''}`}
-            src={media.video}
-            muted
-            loop
-            playsInline
-            preload="metadata"
-            aria-hidden={!shouldPlayVideo}
-          />
+          {shouldPlayVideo && (
+            <video
+              ref={videoRef}
+              className="project-media-el project-media-video is-visible"
+              src={media.video}
+              autoPlay
+              muted
+              loop
+              playsInline
+              preload="none"
+            />
+          )}
         </>
       ) : media?.video ? (
         <video
@@ -157,7 +166,7 @@ export function ProjectMedia({ project, isActive = false, alwaysPlayVideo = fals
           muted
           loop
           playsInline
-          preload="metadata"
+          preload="none"
         />
       ) : staticPoster && !imgFailed ? (
         <>
@@ -165,7 +174,9 @@ export function ProjectMedia({ project, isActive = false, alwaysPlayVideo = fals
             className="project-media-el"
             src={staticPoster}
             alt={`${title} visual preview`}
-            loading="lazy"
+            loading={priority ? 'eager' : 'lazy'}
+            fetchPriority={priority ? 'high' : undefined}
+            decoding="async"
             onError={() => setImgFailed(true)}
           />
           {shouldPlayAnimated && !animImgFailed && (

@@ -12,14 +12,6 @@ function assignTextureUrlModifier(loader, textureMap) {
   loader.manager = manager;
 }
 
-useLoader.preload(FBXLoader, '/models/rocket.fbx');
-useLoader.preload(FBXLoader, '/models/enemy.fbx');
-useLoader.preload(FBXLoader, '/models/gba-console.fbx');
-useLoader.preload(FBXLoader, '/models/takoyaki.fbx', (loader) => {
-  assignTextureUrlModifier(loader, '/models/takoyaki-diffuse.png');
-});
-useTexture.preload('/models/takoyaki-diffuse.png');
-
 class FbxErrorBoundary extends Component {
   constructor(props) {
     super(props);

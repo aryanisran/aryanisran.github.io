@@ -4,10 +4,6 @@ import { useTexture } from '@react-three/drei';
 import * as THREE from 'three';
 import { OBJLoader } from 'three/examples/jsm/loaders/OBJLoader.js';
 
-useLoader.preload(OBJLoader, '/models/rovue-seat.obj');
-useLoader.preload(OBJLoader, '/models/rovue-speaker.obj');
-useTexture.preload('/models/rovue-venue-atlas.png');
-
 class ObjErrorBoundary extends Component {
   constructor(props) {
     super(props);
