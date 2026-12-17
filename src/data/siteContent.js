@@ -20,7 +20,7 @@ export const SITE_CONFIG = {
   socials: {
     github: PORTFOLIO_INFO.socials.github,
     linkedin: PORTFOLIO_INFO.socials.linkedin,
-    itch: 'https://asdeph.itch.io/',
+    itch: 'https://aryanisran.itch.io/',
   },
   keywords: [
     'Real-Time Interactive Simulation',
@@ -238,8 +238,8 @@ export const CONTACT_PAGE_CONTENT = {
     },
     {
       label: 'Itch.io',
-      value: 'asdeph.itch.io',
-      href: 'https://asdeph.itch.io/',
+      value: 'aryanisran.itch.io',
+      href: 'https://aryanisran.itch.io/',
       note: 'Playable WebGL builds and downloadable GBA ROMs from game jams and hardware explorations.',
     },
   ],

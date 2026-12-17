@@ -385,7 +385,7 @@ export const PROJECTS = [
     links: [
       {
         label: 'Play on Itch.io',
-        url: 'https://asdeph.itch.io/snake-gba',
+        url: 'https://aryanisran.itch.io/snake-gba',
         type: 'play',
       },
       {
