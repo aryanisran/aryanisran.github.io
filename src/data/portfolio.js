@@ -261,7 +261,7 @@ export const PROJECTS = [
     links: [
       {
         label: 'Play on Itch.io',
-        url: 'https://asdeph.itch.io/unstable-rocket',
+        url: 'https://aryanisran.itch.io/unstable-rocket',
         type: 'play',
       },
       {
@@ -304,7 +304,7 @@ export const PROJECTS = [
     links: [
       {
         label: 'Play on Itch.io',
-        url: 'https://asdeph.itch.io/unstable-rocket-advance',
+        url: 'https://aryanisran.itch.io/unstable-rocket-advance',
         type: 'play',
       },
       {
@@ -344,7 +344,7 @@ export const PROJECTS = [
     links: [
       {
         label: 'Play on Itch.io',
-        url: 'https://asdeph.itch.io/weedwhacker',
+        url: 'https://aryanisran.itch.io/weedwhacker',
         type: 'play',
       },
       {
