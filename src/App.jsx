@@ -6,6 +6,7 @@ import { ProjectModal } from './components/ProjectModal';
 import { SiteFooter } from './components/SiteFooter';
 import { SiteNav } from './components/SiteNav';
 import { PORTFOLIO_INFO, PROJECTS } from './data/portfolio';
+import { useCoarsePointer } from './hooks/useCoarsePointer';
 import { useMobileScrollFocus } from './hooks/useMobileScrollFocus';
 import './index.css';
 
@@ -14,6 +15,7 @@ function App() {
   const [selectedProjectId, setSelectedProjectId] = useState(null);
   const leaveTimerRef = useRef(null);
 
+  const isCoarsePointer = useCoarsePointer();
   const scrollFocusedProjectId = useMobileScrollFocus(!selectedProjectId);
 
   useEffect(() => {
@@ -221,7 +223,8 @@ function App() {
       >
         <span className="stage-hud-dot" />
         <span className="stage-hud-label">
-          3D Stage &middot; {activeProject ? activeProject.title : 'Interactive Orbit'}
+          3D Stage &middot;{' '}
+          {activeProject ? activeProject.title : isCoarsePointer ? 'Ambient Orbit' : 'Interactive Orbit'}
         </span>
       </div>
 

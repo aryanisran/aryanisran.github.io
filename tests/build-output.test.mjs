@@ -197,6 +197,11 @@ test('accessibility, reduced-motion CSS, and optimized media poster checks', asy
   assert.ok(cssFile, 'Built CSS asset missing');
   const css = await fs.readFile(path.join(assetsDir, cssFile), 'utf8');
   assert.match(css, /prefers-reduced-motion:\s*reduce/i);
+  assert.match(
+    css,
+    /@media\s*\(hover:\s*none\)\s*,\s*\(pointer:\s*coarse\)\s*\{[\s\S]*?\.canvas-container[\s\S]*?pointer-events:\s*none[\s\S]*?touch-action:\s*auto[\s\S]*?\.content\s*\{[\s\S]*?pointer-events:\s*auto/i,
+    'Built CSS missing coarse-pointer/no-hover scroll preservation rules',
+  );
 
   const takopakiStat = await fs.stat(path.join(DIST_DIR, 'media', 'takopaki-vr-poster.jpg'));
   assert.ok(

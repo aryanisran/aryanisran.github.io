@@ -49,6 +49,19 @@ body {
   pointer-events: auto;
 }
 
+@media (hover: none), (pointer: coarse) {
+  .canvas-container,
+  .canvas-container > div,
+  .canvas-container canvas {
+    pointer-events: none !important;
+    touch-action: auto !important;
+  }
+
+  .content {
+    pointer-events: auto;
+  }
+}
+
 /* Navbar */
 .navbar {
   position: sticky;

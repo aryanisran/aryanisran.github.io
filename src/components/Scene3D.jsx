@@ -5,6 +5,7 @@ import * as THREE from 'three';
 import { FbxModel } from './FbxModel';
 import { ObjModel } from './ObjModel';
 import { ProceduralModel, VoxelSnake } from './ProceduralModels';
+import { useCoarsePointer } from '../hooks/useCoarsePointer';
 
 const GBA_CONSOLE_MODEL_SRC = '/models/gba-console.fbx';
 
@@ -479,13 +480,57 @@ function DynamicLighting({ accentColor }) {
   );
 }
 
+function AutoOrbitCamera({ enabled, speed = 0.3 }) {
+  const camera = useThree((state) => state.camera);
+  const offsetRef = useRef(new THREE.Vector3());
+
+  useFrame((_, delta) => {
+    if (!enabled) return;
+    const clampedDelta = Math.min(delta, 0.1);
+    const angle = -((2 * Math.PI * speed) / 60) * clampedDelta;
+    offsetRef.current.copy(camera.position);
+    offsetRef.current.applyAxisAngle(THREE.Object3D.DEFAULT_UP, angle);
+    camera.position.copy(offsetRef.current);
+    camera.lookAt(0, 0, 0);
+  });
+
+  return null;
+}
+
+function DesktopOrbitControls({ reducedMotion }) {
+  const controlsRef = useRef(null);
+
+  useEffect(() => {
+    const domElement = controlsRef.current?.domElement;
+    if (domElement) {
+      domElement.style.setProperty('touch-action', 'auto');
+    }
+  }, []);
+
+  return (
+    <OrbitControls
+      ref={controlsRef}
+      enableZoom={false}
+      enablePan={false}
+      touches={{ ONE: null, TWO: null }}
+      autoRotate={!reducedMotion}
+      autoRotateSpeed={0.3}
+    />
+  );
+}
+
 export function Scene3D({ activeProject }) {
   const accentColor = activeProject?.accentColor ?? '#4facfe';
   const reducedMotion = useReducedMotion();
+  const coarsePointer = useCoarsePointer();
 
   return (
     <div className="canvas-container" aria-hidden="true">
-      <Canvas dpr={[1, 2]} camera={{ position: [0, 0, 8], fov: 45 }}>
+      <Canvas
+        dpr={[1, 2]}
+        camera={{ position: [0, 0, 8], fov: 45 }}
+        style={{ pointerEvents: coarsePointer ? 'none' : 'auto' }}
+      >
         <AdaptiveDpr pixelated />
         <DynamicLighting accentColor={accentColor} />
         <Stars
@@ -506,12 +551,11 @@ export function Scene3D({ activeProject }) {
           color={accentColor}
         />
         <StageContent activeProject={activeProject} reducedMotion={reducedMotion} />
-        <OrbitControls
-          enableZoom={false}
-          enablePan={false}
-          autoRotate={!reducedMotion}
-          autoRotateSpeed={0.3}
-        />
+        {coarsePointer ? (
+          <AutoOrbitCamera enabled={!reducedMotion} speed={0.3} />
+        ) : (
+          <DesktopOrbitControls reducedMotion={reducedMotion} />
+        )}
       </Canvas>
     </div>
   );

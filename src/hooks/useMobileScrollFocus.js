@@ -1,4 +1,5 @@
 import { useEffect, useState } from 'react';
+import { COARSE_POINTER_QUERY } from './useCoarsePointer';
 
 export function useMobileScrollFocus(enabled = true) {
   const [focusedId, setFocusedId] = useState(null);
@@ -8,7 +9,7 @@ export function useMobileScrollFocus(enabled = true) {
       return undefined;
     }
 
-    const mediaQuery = window.matchMedia('(hover: none), (pointer: coarse)');
+    const mediaQuery = window.matchMedia(COARSE_POINTER_QUERY);
     let observer = null;
     const ratios = new Map();
 
