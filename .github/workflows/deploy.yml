@@ -9,6 +9,10 @@ on:
       - 'docs/**'
       - 'LICENSE'
 
+  # Runs on a daily schedule to refresh GitHub contribution snapshot
+  schedule:
+    - cron: '0 2 * * *'
+
   # Allows you to run this workflow manually from the Actions tab
   workflow_dispatch:
 
@@ -38,6 +42,12 @@ jobs:
 
       - name: Install dependencies
         run: npm ci
+
+      - name: Sync GitHub contributions snapshot
+        env:
+          GH_CONTRIB_TOKEN: ${{ secrets.GH_CONTRIB_TOKEN }}
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: npm run sync:contributions
 
       - name: Lint the project
         run: npm run lint

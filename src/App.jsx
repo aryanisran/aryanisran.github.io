@@ -5,6 +5,7 @@ import { ProjectCard } from './components/ProjectCard';
 import { ProjectModal } from './components/ProjectModal';
 import { SiteFooter } from './components/SiteFooter';
 import { SiteNav } from './components/SiteNav';
+import githubContributions from './data/githubContributions.json';
 import { PORTFOLIO_INFO, PROJECTS } from './data/portfolio';
 import { useCoarsePointer } from './hooks/useCoarsePointer';
 import { useMobileScrollFocus } from './hooks/useMobileScrollFocus';
@@ -13,6 +14,7 @@ import './index.css';
 function App() {
   const [hoveredProjectId, setHoveredProjectId] = useState(null);
   const [selectedProjectId, setSelectedProjectId] = useState(null);
+  const [hoveredContributionDay, setHoveredContributionDay] = useState(null);
   const leaveTimerRef = useRef(null);
 
   const isCoarsePointer = useCoarsePointer();
@@ -102,9 +104,22 @@ function App() {
     [],
   );
 
+  const stageHudLabel = activeProject
+    ? activeProject.title
+    : !isCoarsePointer && hoveredContributionDay
+      ? `${hoveredContributionDay.date} · ${hoveredContributionDay.count} ${
+          hoveredContributionDay.count === 1 ? 'contribution' : 'contributions'
+        }`
+      : `GitHub Forest · ${githubContributions.totalContributions.toLocaleString(
+          'en-US',
+        )} contributions (1y)`;
+
   return (
     <>
-      <ClientScene3D activeProject={activeProject} />
+      <ClientScene3D
+        activeProject={activeProject}
+        onHoverDay={setHoveredContributionDay}
+      />
 
       <SiteNav currentPage="home" />
 
@@ -223,8 +238,7 @@ function App() {
       >
         <span className="stage-hud-dot" />
         <span className="stage-hud-label">
-          3D Stage &middot;{' '}
-          {activeProject ? activeProject.title : isCoarsePointer ? 'Ambient Orbit' : 'Interactive Orbit'}
+          3D Stage &middot; {stageHudLabel}
         </span>
       </div>
 

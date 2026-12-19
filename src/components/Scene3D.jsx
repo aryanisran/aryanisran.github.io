@@ -2,9 +2,11 @@ import { useEffect, useMemo, useRef, useState } from 'react';
 import { Canvas, useFrame, useThree } from '@react-three/fiber';
 import { AdaptiveDpr, Float, OrbitControls, Sparkles, Stars } from '@react-three/drei';
 import * as THREE from 'three';
+import { ContributionStage } from './ContributionStage';
 import { FbxModel } from './FbxModel';
 import { ObjModel } from './ObjModel';
 import { ProceduralModel, VoxelSnake } from './ProceduralModels';
+import githubContributions from '../data/githubContributions.json';
 import { useCoarsePointer } from '../hooks/useCoarsePointer';
 
 const GBA_CONSOLE_MODEL_SRC = '/models/gba-console.fbx';
@@ -336,7 +338,12 @@ function RovueStage({ model3d, accentColor, reducedMotion }) {
   );
 }
 
-function StageContent({ activeProject, reducedMotion }) {
+function StageContent({
+  activeProject,
+  reducedMotion,
+  coarsePointer,
+  onHoverDay,
+}) {
   const transitionRef = useRef();
   const offsetRef = useRef();
   const currentScaleRef = useRef(0.35);
@@ -345,6 +352,12 @@ function StageContent({ activeProject, reducedMotion }) {
 
   const activeKey = activeProject?.id ?? 'idle';
   const accentColor = activeProject?.accentColor ?? '#4facfe';
+
+  useEffect(() => {
+    if (activeProject) {
+      onHoverDay?.(null);
+    }
+  }, [activeProject, onHoverDay]);
 
   useEffect(() => {
     currentScaleRef.current = reducedMotion ? 1 : 0.35;
@@ -369,7 +382,15 @@ function StageContent({ activeProject, reducedMotion }) {
 
   const model3d = activeProject?.model3d;
 
-  let content = <ProceduralModel variant="idle" accentColor={accentColor} />;
+  let content = (
+    <ContributionStage
+      data={githubContributions}
+      accentColor={accentColor}
+      reducedMotion={reducedMotion}
+      interactive={!coarsePointer}
+      onHoverDay={onHoverDay}
+    />
+  );
 
   if (model3d) {
     switch (model3d.type) {
@@ -519,7 +540,7 @@ function DesktopOrbitControls({ reducedMotion }) {
   );
 }
 
-export function Scene3D({ activeProject }) {
+export function Scene3D({ activeProject, onHoverDay }) {
   const accentColor = activeProject?.accentColor ?? '#4facfe';
   const reducedMotion = useReducedMotion();
   const coarsePointer = useCoarsePointer();
@@ -550,7 +571,12 @@ export function Scene3D({ activeProject }) {
           opacity={0.45}
           color={accentColor}
         />
-        <StageContent activeProject={activeProject} reducedMotion={reducedMotion} />
+        <StageContent
+          activeProject={activeProject}
+          reducedMotion={reducedMotion}
+          coarsePointer={coarsePointer}
+          onHoverDay={onHoverDay}
+        />
         {coarsePointer ? (
           <AutoOrbitCamera enabled={!reducedMotion} speed={0.3} />
         ) : (

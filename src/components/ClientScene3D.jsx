@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react';
 
-export function ClientScene3D({ activeProject }) {
+export function ClientScene3D({ activeProject, onHoverDay }) {
   const [SceneComponent, setSceneComponent] = useState(null);
 
   useEffect(() => {
@@ -19,5 +19,5 @@ export function ClientScene3D({ activeProject }) {
     return <div className="canvas-container" aria-hidden="true" />;
   }
 
-  return <SceneComponent activeProject={activeProject} />;
+  return <SceneComponent activeProject={activeProject} onHoverDay={onHoverDay} />;
 }
