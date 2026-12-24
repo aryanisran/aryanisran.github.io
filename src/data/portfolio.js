@@ -212,6 +212,8 @@ export const PROJECTS = [
       type: 'fbx-takoyaki',
       src: '/models/takoyaki.fbx',
       textureMap: '/models/takoyaki-diffuse.png',
+      catSrc: '/models/takopaki-cat.fbx',
+      catTextureMap: '/models/takopaki-cat-diffuse.png',
       materialMode: 'lit',
       scale: 1,
     },

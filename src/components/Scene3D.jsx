@@ -97,6 +97,7 @@ function RocketStage({ model3d, accentColor, reducedMotion }) {
 
 function TakopakiStage({ model3d, accentColor, reducedMotion }) {
   const groupRef = useRef();
+  const catRef = useRef();
   const orbitARef = useRef();
   const orbitBRef = useRef();
 
@@ -104,41 +105,60 @@ function TakopakiStage({ model3d, accentColor, reducedMotion }) {
     if (reducedMotion) return;
     const t = state.clock.elapsedTime;
     if (groupRef.current) {
-      groupRef.current.rotation.y += delta * 0.35;
+      groupRef.current.rotation.y = Math.sin(t * 0.55) * 0.35;
+    }
+    if (catRef.current) {
+      catRef.current.position.y = Math.sin(t * 2.1) * 0.08;
     }
     if (orbitARef.current) {
       orbitARef.current.position.set(
-        Math.cos(t * 0.9) * 2.05,
+        Math.cos(t * 0.9) * 2.1,
         Math.sin(t * 1.4) * 0.55,
-        Math.sin(t * 0.9) * 2.05,
+        Math.sin(t * 0.9) * 2.1,
       );
       orbitARef.current.rotation.y += delta * 0.9;
       orbitARef.current.rotation.x += delta * 0.45;
     }
     if (orbitBRef.current) {
       orbitBRef.current.position.set(
-        Math.cos(t * 0.9 + Math.PI) * 2.15,
+        Math.cos(t * 0.9 + Math.PI) * 2.2,
         Math.cos(t * 1.2) * 0.65,
-        Math.sin(t * 0.9 + Math.PI) * 2.15,
+        Math.sin(t * 0.9 + Math.PI) * 2.2,
       );
       orbitBRef.current.rotation.y -= delta * 0.8;
       orbitBRef.current.rotation.z += delta * 0.4;
     }
   });
 
-  const fallback = <ProceduralModel variant="idle" accentColor={accentColor} />;
+  const takoyakiFallback = (
+    <FbxModel
+      src={model3d.src}
+      textureMap={model3d.textureMap}
+      materialMode={model3d.materialMode || 'lit'}
+      targetSize={2.6}
+      scale={model3d.scale || 1}
+      accentColor={accentColor}
+      fallback={<ProceduralModel variant="idle" accentColor={accentColor} />}
+    />
+  );
 
   return (
     <group ref={groupRef}>
-      <FbxModel
-        src={model3d.src}
-        textureMap={model3d.textureMap}
-        materialMode={model3d.materialMode || 'lit'}
-        targetSize={2.6}
-        scale={model3d.scale || 1}
-        accentColor={accentColor}
-        fallback={fallback}
-      />
+      <group ref={catRef}>
+        {model3d.catSrc ? (
+          <FbxModel
+            src={model3d.catSrc}
+            textureMap={model3d.catTextureMap}
+            materialMode={model3d.materialMode || 'lit'}
+            targetSize={2.8}
+            scale={model3d.scale || 1}
+            accentColor={accentColor}
+            fallback={takoyakiFallback}
+          />
+        ) : (
+          takoyakiFallback
+        )}
+      </group>
       <group ref={orbitARef}>
         <FbxModel
           src={model3d.src}
