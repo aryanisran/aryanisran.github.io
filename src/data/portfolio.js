@@ -9,21 +9,21 @@ export const PORTFOLIO_INFO = {
     linkedin: 'https://www.linkedin.com/in/aryanisran/',
   },
   internship: {
-    availabilityBadge: 'Seeking May 2027 – Apr 2028 Internships · Singapore',
-    targetRoles: 'Software Engineering, Real-Time Graphics & Game Development',
-    period: 'May 2027 – Apr 2028 (12 months, credit-bearing graduation requirement)',
+    availabilityBadge: 'Seeking May 2027 to Apr 2028 internships · Singapore',
+    targetRoles: 'Software engineering, real-time graphics, and game development',
+    period: 'May 2027 to Apr 2028 (12-month credit-bearing graduation requirement)',
     graduation: 'May 2028',
-    location: 'Singapore (SGT / UTC+8)',
+    location: 'Singapore (UTC+8)',
   },
   homepage: {
-    title: 'Software Developer · Real-Time Graphics & Game Development',
+    title: 'Software developer · Real-time graphics and game development',
     description:
-      "Welcome to my portfolio. I am thrilled you've come to visit my showcase of work that I've compiled over the years, which includes a combination of school work and personal projects. Take a look and feel free to get in touch if you'd like to discuss potential opportunities to work together.",
+      'Portfolio of Aryan bin Mohamed Isran, covering custom 3D graphics engines, systems programming, and game projects.',
   },
   about: {
     title: 'BSc Computer Science in Real-Time Interactive Simulation · SIT-DigiPen Singapore',
     description:
-      "I'm a Computer Science undergraduate at SIT-DigiPen Singapore (graduating May 2028) specializing in Real-Time Interactive Simulation. I build custom 3D graphics engines, shaders, and simulation systems in C++ (Vulkan, OpenGL, Slang/GLSL) and Unity/C# — currently Technical Lead on Rovue, a custom C++20, Vulkan, and Slang 3D engine rendering a 10,006-object stress test at 144 FPS (1.44 ms GPU), after shipping a cross-platform OpenGL rhythm-action fighter. Seeking credit-bearing Software Engineering, Graphics, or Game Development internships from May 2027 to Apr 2028.",
+      "I'm a Computer Science undergraduate in Real-Time Interactive Simulation at SIT-DigiPen Singapore, graduating in May 2028. I build custom 3D graphics engines, shaders, and simulation systems in C++, Vulkan, OpenGL, Slang, GLSL, and Unity with C#. As Technical Lead on Rovue, I work on a C++20, Vulkan, and Slang 3D engine that renders a 10,006-object stress test at 144 FPS and 1.44 ms GPU time; previously, I built the cross-platform OpenGL rendering stack for a rhythm-action game. Seeking a 12-month credit-bearing software engineering, graphics, or game development internship from May 2027 to Apr 2028.",
   },
   personalNote:
     "When I'm not coding, I spend my time and money on 4 other C's: Concerts 🎟️, Cards 🎴, Climbs 🧗‍♂️, and Cats 😼",
@@ -40,16 +40,16 @@ export const PROJECTS = [
     accentColor: '#38bdf8',
     caseStudyUrl: '/rovue/',
     tagline:
-      'Custom C++20/Vulkan/Slang 3D venue seat-preview and acoustic simulation suite for event organisers and concertgoers.',
+      'A custom C++20, Vulkan, and Slang 3D venue editor and acoustic simulation tool for concert organisers and attendees.',
     description:
-      'A desktop venue simulation suite built on a custom C++20, Vulkan, and Slang engine with Qt6 tooling and FMOD spatial audio, enabling event organisers to author concert halls, validate seat sightlines, and bake room acoustics while letting attendees preview real 3D seat views and sound before booking.',
+      'Rovue is a desktop venue simulation app built on a custom C++20, Vulkan, and Slang engine with Qt6 tools and FMOD spatial audio. Event organisers build concert halls, check seat sightlines, and bake room acoustics. Attendees preview 3D seat views and room sound before booking.',
     contribution:
-      'I built the EnTT scene architecture, UUID ResourceManager with live OS FileWatcher hot-reloading, Vulkan Memory Allocator (VMA) refactor, spatial FMOD speaker emitter mapping, and the BVH-accelerated Sightline Check heatmap tool.',
+      'I built the EnTT scene layer, the UUID ResourceManager with OS FileWatcher hot-reloading, the Vulkan Memory Allocator refactor, FMOD speaker emitter mapping, and the BVH Sightline Check heatmap tool.',
     highlights: [
-      'Built the initial Vulkan setup, GLSL shader compilation, and VkGraphicsPipeline, then refactored raw 1:1 VkDeviceMemory allocations into Vulkan Memory Allocator (VMA) (to scale past typical driver allocation limits) with persistent host mapping and vmaFlushAllocation; captured 144 FPS (6.93 ms frame, 1.44 ms GPU across 4 Vulkan passes) on a 10,006-object stress test.',
-      'Engineered the EnTT scene architecture, runtime UUID-indexed ResourceManager, Resource Browser, and OS FileWatcher hot-reloading with graceful fallback assets and teardown-safe lifecycle management.',
-      'Built the Editor Sightline Check system: orthographic heatmap view, 11-ray stage visibility evaluator cached in SightlineQualityComponent, SightlinePanel analytics, and diagonal wall BVH subdivision eliminating 7/7 false back-row obstructions across 679 seats (7,469 rays) for +6.7 KB memory and +0.023 ms build time.',
-      'Mapped VenueDocument layout speakers into spatial FMOD emitters across editor, viewer, attendee, and headless RovueBake CLI, while setting up GitHub Actions CI, RVU_DEBUG_DRAW toggles, and Inno Setup installers as Technical Lead.',
+      'Built the initial Vulkan setup, GLSL shader compilation, and VkGraphicsPipeline, then replaced 1-to-1 VkDeviceMemory allocations with Vulkan Memory Allocator using persistent host mapping and vmaFlushAllocation to stay under driver allocation limits. On a 10,006-object stress test, the renderer runs at 144 FPS with 6.93 ms frame time and 1.44 ms GPU time across 4 Vulkan passes.',
+      'Built the EnTT scene layer, UUID-indexed ResourceManager, Resource Browser, and OS FileWatcher hot-reloading. Missing assets fall back to a default box mesh and magenta texture, and shutdown releases all resources without crashes.',
+      'Built the Editor Sightline Check tool with an orthographic heatmap view, an 11-ray stage visibility check cached in SightlineQualityComponent, and SightlinePanel reports. Added diagonal wall BVH subdivision that removed all 7 false back-row obstructions across 679 seats and 7,469 rays for 6.7 KB more memory and 0.023 ms more build time.',
+      'Mapped VenueDocument layout speakers to spatial FMOD emitters across the editor, viewer, attendee app, and headless RovueBake CLI, and set up GitHub Actions CI, RVU_DEBUG_DRAW toggles, and Inno Setup installers.',
     ],
     tags: ['C++20', 'Vulkan', 'Slang', 'Qt6', 'EnTT', 'FMOD', 'CMake'],
     media: {
@@ -72,19 +72,18 @@ export const PROJECTS = [
     id: 'beat-em-up',
     tier: 'primary',
     title: 'Beat Em Up!',
-    role: 'Programmer & Graphics Champion',
+    role: 'Programmer and Graphics Champion',
     team: 'Team of 8 · GAM250',
     accentColor: '#ff4d8d',
     tagline:
-      'Story-driven rhythm-action brawler where combat, movement, and visual impact lock to the soundtrack.',
+      'A rhythm-action brawler where combat and movement trigger on the soundtrack beat.',
     description:
-      'A story-driven rhythm-action game blending fast-paced combat with music-driven gameplay, where battles, movement, and strikes are synchronized to the beat of the soundtrack. Built for GAM250 with a team of 8 (Team DonutDisturb), where I served as Programmer and Graphics Champion.',
+      'Beat Em Up! is a rhythm-action game where movement, attacks, and enemy timing match the soundtrack beat. Our 8-person DigiPen team, Team DonutDisturb, built it for GAM250, and I worked as Programmer and Graphics Champion.',
     contribution:
-      'I built the cross-platform OpenGL/GLSL rendering stack (shaders, framebuffers, FreeType, MPEG playback) and in-editor 2D animation pipeline tools.',
+      'I built the cross-platform OpenGL and GLSL rendering stack, including shaders, framebuffers, FreeType text, and MPEG video playback, along with the in-editor 2D animation tools.',
     highlights: [
-      'Built the custom cross-platform OpenGL/GLSL rendering stack: sprite, GUI, line, and video shaders, framebuffers, camera and GUI systems, FreeType font rendering, and MPEG video playback.',
-      'Architected the 2D animation runtime and in-editor art pipeline tools (Spritesheet Editor, Animator/State-Machine Editor, Animation Sequencer, Asset Browser, and Build Size Analyzer).',
-      'Collaborated across art, audio, design, and engineering inside an 8-person DigiPen team.',
+      'Built the cross-platform OpenGL and GLSL rendering stack, including sprite, GUI, line, and video shaders, framebuffers, camera and GUI systems, FreeType font rendering, and MPEG video playback.',
+      'Built the 2D animation runtime and five editor tools: the Spritesheet Editor, the Animator and State-Machine Editor, the Animation Sequencer, the Asset Browser, and the Build Size Analyzer.',
     ],
     tags: ['C++', 'OpenGL', 'GLSL', 'C#', 'CMake'],
     media: {
@@ -100,7 +99,7 @@ export const PROJECTS = [
     },
     links: [
       {
-        label: 'Watch Playlist',
+        label: 'Watch playlist',
         url: 'https://youtu.be/playlist?list=PLFAdPNoei8MU',
         type: 'video',
       },
@@ -110,19 +109,19 @@ export const PROJECTS = [
     id: 'seam-carving',
     tier: 'primary',
     title: 'Content-Aware Seam Carving',
-    role: 'Algorithms & Systems Programmer',
-    team: 'Team of 5 · C++17 & Web',
+    role: 'Algorithms and Systems Programmer',
+    team: 'Team of 5 · C++17 and Web',
     accentColor: '#14b8a6',
     tagline:
-      'C++17 content-aware image resizing engine comparing Dynamic Programming, Greedy, and Graph Cut solvers with a live web visualizer.',
+      'A C++17 image resizing engine that compares Dynamic Programming, Greedy, and Graph Cut seam solvers alongside a web visualizer.',
     description:
-      'A modular C++17 content-aware image resizing suite implementing Dynamic Programming, Greedy, and Graph Cut (Min-Cut / Max-Flow via Dinic and Edmonds-Karp) seam-finding algorithms, paired with empirical benchmarks and an interactive step-by-step web visualizer.',
+      'Content-Aware Seam Carving is a C++17 image resizing program with Dynamic Programming, Greedy, and Graph Cut seam-finding solvers using Dinic and Edmonds-Karp max-flow algorithms. The repository includes CLI benchmarks and a step-by-step web visualizer.',
     contribution:
-      'I built the C++17 core image resizing engine and Dinic/Edmonds-Karp Graph Cut seam solver with CLI benchmarks and unit tests.',
+      'I built the C++17 image resizing engine and the Dinic and Edmonds-Karp Graph Cut seam solver with CLI benchmarks and unit tests.',
     highlights: [
-      'Built the C++17 core image resizing engine and Graph Cut (Min-Cut / Max-Flow) seam solver using Dinic and Edmonds-Karp algorithms with embedded stb_image I/O.',
-      'Optimized graph data structures and max-flow traversal for lower memory overhead and faster runtime, adding CLI timing and benchmarking harnesses.',
-      'Implemented the dual-gradient energy map, C++ unit test suite (test_graph_cut), and Makefile build setup for self-contained compilation.',
+      'Built the C++17 image resizing engine and the Min-Cut and Max-Flow Graph Cut seam solver using Dinic and Edmonds-Karp algorithms with embedded stb_image file I/O.',
+      'Reduced graph memory use and max-flow traversal time, and added CLI timing and benchmarking commands.',
+      'Implemented the dual-gradient energy map, the test_graph_cut C++ unit test suite, and the Makefile build.',
     ],
     tags: ['C++17', 'Algorithms', 'Graph Cut', 'Image Processing'],
     media: {
@@ -137,12 +136,12 @@ export const PROJECTS = [
     },
     links: [
       {
-        label: 'Live Visualizer',
+        label: 'Live visualizer',
         url: 'https://aryanisran.github.io/Seam-Carving/',
         type: 'play',
       },
       {
-        label: 'View Source',
+        label: 'View source',
         url: 'https://github.com/aryanisran/Seam-Carving',
         type: 'github',
       },
@@ -153,16 +152,16 @@ export const PROJECTS = [
     tier: 'more',
     title: 'TFT Match Notes',
     role: 'Solo Developer',
-    team: 'Personal Tool',
+    team: 'Personal project',
     accentColor: '#f59e0b',
     tagline:
-      'Python CLI pipeline that syncs Teamfight Tactics matches from the Riot Games API into structured Notion review pages.',
+      'A Python CLI that pulls Teamfight Tactics matches from the Riot Games API into Notion review pages.',
     description:
-      'An automated Python workflow that pulls recent Teamfight Tactics match history from the Riot Games API, enriches internal IDs into readable unit, trait, item, and augment names via CommunityDragon, and creates structured Notion database pages for post-game review.',
+      'TFT Match Notes is a Python CLI that fetches recent Teamfight Tactics matches from the Riot Games API, maps internal IDs to readable unit, trait, item, and augment names using CommunityDragon data, and writes structured Notion database pages for post-game review.',
     highlights: [
-      'Built a Python CLI pipeline pulling Teamfight Tactics match history from the Riot Games API with regional routing and match deduplication.',
-      'Enriched internal unit, trait, item, and augment IDs into readable names via cached CommunityDragon datasets with automated patch and set parsing.',
-      'Implemented schema-adaptive Notion API database syncing with automated pytest coverage.',
+      'Built a Python CLI that fetches Teamfight Tactics match history from the Riot Games API with regional routing and match deduplication.',
+      'Mapped internal unit, trait, item, and augment IDs to readable names using cached CommunityDragon datasets with automated patch and set parsing.',
+      'Built schema-adaptive Notion API database syncing with automated pytest tests.',
     ],
     tags: ['Python', 'REST API', 'CLI'],
     media: {
@@ -177,7 +176,7 @@ export const PROJECTS = [
     },
     links: [
       {
-        label: 'View Source',
+        label: 'View source',
         url: 'https://github.com/aryanisran/tft-match-notes',
         type: 'github',
       },
@@ -191,15 +190,15 @@ export const PROJECTS = [
     team: 'Team of 8 · Final Year Project (6 mo)',
     accentColor: '#ffb347',
     tagline:
-      'Tactile VR street-food cooking simulator where you grill, sauce, and serve takoyaki under pressure.',
+      'A Unity VR cooking game where players grill, sauce, and serve takoyaki orders.',
     description:
-      'A VR game where you prepare and serve food made as my Final Year Project in Singapore Polytechnic. I was an Assistant Programmer with a team of 8 that worked on this over the course of 6 months. Developed in Unity with C# scripts.',
+      'Takopaki VR is a Unity and C# VR cooking game built by an 8-person team over 6 months for my Final Year Project at Singapore Polytechnic. I worked as an Assistant Programmer on the project.',
     contribution:
       'I built the Unity C# VR interaction mechanics for grilling, saucing, and serving orders.',
     highlights: [
-      'Built VR interaction mechanics for cooking, saucing, and serving customers in Unity.',
-      'Supported multi-stage order progression and physics-based prop handling.',
-      'Delivered a 6-month Final Year Project showcase in Singapore Polytechnic.',
+      'Built the VR interaction mechanics in Unity and C# for grilling, saucing, and serving takoyaki.',
+      'Implemented multi-stage order progression and physics-based prop handling.',
+      'Shipped the playable VR build with an 8-person team at the end of the 6-month Singapore Polytechnic Final Year Project.',
     ],
     tags: ['Unity', 'C#', 'VR', 'Oculus / XR'],
     media: {
@@ -218,7 +217,7 @@ export const PROJECTS = [
     },
     links: [
       {
-        label: 'Watch Playlist',
+        label: 'Watch playlist',
         url: 'https://youtube.com/playlist?list=PLCzr9dnZgRXKWQ97qU5MoTBd5-ZFM0Iuj',
         type: 'video',
       },
@@ -228,19 +227,19 @@ export const PROJECTS = [
     id: 'unstable-rocket',
     tier: 'more',
     title: 'Unstable Rocket',
-    role: 'Programmer & 3D Artist',
+    role: 'Programmer and 3D Artist',
     team: 'Team of 2 · Ludum Dare 49 (72h)',
     accentColor: '#ef4444',
     tagline:
-      '72-hour WebGL arcade challenge built around volatile rocket physics and custom Blender 3D models.',
+      'A 72-hour Unity WebGL arcade game with unstable rocket physics and Blender 3D models.',
     description:
-      'A WebGL game developed as a submission for Ludum Dare 49 with the theme of Unstable. Developed in a team of 2 within 72 hours with Unity and C#. Art assets created by me in Blender.',
+      'Unstable Rocket is a Unity and C# WebGL game built by a team of 2 in 72 hours for Ludum Dare 49 under the "Unstable" theme. I modeled the 3D assets in Blender and wrote gameplay systems.',
     contribution:
-      'I built the Blender 3D models and Unity C# thrust, bounce, and power-up gameplay loops.',
+      'I modeled the 3D assets in Blender and wrote the Unity C# thrust, bounce, and power-up gameplay loops.',
     highlights: [
-      'Modeled various 3D art assets from scratch in Blender for WebGL export.',
-      'Implemented erratic thrust, bounce, and power-up gameplay loops in Unity C#.',
-      'Shipped a complete playable WebGL jam entry in 72 hours as a two-person team.',
+      'Modeled the rocket, enemy, and game 3D assets in Blender and exported them for WebGL.',
+      'Wrote the erratic thrust, bounce, and power-up gameplay loops in Unity and C#.',
+      'Shipped the playable WebGL build in 72 hours with a teammate for Ludum Dare 49.',
     ],
     tags: ['Unity', 'C#', 'Blender', 'WebGL'],
     media: {
@@ -265,7 +264,7 @@ export const PROJECTS = [
         type: 'play',
       },
       {
-        label: 'View Source',
+        label: 'View source',
         url: 'https://github.com/aryanisran/LD49',
         type: 'github',
       },
@@ -276,16 +275,16 @@ export const PROJECTS = [
     tier: 'more',
     title: 'Unstable Rocket Advance',
     role: 'Solo Developer',
-    team: 'Personal Exploration',
+    team: 'Personal project',
     accentColor: '#a855f7',
     tagline:
-      'Reimagining Unstable Rocket natively for Game Boy Advance hardware using C++ and Butano.',
+      'A Game Boy Advance port of Unstable Rocket written in C++ with the Butano engine.',
     description:
-      'A GBA game made as an exploration to learn C++ and the Butano engine.',
+      'Unstable Rocket Advance is a Game Boy Advance game written in C++ with the Butano engine to learn handheld development.',
     highlights: [
-      'Ported core arcade rocket concepts to Game Boy Advance constraints in C++.',
-      'Learned fixed-point math, sprite/tile management, and hardware-friendly loops with Butano.',
-      'Adapted desktop jam mechanics to handheld controls and memory limits.',
+      'Ported the rocket arcade gameplay from Unstable Rocket to Game Boy Advance hardware in C++.',
+      'Implemented fixed-point math, sprite and tile management, and game loops using Butano.',
+      'Adapted desktop jam controls and mechanics to Game Boy Advance buttons and memory limits.',
     ],
     tags: ['C++', 'Butano', 'GBA', 'Hardware'],
     media: {
@@ -308,7 +307,7 @@ export const PROJECTS = [
         type: 'play',
       },
       {
-        label: 'View Source',
+        label: 'View source',
         url: 'https://github.com/aryanisran/unstable-rocket-advance',
         type: 'github',
       },
@@ -318,17 +317,17 @@ export const PROJECTS = [
     id: 'weedwhacker',
     tier: 'more',
     title: 'WeedWhacker',
-    role: 'Solo Developer & Artist',
+    role: 'Solo Developer and Artist',
     team: 'GMTK Game Jam 2020 (48h)',
     accentColor: '#4ade80',
     tagline:
-      '48-hour solo jam game where spinning blades spiral "Out of Control" across stylized turf.',
+      'A 48-hour solo Unity WebGL game where spinning blades build unstable momentum.',
     description:
-      'A WebGL game developed as a submission for the GMTK Game Jam 2020 with the theme of Out of Control. Developed by myself within 48 hours with Unity and C#, art assets created with Adobe Illustrator.',
+      'WeedWhacker is a Unity and C# WebGL game I built solo in 48 hours for GMTK Game Jam 2020 under the "Out of Control" theme. I drew the 2D art assets in Adobe Illustrator.',
     highlights: [
       'Designed, programmed, and illustrated all 2D vector art assets solo in 48 hours.',
-      'Built momentum-driven blade physics tailored to the "Out of Control" jam theme.',
-      'Published playable WebGL build directly on Itch.io.',
+      'Wrote momentum-driven blade physics for the "Out of Control" jam theme.',
+      'Published the playable WebGL build on Itch.io.',
     ],
     tags: ['Unity', 'C#', 'WebGL', 'Illustrator'],
     media: {
@@ -348,7 +347,7 @@ export const PROJECTS = [
         type: 'play',
       },
       {
-        label: 'View Source',
+        label: 'View source',
         url: 'https://github.com/aryanisran/GMTK-Jam-2020',
         type: 'github',
       },
@@ -359,15 +358,15 @@ export const PROJECTS = [
     tier: 'more',
     title: 'Snake GBA',
     role: 'Solo Developer',
-    team: 'Personal Exploration',
+    team: 'Personal project',
     accentColor: '#f97316',
     tagline:
-      'Bare-metal C implementation of classic Snake running on Game Boy Advance via TONC.',
+      'A C implementation of Snake for the Game Boy Advance using the TONC library.',
     description:
-      'A simple snake game developed for the GBA as an exploration to learn C and the TONC library.',
+      'Snake GBA is a Game Boy Advance Snake game I wrote in C with the TONC library to learn bare-metal hardware programming.',
     highlights: [
-      'Wrote low-level C gameplay and rendering routines using the TONC GBA library.',
-      'Worked directly with GBA display registers, tilemaps, and input polling.',
+      'Wrote the gameplay and rendering code in C using the TONC Game Boy Advance library.',
+      'Configured Game Boy Advance display registers, tilemaps, and button input polling.',
       'Shipped a playable ROM on Itch.io.',
     ],
     tags: ['C', 'TONC', 'GBA', 'Low-Level'],
@@ -389,7 +388,7 @@ export const PROJECTS = [
         type: 'play',
       },
       {
-        label: 'View Source',
+        label: 'View source',
         url: 'https://github.com/aryanisran/snakegba',
         type: 'github',
       },
@@ -399,19 +398,19 @@ export const PROJECTS = [
     id: 'demolition',
     tier: 'more',
     title: 'Demolition',
-    role: 'Gameplay & Network Programmer',
-    team: 'Team of 2 · 1-Week Module',
+    role: 'Gameplay and Network Programmer',
+    team: 'Team of 2 · 1-week module',
     accentColor: '#f43f5e',
     tagline:
-      'Fast-paced Windows online multiplayer brawler built in a week with Unity and Photon.',
+      'A Windows online multiplayer brawler built in one week with Unity and Photon.',
     description:
-      'A Windows Online Multiplayer game created by a partner and me within a week as a submission for Game Programming module in Singapore Polytechnic. Developed with Unity and Photon.',
+      'Demolition is a Windows online multiplayer brawler that a partner and I built in one week with Unity and Photon for a Game Programming module at Singapore Polytechnic.',
     contribution:
-      'I built the Photon networking integration for matchmaking, real-time state sync, and combat physics.',
+      'I built the Photon networking layer for matchmaking, real-time state sync, and combat physics.',
     highlights: [
       'Integrated Photon networking for synchronized real-time multiplayer matches.',
-      'Implemented room matchmaking, player state replication, and combat physics.',
-      'Completed end-to-end multiplayer prototype in just 7 days.',
+      'Built room matchmaking, player state replication, and combat physics.',
+      'Shipped the playable Windows multiplayer prototype in 7 days with a partner.',
     ],
     tags: ['Unity', 'C#', 'Photon', 'Multiplayer'],
     media: {
@@ -427,7 +426,7 @@ export const PROJECTS = [
     },
     links: [
       {
-        label: 'Watch Gameplay',
+        label: 'Watch gameplay',
         url: 'https://youtu.be/autDmr-LPg0',
         type: 'video',
       },

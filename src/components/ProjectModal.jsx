@@ -132,7 +132,7 @@ export function ProjectModal({ project, onClose }) {
 
           {project.highlights?.length > 0 && (
             <div className="modal-highlights">
-              <h3>Key Contributions</h3>
+              <h3>Key contributions</h3>
               <ul>
                 {project.highlights.map((item, idx) => (
                   <li key={idx}>{item}</li>
@@ -152,7 +152,7 @@ export function ProjectModal({ project, onClose }) {
           <div className="modal-actions">
             {project.caseStudyUrl && (
               <a href={project.caseStudyUrl} className="btn-primary">
-                Read Technical Case Study &rarr;
+                Read technical case study &rarr;
               </a>
             )}
             {project.links?.map((link) => (

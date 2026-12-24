@@ -32,20 +32,20 @@ export function AboutPage() {
           ))}
 
           <section className="static-card">
-            <h2>Quick Links</h2>
+            <h2>Quick links</h2>
             <p>
-              Explore the interactive showcase on the homepage, inspect open-source repositories, or
-              reach out directly for May 2027 internship discussions.
+              Browse the projects on the homepage, inspect open-source repositories, or email me
+              about May 2027 internships.
             </p>
             <div className="static-actions">
               <a href="/#projects" className="btn-primary">
-                Browse Selected Works &rarr;
+                Browse selected projects &rarr;
               </a>
               <a href="/rovue/" className="btn-ghost">
                 Rovue
               </a>
               <a href="/contact/" className="btn-ghost">
-                Contact Information
+                Contact details
               </a>
               <a
                 href={SITE_CONFIG.socials.github}

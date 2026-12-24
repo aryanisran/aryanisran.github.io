@@ -7,7 +7,7 @@ export function SiteNav({ currentPage = 'home' }) {
         <a
           href={isHome ? '#home' : '/'}
           className="nav-logo"
-          aria-label="Aryan bin Mohamed Isran — Go to top"
+          aria-label="Aryan bin Mohamed Isran, go to top"
         >
           <img src="/logo.png" alt="Aryan bin Mohamed Isran" />
           <span className="nav-brand">Aryan Isran</span>
@@ -16,7 +16,7 @@ export function SiteNav({ currentPage = 'home' }) {
           <a href={isHome ? '#home' : '/'} aria-current={isHome ? 'page' : undefined}>
             Home
           </a>
-          <a href={isHome ? '#projects' : '/#projects'}>Works</a>
+          <a href={isHome ? '#projects' : '/#projects'}>Projects</a>
           <a href="/rovue/" aria-current={currentPage === 'rovue' ? 'page' : undefined}>
             Rovue
           </a>

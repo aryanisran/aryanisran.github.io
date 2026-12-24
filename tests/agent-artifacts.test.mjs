@@ -111,11 +111,11 @@ test('llms.txt, llms-full.txt, sitemap.xml, robots.txt, and 404.md satisfy proto
   const llms = generateLlmsTxt();
   assert.match(llms, /^# Aryan bin Mohamed Isran/m);
   assert.match(llms, /^> /m);
-  assert.match(llms, /^## When to Use This/m);
-  assert.match(llms, /When Not to Use This Site/);
-  assert.match(llms, /## Candidate Snapshot/);
+  assert.match(llms, /^## When to use this site/m);
+  assert.match(llms, /When not to use this site/);
+  assert.match(llms, /## Candidate snapshot/);
   assert.match(llms, /May 2028/);
-  assert.match(llms, /May 2027 – Apr 2028/);
+  assert.match(llms, /May 2027 to Apr 2028/);
   assert.match(llms, /https:\/\/aryanisran\.github\.io\/rovue\//);
   assert.match(llms, /144 FPS/);
   assert.match(llms, /1\.44 ms/);
@@ -129,7 +129,7 @@ test('llms.txt, llms-full.txt, sitemap.xml, robots.txt, and 404.md satisfy proto
   assert.ok(llmsFull.length > llms.length);
   assert.match(llmsFull, /Rovue/);
   assert.match(llmsFull, /Beat Em Up!/);
-  assert.match(llmsFull, /Privacy Policy/);
+  assert.match(llmsFull, /Privacy policy/);
 
   const mdRovue = renderMarkdownPage('rovue');
   assert.match(mdRovue, /679/);

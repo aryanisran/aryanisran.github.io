@@ -36,7 +36,7 @@ export function FeaturedProject({
 
       <div className="featured-card-body">
         <div className="featured-eyebrow">
-          <span className="featured-badge">Featured Work</span>
+          <span className="featured-badge">Featured project</span>
           <span className="project-meta-text">
             {project.role} &middot; {project.team}
           </span>
@@ -69,7 +69,7 @@ export function FeaturedProject({
           <div className="project-card-links">
             {project.caseStudyUrl && (
               <a href={project.caseStudyUrl} className="card-external-link">
-                Case Study &rarr;
+                Case study &rarr;
               </a>
             )}
             {links.map((link) => (

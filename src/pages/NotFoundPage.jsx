@@ -15,10 +15,9 @@ export function NotFoundPage() {
         </header>
 
         <section className="static-card">
-          <h2>Helpful Resources</h2>
+          <h2>Site links</h2>
           <p>
-            Navigate back to the portfolio showcase, trust anchor pages, or machine-readable agent
-            endpoints below:
+            Go back to the homepage, the Rovue case study, or the machine-readable files below.
           </p>
           <ul className="static-list">
             {NOT_FOUND_CONTENT.links.map((item) => (
@@ -27,15 +26,15 @@ export function NotFoundPage() {
               </li>
             ))}
             <li>
-              <a href="/404.md">Markdown Error Summary (404.md)</a>
+              <a href="/404.md">Markdown error summary (404.md)</a>
             </li>
           </ul>
           <div className="static-actions">
             <a href="/" className="btn-primary">
-              Return to Portfolio &rarr;
+              Return to homepage &rarr;
             </a>
             <a href="/llms.txt" className="btn-ghost">
-              Agent Guide (llms.txt)
+              Agent guide (llms.txt)
             </a>
           </div>
         </section>

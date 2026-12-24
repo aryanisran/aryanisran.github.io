@@ -132,11 +132,11 @@ function App() {
 
           <dl className="internship-meta-strip">
             <div>
-              <dt>Internship Period</dt>
+              <dt>Internship period</dt>
               <dd>{PORTFOLIO_INFO.internship.period}</dd>
             </div>
             <div>
-              <dt>Expected Graduation</dt>
+              <dt>Expected graduation</dt>
               <dd>{PORTFOLIO_INFO.internship.graduation}</dd>
             </div>
             <div>
@@ -147,7 +147,7 @@ function App() {
 
           <div className="hero-cta-row">
             <a href="#projects" className="hero-cta">
-              Explore Works &darr;
+              Explore projects &darr;
             </a>
             <a href="/rovue/" className="btn-ghost">
               Rovue &rarr;
@@ -167,10 +167,10 @@ function App() {
         <section id="projects" className="section">
           <div className="section-header">
             <div>
-              <h2>Selected Works</h2>
+              <h2>Selected projects</h2>
               <p className="section-subtitle">
-                Flagship real-time graphics, engine tooling, and systems engineering projects. Hover
-                or tap any work to preview gameplay and shift the live 3D stage.
+                Real-time graphics, engine tooling, and systems programming projects. Hover or tap a
+                card to preview video and update the 3D stage.
               </p>
             </div>
           </div>
@@ -202,10 +202,9 @@ function App() {
         <section id="more-projects" className="section section-more-projects">
           <div className="section-header">
             <div>
-              <h2>More Projects</h2>
+              <h2>More projects</h2>
               <p className="section-subtitle">
-                Personal CLI tools, VR collaboration, Game Boy Advance homebrew, and game jam
-                entries.
+                Personal CLI tools, a VR project, Game Boy Advance homebrew, and game jam entries.
               </p>
             </div>
           </div>

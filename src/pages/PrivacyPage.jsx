@@ -28,18 +28,18 @@ export function PrivacyPage() {
           ))}
 
           <section className="static-card">
-            <h2>Privacy Contact</h2>
+            <h2>Privacy contact</h2>
             <p>
-              If you have questions regarding this Privacy Policy or wish to request deletion of
+              If you have questions about this privacy policy or want to request deletion of
               previous email correspondence, contact{' '}
               <a href={`mailto:${SITE_CONFIG.email}`}>{SITE_CONFIG.email}</a>.
             </p>
             <div className="static-actions">
               <a href="/" className="btn-primary">
-                Back to Homepage &rarr;
+                Back to homepage &rarr;
               </a>
               <a href="/contact/" className="btn-ghost">
-                Contact Page
+                Contact page
               </a>
             </div>
           </section>

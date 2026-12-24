@@ -112,7 +112,7 @@ test('vite preview serves negotiated Markdown, HTML, machine files, and 404s', a
   await t.test('machine-readable endpoints return 200 OK', async () => {
     const llms = await fetch(`${baseUrl}/llms.txt`);
     assert.equal(llms.status, 200);
-    assert.match(await llms.text(), /## When to Use This/);
+    assert.match(await llms.text(), /## When to use this site/);
 
     const sitemap = await fetch(`${baseUrl}/sitemap.xml`);
     assert.equal(sitemap.status, 200);
@@ -163,7 +163,7 @@ test('vite dev serves routes, machine endpoints, Markdown negotiation, and 404s'
 
   const llmsRes = await fetch(`${baseUrl}/llms.txt`);
   assert.equal(llmsRes.status, 200);
-  assert.match(await llmsRes.text(), /## When to Use This/);
+  assert.match(await llmsRes.text(), /## When to use this site/);
 
   const sitemapRes = await fetch(`${baseUrl}/sitemap.xml`);
   assert.equal(sitemapRes.status, 200);

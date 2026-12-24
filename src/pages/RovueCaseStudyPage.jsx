@@ -17,8 +17,8 @@ function SightlinePipelineDiagram({ steps }) {
         className="case-study-svg"
       >
         <title id="rovue-diagram-title">
-          Rovue Sightline Check pipeline: Venue Layout, DiagonalOnly Split, Obstacle BVH, 11-Ray
-          Sightline Eval, and Heatmap &amp; Seat View
+          Rovue Sightline Check pipeline: Venue layout, DiagonalOnly split, Obstacle BVH, 11-ray
+          sightline eval, and Heatmap and view
         </title>
         <defs>
           <marker
@@ -88,8 +88,8 @@ function SightlinePipelineDiagram({ steps }) {
         })}
       </svg>
       <figcaption className="case-study-caption">
-        Sightline Check data flow: subdividing non-axis-aligned walls into &le; 1.0 m segments keeps
-        ray origins outside broadphase wall AABBs before evaluating 11 rays per seat.
+        Subdividing non-axis-aligned walls into segments at most 1.0 m long keeps ray origins
+        outside broadphase wall AABBs before evaluating 11 rays per seat.
       </figcaption>
     </figure>
   );
@@ -121,7 +121,7 @@ export function RovueCaseStudyPage() {
 
         <div className="static-stack">
           <section className="static-card">
-            <h2>Project Context &amp; Ownership</h2>
+            <h2>Project context and ownership</h2>
             <dl className="contact-dl">
               {ROVUE_CASE_STUDY_CONTENT.metadata.map((item) => (
                 <div key={item.label}>
@@ -133,7 +133,7 @@ export function RovueCaseStudyPage() {
           </section>
 
           <section className="static-card">
-            <h2>Engine &amp; Sightline Tool Preview</h2>
+            <h2>Engine and sightline tool preview</h2>
             <div className="case-study-media">
               <video
                 className="case-study-video"
@@ -225,8 +225,8 @@ export function RovueCaseStudyPage() {
               <table className="case-study-table">
                 <thead>
                   <tr>
-                    <th scope="col">Vulkan Render Pass</th>
-                    <th scope="col">GPU Time</th>
+                    <th scope="col">Vulkan render pass</th>
+                    <th scope="col">GPU time</th>
                   </tr>
                 </thead>
                 <tbody>
@@ -260,13 +260,13 @@ export function RovueCaseStudyPage() {
 
             <div className="static-actions">
               <a href="/#projects" className="btn-primary">
-                Back to Selected Works &rarr;
+                Back to selected projects &rarr;
               </a>
               <a href="/about/" className="btn-ghost">
-                Engineering Profile
+                Engineering profile
               </a>
               <a href="/contact/" className="btn-ghost">
-                Contact for May 2027 Internship
+                Contact for May 2027 internship
               </a>
             </div>
           </section>

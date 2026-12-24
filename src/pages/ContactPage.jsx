@@ -16,7 +16,7 @@ export function ContactPage() {
 
         <div className="static-stack">
           <section className="static-card">
-            <h2>Direct Contact Details</h2>
+            <h2>Direct contact details</h2>
             <dl className="contact-dl">
               <div>
                 <dt>Name</dt>
@@ -35,11 +35,11 @@ export function ContactPage() {
                 <dd>{CONTACT_PAGE_CONTENT.primaryContact.location}</dd>
               </div>
               <div>
-                <dt>Expected Graduation</dt>
+                <dt>Expected graduation</dt>
                 <dd>{CONTACT_PAGE_CONTENT.primaryContact.graduation}</dd>
               </div>
               <div>
-                <dt>Internship Period</dt>
+                <dt>Internship period</dt>
                 <dd>{CONTACT_PAGE_CONTENT.primaryContact.internshipPeriod}</dd>
               </div>
               <div>
@@ -50,7 +50,7 @@ export function ContactPage() {
           </section>
 
           <section className="static-card">
-            <h2>Official Channels</h2>
+            <h2>Official channels</h2>
             <div className="static-grid">
               {CONTACT_PAGE_CONTENT.channels.map((channel) => (
                 <article key={channel.label} className="channel-card">
@@ -71,7 +71,7 @@ export function ContactPage() {
           </section>
 
           <section className="static-card">
-            <h2>Welcomed Inquiries</h2>
+            <h2>Inquiries</h2>
             <ul className="static-list">
               {CONTACT_PAGE_CONTENT.inquiries.map((item, idx) => (
                 <li key={idx}>{item}</li>
