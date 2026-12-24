@@ -190,6 +190,13 @@ test('accessibility, reduced-motion CSS, and optimized media poster checks', asy
     'Cards must not wrap interactive links inside <article role="button">',
   );
   assert.match(html, /<button\s+type="button"\s+class="card-inspect-btn"/i);
+  const hudLabelMatch = html.match(/<span\s+class="stage-hud-label">([\s\S]*?)<\/span>/i);
+  assert.ok(hudLabelMatch, 'Missing .stage-hud-label in dist/index.html');
+  assert.doesNotMatch(
+    hudLabelMatch[1],
+    /3D Stage\s*(?:·|&middot;)/i,
+    '.stage-hud-label should not contain "3D Stage ·" prefix',
+  );
 
   const assetsDir = path.join(DIST_DIR, 'assets');
   const assetFiles = await fs.readdir(assetsDir);

@@ -233,12 +233,11 @@ function App() {
       <div
         className="stage-hud"
         style={{ '--accent': activeProject?.accentColor ?? '#4facfe' }}
+        aria-label={`3D Stage: ${stageHudLabel}`}
         aria-live="polite"
       >
-        <span className="stage-hud-dot" />
-        <span className="stage-hud-label">
-          3D Stage &middot; {stageHudLabel}
-        </span>
+        <span className="stage-hud-dot" aria-hidden="true" />
+        <span className="stage-hud-label">{stageHudLabel}</span>
       </div>
 
       <ProjectModal project={selectedProject} onClose={handleCloseModal} />
