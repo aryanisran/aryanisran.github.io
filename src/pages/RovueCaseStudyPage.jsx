@@ -138,7 +138,7 @@ export function RovueCaseStudyPage() {
               <video
                 className="case-study-video"
                 src="/media/rovue.mp4"
-                poster="/media/rovue-poster.png"
+                poster="/media/rovue-poster.webp"
                 controls
                 playsInline
                 preload="metadata"

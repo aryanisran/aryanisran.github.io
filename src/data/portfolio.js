@@ -55,7 +55,7 @@ export const PROJECTS = [
     media: {
       video: '/media/rovue.mp4',
       animatedImage: null,
-      poster: '/media/rovue-poster.png',
+      poster: '/media/rovue-poster.webp',
       fallbackTheme: 'venue',
     },
     model3d: {
@@ -127,7 +127,7 @@ export const PROJECTS = [
     media: {
       video: '/media/seam-carving.mp4',
       animatedImage: null,
-      poster: '/media/seam-carving-poster.png',
+      poster: '/media/seam-carving-poster.webp',
       fallbackTheme: 'rhythm',
     },
     model3d: {
@@ -211,7 +211,7 @@ export const PROJECTS = [
     model3d: {
       type: 'fbx-takoyaki',
       src: '/models/takoyaki.fbx',
-      textureMap: '/models/takoyaki-diffuse.png',
+      textureMap: '/models/takoyaki-diffuse.webp',
       catSrc: '/models/takopaki-cat.fbx',
       catTextureMap: '/models/takopaki-cat-diffuse.png',
       materialMode: 'lit',

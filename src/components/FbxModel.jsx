@@ -4,7 +4,7 @@ import { useTexture } from '@react-three/drei';
 import * as THREE from 'three';
 import { FBXLoader } from 'three/examples/jsm/loaders/FBXLoader.js';
 
-const TEXTURE_EXT_RE = /\.(png|jpe?g|tga|tif|tiff|psd|bmp)$/i;
+const TEXTURE_EXT_RE = /\.(png|jpe?g|webp|tga|tif|tiff|psd|bmp)$/i;
 
 function assignTextureUrlModifier(loader, textureMap) {
   const manager = new THREE.LoadingManager();
