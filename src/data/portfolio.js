@@ -202,7 +202,7 @@ export const PROJECTS = [
     ],
     tags: ['Unity', 'C#', 'VR', 'Oculus / XR'],
     media: {
-      video: null,
+      video: '/media/takopaki-vr.mp4',
       animatedImage: null,
       poster: '/media/takopaki-vr-poster.jpg',
       youtubePlaylistId: 'PLCzr9dnZgRXKWQ97qU5MoTBd5-ZFM0Iuj',

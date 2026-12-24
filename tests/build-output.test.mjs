@@ -235,6 +235,7 @@ test('accessibility, reduced-motion CSS, and optimized media poster checks', asy
     'rovue.mp4',
     'beat-em-up.mp4',
     'seam-carving.mp4',
+    'takopaki-vr.mp4',
     'unstable-rocket.mp4',
     'unstable-rocket-advance.mp4',
     'weedwhacker.mp4',
