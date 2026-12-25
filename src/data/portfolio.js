@@ -148,41 +148,6 @@ export const PROJECTS = [
     ],
   },
   {
-    id: 'tft-match-notes',
-    tier: 'more',
-    title: 'TFT Match Notes',
-    role: 'Solo Developer',
-    team: 'Personal project',
-    accentColor: '#f59e0b',
-    tagline:
-      'A Python CLI that pulls Teamfight Tactics matches from the Riot Games API into Notion review pages.',
-    description:
-      'TFT Match Notes is a Python CLI that fetches recent Teamfight Tactics matches from the Riot Games API, maps internal IDs to readable unit, trait, item, and augment names using CommunityDragon data, and writes structured Notion database pages for post-game review.',
-    highlights: [
-      'Built a Python CLI that fetches Teamfight Tactics match history from the Riot Games API with regional routing and match deduplication.',
-      'Mapped internal unit, trait, item, and augment IDs to readable names using cached CommunityDragon datasets with automated patch and set parsing.',
-      'Built schema-adaptive Notion API database syncing with automated pytest tests.',
-    ],
-    tags: ['Python', 'REST API', 'CLI'],
-    media: {
-      video: null,
-      animatedImage: null,
-      poster: '/media/tft-match-notes-poster.png',
-      fallbackTheme: 'vr',
-    },
-    model3d: {
-      type: 'procedural',
-      procedural: 'hex-board',
-    },
-    links: [
-      {
-        label: 'View source',
-        url: 'https://github.com/aryanisran/tft-match-notes',
-        type: 'github',
-      },
-    ],
-  },
-  {
     id: 'takopaki-vr',
     tier: 'more',
     title: 'Takopaki VR',
@@ -222,6 +187,41 @@ export const PROJECTS = [
         label: 'Watch playlist',
         url: 'https://youtube.com/playlist?list=PLCzr9dnZgRXKWQ97qU5MoTBd5-ZFM0Iuj',
         type: 'video',
+      },
+    ],
+  },
+  {
+    id: 'tft-match-notes',
+    tier: 'more',
+    title: 'TFT Match Notes',
+    role: 'Solo Developer',
+    team: 'Personal project',
+    accentColor: '#f59e0b',
+    tagline:
+      'A Python CLI that pulls Teamfight Tactics matches from the Riot Games API into Notion review pages.',
+    description:
+      'TFT Match Notes is a Python CLI that fetches recent Teamfight Tactics matches from the Riot Games API, maps internal IDs to readable unit, trait, item, and augment names using CommunityDragon data, and writes structured Notion database pages for post-game review.',
+    highlights: [
+      'Built a Python CLI that fetches Teamfight Tactics match history from the Riot Games API with regional routing and match deduplication.',
+      'Mapped internal unit, trait, item, and augment IDs to readable names using cached CommunityDragon datasets with automated patch and set parsing.',
+      'Built schema-adaptive Notion API database syncing with automated pytest tests.',
+    ],
+    tags: ['Python', 'REST API', 'CLI'],
+    media: {
+      video: null,
+      animatedImage: null,
+      poster: '/media/tft-match-notes-poster.png',
+      fallbackTheme: 'vr',
+    },
+    model3d: {
+      type: 'procedural',
+      procedural: 'hex-board',
+    },
+    links: [
+      {
+        label: 'View source',
+        url: 'https://github.com/aryanisran/tft-match-notes',
+        type: 'github',
       },
     ],
   },
