@@ -247,6 +247,7 @@ test('accessibility, reduced-motion CSS, and optimized media poster checks', asy
     'unstable-rocket-advance.mp4',
     'weedwhacker.mp4',
     'snake-gba.mp4',
+    'demolition.mp4',
   ];
   for (const videoName of expectedVideos) {
     const stat = await fs.stat(path.join(mediaDir, videoName));

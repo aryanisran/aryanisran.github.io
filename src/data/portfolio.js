@@ -416,7 +416,7 @@ export const PROJECTS = [
     ],
     tags: ['Unity', 'C#', 'Photon', 'Multiplayer'],
     media: {
-      video: null,
+      video: '/media/demolition.mp4',
       animatedImage: null,
       poster: null,
       youtubeId: 'autDmr-LPg0',
