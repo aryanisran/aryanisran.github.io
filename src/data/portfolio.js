@@ -94,8 +94,9 @@ export const PROJECTS = [
       fallbackTheme: 'rhythm',
     },
     model3d: {
-      type: 'procedural',
-      procedural: 'beat-core',
+      type: 'stage-beat-em-up',
+      heroSprite: '/models/beat-em-up-hero.webp',
+      enemySprite: '/models/beat-em-up-enemy.webp',
     },
     links: [
       {
@@ -339,8 +340,7 @@ export const PROJECTS = [
       fallbackTheme: 'jam-blade',
     },
     model3d: {
-      type: 'procedural',
-      procedural: 'sawblade',
+      type: 'stage-weedwhacker',
     },
     links: [
       {
@@ -423,8 +423,7 @@ export const PROJECTS = [
       fallbackTheme: 'demolition',
     },
     model3d: {
-      type: 'procedural',
-      procedural: 'wrecking-sphere',
+      type: 'stage-demolition',
     },
     links: [
       {
