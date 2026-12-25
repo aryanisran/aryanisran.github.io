@@ -138,7 +138,7 @@ test('homepage dist/index.html contains valid JSON-LD and discoverable keywords'
   assert.match(rovueHtml, /8\.187 ms/);
 
   const contributionMatches = html.match(/class="project-contribution"/g) ?? [];
-  assert.equal(contributionMatches.length, 6, 'Expected 6 team projects with visible I built lines');
+  assert.equal(contributionMatches.length, 7, 'Expected 7 team projects with visible I built lines');
 
   const expectedPublicRepos = [
     'https://github.com/aryanisran/Seam-Carving',
@@ -248,6 +248,7 @@ test('accessibility, reduced-motion CSS, and optimized media poster checks', asy
     'weedwhacker.mp4',
     'snake-gba.mp4',
     'demolition.mp4',
+    'utility-ai-football.mp4',
   ];
   for (const videoName of expectedVideos) {
     const stat = await fs.stat(path.join(mediaDir, videoName));

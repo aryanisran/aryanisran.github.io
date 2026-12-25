@@ -149,6 +149,37 @@ export const PROJECTS = [
     ],
   },
   {
+    id: 'utility-ai-football',
+    tier: 'more',
+    title: 'Utility AI Football Simulation',
+    role: 'AI and Engine Programmer',
+    team: 'Team of 4 · C++ and SFML',
+    accentColor: '#22c55e',
+    tagline:
+      'An 11v11 C++ football simulation comparing Utility AI with influence maps against a Greedy AI baseline.',
+    description:
+      'Utility AI Football Simulation is a C++ and SFML simulation where two 4-4-2 teams play 11v11 matches. Agents score passes, through balls, lobs, dribbles, shots, and clearances using a 32×18 influence map and a 16×9 SpatialGrid. The app includes a live Utility AI weight editor and a toggleable Greedy AI baseline.',
+    contribution:
+      'I built the C++ simulation loop, 3D ball physics, SpatialGrid range queries, the Greedy AI baseline, match stat logging, and the live Utility AI weight editor.',
+    highlights: [
+      'Built the C++ simulation loop, 3D parabolic ball physics (ground passes, lobs, crosses, and shots), and the 16×9 SpatialGrid for neighbor and pressure range queries.',
+      'Implemented the live Utility AI weight editor with 14 weights per team, the Greedy AI baseline, and per-match stat logging.',
+      'Benchmarked Utility AI vs. Greedy AI across 10 matched 3-minute simulations (60 Hz fixed tick, medians): Utility AI completed 61 passes vs. 38 (+61%), attempted 35 lobs and 54 through balls vs. 0, had 91 turnovers vs. 110 (-17%), and held possession longer (2.02 s vs. 1.65 s). Greedy AI scored more goals per match (8 vs. 3) by rushing shots instead of building play.',
+      'Ran 22 agents, the SpatialGrid, and the influence map at 4.06 μs/tick median (p95 7.7 μs).',
+    ],
+    tags: ['C++', 'SFML', 'Utility AI', 'Influence Maps'],
+    media: {
+      video: '/media/utility-ai-football.mp4',
+      animatedImage: null,
+      poster: '/media/utility-ai-football-poster.webp',
+      fallbackTheme: 'venue',
+    },
+    model3d: {
+      type: 'stage-football-ai',
+    },
+    links: [],
+  },
+  {
     id: 'takopaki-vr',
     tier: 'more',
     title: 'Takopaki VR',

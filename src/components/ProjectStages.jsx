@@ -1019,3 +1019,312 @@ export function DemolitionStage({ accentColor, reducedMotion }) {
     </group>
   );
 }
+
+const HEATMAP_COLS = 16;
+const HEATMAP_ROWS = 9;
+const HEATMAP_COUNT = HEATMAP_COLS * HEATMAP_ROWS;
+const PITCH_W = 3.84;
+const PITCH_D = 2.34;
+const CELL_W = PITCH_W / HEATMAP_COLS;
+const CELL_D = PITCH_D / HEATMAP_ROWS;
+
+const HEATMAP_CELLS = Array.from({ length: HEATMAP_COUNT }, (_, i) => {
+  const col = i % HEATMAP_COLS;
+  const row = Math.floor(i / HEATMAP_COLS);
+  return {
+    x: -PITCH_W * 0.5 + (col + 0.5) * CELL_W,
+    z: -PITCH_D * 0.5 + (row + 0.5) * CELL_D,
+  };
+});
+
+// 4-4-2 base formation matching Game.hpp (normalized to pitch coords)
+const TEAM_BASE_SLOTS = [
+  // Red (team 0, left -> right)
+  { team: 0, isGk: true, x: -1.72, z: 0 },
+  { team: 0, isGk: false, x: -1.25, z: -0.78 },
+  { team: 0, isGk: false, x: -1.25, z: -0.26 },
+  { team: 0, isGk: false, x: -1.25, z: 0.26 },
+  { team: 0, isGk: false, x: -1.25, z: 0.78 },
+  { team: 0, isGk: false, x: -0.62, z: -0.78 },
+  { team: 0, isGk: false, x: -0.62, z: -0.26 },
+  { team: 0, isGk: false, x: -0.62, z: 0.26 },
+  { team: 0, isGk: false, x: -0.62, z: 0.78 },
+  { team: 0, isGk: false, x: -0.15, z: -0.35 },
+  { team: 0, isGk: false, x: -0.15, z: 0.35 },
+  // Blue (team 1, right -> left)
+  { team: 1, isGk: true, x: 1.72, z: 0 },
+  { team: 1, isGk: false, x: 1.25, z: -0.78 },
+  { team: 1, isGk: false, x: 1.25, z: -0.26 },
+  { team: 1, isGk: false, x: 1.25, z: 0.26 },
+  { team: 1, isGk: false, x: 1.25, z: 0.78 },
+  { team: 1, isGk: false, x: 0.62, z: -0.78 },
+  { team: 1, isGk: false, x: 0.62, z: -0.26 },
+  { team: 1, isGk: false, x: 0.62, z: 0.26 },
+  { team: 1, isGk: false, x: 0.62, z: 0.78 },
+  { team: 1, isGk: false, x: 0.15, z: -0.35 },
+  { team: 1, isGk: false, x: 0.15, z: 0.35 },
+];
+
+// Scripted passing waypoints showcasing ground passes, through balls, and lobs
+const PASS_WAYPOINTS = [
+  [-0.62, -0.26, 0.25],
+  [0.18, -0.65, 0.78],
+  [0.85, -0.25, 0.62],
+  [0.15, 0.45, 0.35],
+  [-0.68, 0.68, 0.85],
+  [-0.15, 0.0, 0.45],
+];
+
+const PLAYER_XS = new Float32Array(TEAM_BASE_SLOTS.length);
+const PLAYER_ZS = new Float32Array(TEAM_BASE_SLOTS.length);
+
+const COLOR_RED_HEAT = new THREE.Color('#ef4444');
+const COLOR_BLUE_HEAT = new THREE.Color('#3b82f6');
+const COLOR_GRASS = new THREE.Color('#15803d');
+
+export function FootballAIStage({ accentColor = '#22c55e', reducedMotion }) {
+  const stageRef = useRef();
+  const heatInstRef = useRef();
+  const playerInstRef = useRef();
+  const ballRef = useRef();
+  const shadowRef = useRef();
+
+  const shared = useMemo(
+    () => ({
+      heatGeo: new THREE.PlaneGeometry(CELL_W * 0.96, CELL_D * 0.96),
+      heatMat: new THREE.MeshBasicMaterial({
+        color: '#ffffff',
+        transparent: true,
+        opacity: 0.48,
+      }),
+      playerGeo: new THREE.CylinderGeometry(0.085, 0.095, 0.16, 14),
+      playerMat: new THREE.MeshStandardMaterial({
+        color: '#ffffff',
+        roughness: 0.32,
+        metalness: 0.2,
+      }),
+      lineMat: new THREE.MeshBasicMaterial({ color: '#e2e8f0' }),
+    }),
+    [],
+  );
+
+  useEffect(() => {
+    return () => {
+      disposeResources(shared);
+    };
+  }, [shared]);
+
+  const updateSimulationVisuals = useMemo(
+    () => (t) => {
+      const heatInst = heatInstRef.current;
+      const playerInst = playerInstRef.current;
+      if (!heatInst || !playerInst) return;
+
+      // Scripted ball pass arc
+      const segLen = PASS_WAYPOINTS.length;
+      const cycle = (t * 0.7) % segLen;
+      const idxA = Math.floor(cycle);
+      const idxB = (idxA + 1) % segLen;
+      const p = cycle - idxA;
+      const wpA = PASS_WAYPOINTS[idxA];
+      const wpB = PASS_WAYPOINTS[idxB];
+      const ballX = THREE.MathUtils.lerp(wpA[0], wpB[0], p);
+      const ballZ = THREE.MathUtils.lerp(wpA[1], wpB[1], p);
+      const ballY = 0.16 + Math.sin(p * Math.PI) * wpB[2];
+
+      if (ballRef.current) {
+        ballRef.current.position.set(ballX, ballY, ballZ);
+      }
+      if (shadowRef.current) {
+        shadowRef.current.position.set(ballX, 0.09, ballZ);
+        const s = 1 + (ballY - 0.16) * 0.55;
+        shadowRef.current.scale.set(s, s, 1);
+      }
+
+      // Shift 4-4-2 formations dynamically toward the ball
+      for (let i = 0; i < TEAM_BASE_SLOTS.length; i += 1) {
+        const slot = TEAM_BASE_SLOTS[i];
+        const pull = slot.isGk ? 0.12 : 0.32;
+        const px = THREE.MathUtils.clamp(
+          slot.x + ballX * (slot.isGk ? 0.04 : 0.38) + Math.sin(t * 1.1 + i * 1.7) * (slot.isGk ? 0.03 : 0.12),
+          -1.78,
+          1.78,
+        );
+        const pz = THREE.MathUtils.clamp(
+          slot.z + ballZ * pull + Math.cos(t * 0.9 + i * 1.3) * (slot.isGk ? 0.18 : 0.1),
+          -1.02,
+          1.02,
+        );
+        PLAYER_XS[i] = px;
+        PLAYER_ZS[i] = pz;
+
+        TEMP_DUMMY.position.set(px, 0.16, pz);
+        TEMP_DUMMY.rotation.set(0, 0, 0);
+        TEMP_DUMMY.scale.set(1, 1, 1);
+        TEMP_DUMMY.updateMatrix();
+        playerInst.setMatrixAt(i, TEMP_DUMMY.matrix);
+      }
+      playerInst.instanceMatrix.needsUpdate = true;
+
+      // Update 16x9 Influence Map heatmap colors
+      for (let c = 0; c < HEATMAP_COUNT; c += 1) {
+        const cell = HEATMAP_CELLS[c];
+        let inf = 0;
+        for (let i = 0; i < TEAM_BASE_SLOTS.length; i += 1) {
+          const dx = cell.x - PLAYER_XS[i];
+          const dz = cell.z - PLAYER_ZS[i];
+          const distSq = dx * dx + dz * dz;
+          if (distSq < 0.72) {
+            const weight = 1 - Math.sqrt(distSq) / 0.85;
+            inf += TEAM_BASE_SLOTS[i].team === 0 ? weight : -weight;
+          }
+        }
+        const norm = THREE.MathUtils.clamp(inf * 0.65, -1, 1);
+        if (norm >= 0) {
+          TEMP_COLOR.copy(COLOR_GRASS).lerp(COLOR_RED_HEAT, norm);
+        } else {
+          TEMP_COLOR.copy(COLOR_GRASS).lerp(COLOR_BLUE_HEAT, -norm);
+        }
+        heatInst.setColorAt(c, TEMP_COLOR);
+      }
+      if (heatInst.instanceColor) heatInst.instanceColor.needsUpdate = true;
+    },
+    [],
+  );
+
+  // Initialize heatmap cell matrices, player colors, and frame-1 state
+  useEffect(() => {
+    const heatInst = heatInstRef.current;
+    const playerInst = playerInstRef.current;
+    if (!heatInst || !playerInst) return;
+
+    HEATMAP_CELLS.forEach((cell, idx) => {
+      TEMP_DUMMY.position.set(cell.x, 0.082, cell.z);
+      TEMP_DUMMY.rotation.set(-Math.PI / 2, 0, 0);
+      TEMP_DUMMY.scale.set(1, 1, 1);
+      TEMP_DUMMY.updateMatrix();
+      heatInst.setMatrixAt(idx, TEMP_DUMMY.matrix);
+    });
+    heatInst.instanceMatrix.needsUpdate = true;
+
+    TEAM_BASE_SLOTS.forEach((slot, idx) => {
+      const hex = slot.isGk
+        ? slot.team === 0
+          ? '#f472b6'
+          : '#2dd4bf'
+        : slot.team === 0
+          ? '#ef4444'
+          : '#3b82f6';
+      playerInst.setColorAt(idx, TEMP_COLOR.set(hex));
+    });
+    if (playerInst.instanceColor) playerInst.instanceColor.needsUpdate = true;
+
+    updateSimulationVisuals(1.3);
+  }, [updateSimulationVisuals]);
+
+  useFrame((state) => {
+    if (reducedMotion) return;
+    const t = state.clock.elapsedTime;
+    if (stageRef.current) {
+      stageRef.current.rotation.y = Math.sin(t * 0.45) * 0.28;
+    }
+    updateSimulationVisuals(t);
+  });
+
+  return (
+    <group rotation={[0.56, 0, 0]}>
+      <group ref={stageRef}>
+        {/* Pitch slab */}
+        <mesh position={[0, 0, 0]}>
+          <boxGeometry args={[PITCH_W + 0.16, 0.14, PITCH_D + 0.16]} />
+          <meshStandardMaterial color="#14532d" roughness={0.85} />
+        </mesh>
+        <mesh position={[0, 0.072, 0]}>
+          <boxGeometry args={[PITCH_W, 0.01, PITCH_D]} />
+          <meshStandardMaterial color="#15803d" roughness={0.85} />
+        </mesh>
+
+        {/* Pitch rim border */}
+        <mesh position={[0, 0.078, -PITCH_D * 0.5]} material={shared.lineMat}>
+          <boxGeometry args={[PITCH_W, 0.012, 0.03]} />
+        </mesh>
+        <mesh position={[0, 0.078, PITCH_D * 0.5]} material={shared.lineMat}>
+          <boxGeometry args={[PITCH_W, 0.012, 0.03]} />
+        </mesh>
+        <mesh position={[-PITCH_W * 0.5, 0.078, 0]} material={shared.lineMat}>
+          <boxGeometry args={[0.03, 0.012, PITCH_D]} />
+        </mesh>
+        <mesh position={[PITCH_W * 0.5, 0.078, 0]} material={shared.lineMat}>
+          <boxGeometry args={[0.03, 0.012, PITCH_D]} />
+        </mesh>
+        {/* Halfway line & center circle */}
+        <mesh position={[0, 0.088, 0]} material={shared.lineMat}>
+          <boxGeometry args={[0.028, 0.012, PITCH_D]} />
+        </mesh>
+        <mesh position={[0, 0.088, 0]} rotation={[Math.PI / 2, 0, 0]} material={shared.lineMat}>
+          <torusGeometry args={[0.42, 0.015, 8, 36]} />
+        </mesh>
+
+        {/* Left & Right 3D goal frames */}
+        {[-1, 1].map((side) => (
+          <group key={side} position={[side * (PITCH_W * 0.5 + 0.08), 0.16, 0]}>
+            <mesh position={[0, 0, -0.34]} material={shared.lineMat}>
+              <boxGeometry args={[0.16, 0.18, 0.03]} />
+            </mesh>
+            <mesh position={[0, 0, 0.34]} material={shared.lineMat}>
+              <boxGeometry args={[0.16, 0.18, 0.03]} />
+            </mesh>
+            <mesh position={[0, 0.09, 0]} material={shared.lineMat}>
+              <boxGeometry args={[0.16, 0.03, 0.7]} />
+            </mesh>
+            <mesh position={[side * 0.08, 0, 0]}>
+              <boxGeometry args={[0.02, 0.18, 0.68]} />
+              <meshStandardMaterial
+                color={side === -1 ? '#ef4444' : '#3b82f6'}
+                emissive={side === -1 ? '#ef4444' : '#3b82f6'}
+                emissiveIntensity={0.85}
+                transparent
+                opacity={0.45}
+              />
+            </mesh>
+          </group>
+        ))}
+
+        {/* Accent outer glow edge */}
+        <mesh position={[0, 0.01, PITCH_D * 0.5 + 0.085]}>
+          <boxGeometry args={[PITCH_W + 0.16, 0.035, 0.025]} />
+          <meshStandardMaterial color={accentColor} emissive={accentColor} emissiveIntensity={1.1} />
+        </mesh>
+
+        {/* Instanced 16x9 Influence Map heatmap (1 draw call) */}
+        <instancedMesh
+          ref={heatInstRef}
+          args={[shared.heatGeo, shared.heatMat, HEATMAP_COUNT]}
+        />
+
+        {/* Instanced 22 Player tokens (1 draw call) */}
+        <instancedMesh
+          ref={playerInstRef}
+          args={[shared.playerGeo, shared.playerMat, TEAM_BASE_SLOTS.length]}
+        />
+
+        {/* Ball ground shadow */}
+        <mesh ref={shadowRef} position={[0, 0.09, 0]} rotation={[-Math.PI / 2, 0, 0]}>
+          <circleGeometry args={[0.095, 16]} />
+          <meshBasicMaterial color="#000000" transparent opacity={0.45} />
+        </mesh>
+
+        {/* Arcing 3D Football */}
+        <mesh ref={ballRef} position={[0, 0.45, 0]}>
+          <sphereGeometry args={[0.095, 16, 16]} />
+          <meshStandardMaterial
+            color="#f8fafc"
+            emissive="#ffffff"
+            emissiveIntensity={0.28}
+            roughness={0.28}
+          />
+        </mesh>
+      </group>
+    </group>
+  );
+}
