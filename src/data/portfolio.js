@@ -427,41 +427,4 @@ export const PROJECTS = [
       },
     ],
   },
-  {
-    id: 'demolition',
-    tier: 'more',
-    title: 'Demolition',
-    role: 'Gameplay and Network Programmer',
-    team: 'Team of 2 · 1-week module',
-    accentColor: '#f43f5e',
-    tagline:
-      'A Windows online multiplayer brawler built in one week with Unity and Photon.',
-    description:
-      'Demolition is a Windows online multiplayer brawler that a partner and I built in one week with Unity and Photon for a Game Programming module at Singapore Polytechnic.',
-    contribution:
-      'I built the Photon networking layer for matchmaking, real-time state sync, and combat physics.',
-    highlights: [
-      'Integrated Photon networking for synchronized real-time multiplayer matches.',
-      'Built room matchmaking, player state replication, and combat physics.',
-      'Shipped the playable Windows multiplayer prototype in 7 days with a partner.',
-    ],
-    tags: ['Unity', 'C#', 'Photon', 'Multiplayer'],
-    media: {
-      video: '/media/demolition.mp4',
-      animatedImage: null,
-      poster: null,
-      youtubeId: 'autDmr-LPg0',
-      fallbackTheme: 'demolition',
-    },
-    model3d: {
-      type: 'stage-demolition',
-    },
-    links: [
-      {
-        label: 'Watch gameplay',
-        url: 'https://youtu.be/autDmr-LPg0',
-        type: 'video',
-      },
-    ],
-  },
 ];

@@ -6,7 +6,7 @@ import { ContributionStage } from './ContributionStage';
 import { FbxModel } from './FbxModel';
 import { ObjModel } from './ObjModel';
 import { ProceduralModel, VoxelSnake } from './ProceduralModels';
-import { BeatEmUpStage, DemolitionStage, FootballAIStage, WeedWhackerStage } from './ProjectStages';
+import { BeatEmUpStage, FootballAIStage, WeedWhackerStage } from './ProjectStages';
 import githubContributions from '../data/githubContributions.json';
 import { useCoarsePointer } from '../hooks/useCoarsePointer';
 
@@ -472,14 +472,6 @@ function StageContent({
       case 'stage-weedwhacker':
         content = (
           <WeedWhackerStage
-            accentColor={accentColor}
-            reducedMotion={reducedMotion}
-          />
-        );
-        break;
-      case 'stage-demolition':
-        content = (
-          <DemolitionStage
             accentColor={accentColor}
             reducedMotion={reducedMotion}
           />

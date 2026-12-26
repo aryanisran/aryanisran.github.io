@@ -46,7 +46,7 @@ export const ABOUT_PAGE_CONTENT = {
       heading: 'Background and education',
       paragraphs: [
         'I am Aryan bin Mohamed Isran, a software developer in Singapore pursuing a Bachelor of Science in Computer Science in Real-Time Interactive Simulation at SIT-DigiPen Institute of Technology Singapore. I expect to graduate in May 2028.',
-        'Before DigiPen, I graduated from Singapore Polytechnic. There I co-built multiplayer prototypes such as Demolition in Unity and Photon, and I worked as Assistant Programmer on Takopaki VR, a 6-month team Final Year Project.',
+        'Before DigiPen, I graduated from Singapore Polytechnic, where I worked as Assistant Programmer on Takopaki VR, a 6-month team Final Year Project.',
         'I am seeking a 12-month credit-bearing software engineering, graphics engineering, or game development internship from May 2027 to Apr 2028 to fulfill a graduation requirement.',
         PORTFOLIO_INFO.personalNote,
       ],
@@ -279,7 +279,7 @@ export const PRIVACY_PAGE_CONTENT = {
     {
       heading: '3. Embedded video and third-party links',
       paragraphs: [
-        "When you open a project modal with a YouTube gameplay video or playlist, such as Beat Em Up!, Takopaki VR, or Demolition, the modal embeds the video from YouTube's youtube-nocookie.com domain. Loading that modal causes your browser to connect to YouTube and Google under their privacy policy.",
+        "When you open a project modal with a YouTube gameplay video or playlist, such as Beat Em Up! or Takopaki VR, the modal embeds the video from YouTube's youtube-nocookie.com domain. Loading that modal causes your browser to connect to YouTube and Google under their privacy policy.",
         'Links to GitHub, LinkedIn, Itch.io, and external project pages lead to third-party sites governed by their privacy policies.',
       ],
     },

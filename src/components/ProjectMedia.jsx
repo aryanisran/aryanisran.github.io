@@ -71,13 +71,6 @@ function KineticFallback({ theme, title }) {
           <span className="kinetic-glyph">OUT OF CONTROL</span>
         </div>
       );
-    case 'demolition':
-      return (
-        <div className="kinetic-art kinetic-demolition" aria-label={title}>
-          <div className="shockwave" />
-          <span className="kinetic-glyph">PHOTON · PVP</span>
-        </div>
-      );
     case 'venue':
       return (
         <div className="kinetic-art kinetic-vr" aria-label={title}>

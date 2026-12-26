@@ -90,7 +90,7 @@ test('buildJsonLdScripts emits Person and complete Organization schemas on homep
   assert.equal(org.address?.addressCountry, 'SG');
 
   assert.ok(website, 'WebSite schema missing');
-  assert.ok(itemList && itemList.numberOfItems === 11);
+  assert.ok(itemList && itemList.numberOfItems === 10);
 
   const repoByTitle = Object.fromEntries(
     itemList.itemListElement
