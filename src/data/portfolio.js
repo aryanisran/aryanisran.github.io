@@ -210,6 +210,34 @@ export const PROJECTS = [
     links: [],
   },
   {
+    id: 'spatial-partitioning',
+    tier: 'more',
+    title: '3D Spatial Partitioning Engine',
+    role: 'Solo Developer',
+    team: 'CSD3151 · C++20 and OpenGL',
+    accentColor: '#8b5cf6',
+    tagline:
+      'A C++20 3D geometric intersection, BVH, and Surface Area Heuristic KD-Tree ray-query library with an OpenGL and ImGui debug scene.',
+    description:
+      '3D Spatial Partitioning Engine is a C++20 collision and ray-query library with 3D geometric shapes, a Bounding Volume Hierarchy, a Surface Area Heuristic KD-Tree, and an OpenGL and ImGui debug scene.',
+    highlights: [
+      'Implemented 3D geometric shapes and intersection tests for Ray, Segment, Line, Plane, Triangle, Aabb, Sphere, and Frustum, plus Ritter bounding spheres.',
+      'Built a top-down Bvh and a bit-packed SAH KdTree. In the OpenGL and ImGui debug scene, the KdTree indexes 257,091 triangles into 86,549 nodes at depth 20.',
+      'Tested KdTree ray hits against brute-force traversal in GoogleTest random-ray suites and switched ray-triangle intersection math to double precision so boundary rays match.',
+    ],
+    tags: ['C++20', 'OpenGL', 'KD-Tree', 'BVH', 'ImGui'],
+    media: {
+      video: '/media/spatial-partitioning.mp4',
+      animatedImage: null,
+      poster: '/media/spatial-partitioning-poster.webp',
+      fallbackTheme: 'spatial-partitioning',
+    },
+    model3d: {
+      type: 'stage-spatial-partitioning',
+    },
+    links: [],
+  },
+  {
     id: 'takopaki-vr',
     tier: 'more',
     title: 'Takopaki VR',

@@ -90,7 +90,7 @@ test('buildJsonLdScripts emits Person and complete Organization schemas on homep
   assert.equal(org.address?.addressCountry, 'SG');
 
   assert.ok(website, 'WebSite schema missing');
-  assert.ok(itemList && itemList.numberOfItems === 11);
+  assert.ok(itemList && itemList.numberOfItems === 12);
 
   const repoByTitle = Object.fromEntries(
     itemList.itemListElement
@@ -123,6 +123,7 @@ test('llms.txt, llms-full.txt, sitemap.xml, robots.txt, and 404.md satisfy proto
   assert.doesNotMatch(llms, /\$\{/);
   assert.doesNotMatch(llms, /Glutinous_Green/i);
   assert.doesNotMatch(llms, /CSD3116_Group_Assignment/i);
+  assert.doesNotMatch(llms, /csd3151su26/i);
   assert.match(llms, /https:\/\/aryanisran\.github\.io\/llms-full\.txt/);
   assert.match(llms, /https:\/\/aryanisran\.github\.io\/sitemap\.xml/);
 

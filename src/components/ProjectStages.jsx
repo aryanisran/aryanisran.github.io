@@ -964,6 +964,230 @@ export function DdsArenaStage({ accentColor = '#06b6d4', reducedMotion }) {
   );
 }
 
+const SPATIAL_ELLIPSOIDS = [
+  { pos: [-0.88, 0.34, 0.48], scale: [0.3, 0.24, 0.24], color: '#ec4899' },
+  { pos: [-0.66, -0.36, -0.52], scale: [0.24, 0.3, 0.2], color: '#3b82f6' },
+  { pos: [-0.12, 0.14, 0.62], scale: [0.32, 0.22, 0.26], color: '#facc15' },
+  { pos: [0.42, 0.46, -0.22], scale: [0.26, 0.26, 0.28], color: '#22c55e' },
+  { pos: [0.84, -0.18, 0.44], scale: [0.28, 0.22, 0.22], color: '#06b6d4' },
+  { pos: [0.18, -0.44, 0.12], scale: [0.32, 0.2, 0.24], color: '#f43f5e' },
+  { pos: [-0.38, 0.56, -0.46], scale: [0.22, 0.2, 0.26], color: '#a855f7' },
+  { pos: [0.76, 0.24, -0.68], scale: [0.2, 0.28, 0.22], color: '#fb923c' },
+  { pos: [-0.94, -0.26, -0.06], scale: [0.2, 0.22, 0.28], color: '#4ade80' },
+  { pos: [0.06, 0.52, -0.64], scale: [0.24, 0.18, 0.22], color: '#38bdf8' },
+  { pos: [0.56, -0.52, -0.42], scale: [0.22, 0.22, 0.24], color: '#e879f9' },
+  { pos: [-0.32, -0.08, -0.18], scale: [0.26, 0.28, 0.22], color: '#f472b6' },
+];
+
+const SPATIAL_TARGET_ORDER = [0, 2, 11, 3, 4, 5];
+
+export function SpatialPartitioningStage({ accentColor = '#8b5cf6', reducedMotion }) {
+  const stageRef = useRef();
+  const aabbRefs = useRef([]);
+  const rayRef = useRef();
+  const hitDotRef = useRef();
+  const originDotRef = useRef();
+
+  const shared = useMemo(() => {
+    const rootBox = new THREE.BoxGeometry(3.0, 2.0, 2.4);
+    const unitBox = new THREE.BoxGeometry(1, 1, 1);
+    const rootEdges = new THREE.EdgesGeometry(rootBox);
+    const unitEdges = new THREE.EdgesGeometry(unitBox);
+    rootBox.dispose();
+    unitBox.dispose();
+
+    return {
+      rootEdges,
+      unitEdges,
+      sphereGeo: new THREE.SphereGeometry(1, 18, 14),
+      rayGeo: new THREE.CylinderGeometry(0.018, 0.018, 1, 8),
+      rootLineMat: new THREE.LineBasicMaterial({
+        color: accentColor,
+        transparent: true,
+        opacity: 0.7,
+      }),
+      aabbIdleMat: new THREE.LineBasicMaterial({
+        color: '#e2e8f0',
+        transparent: true,
+        opacity: 0.42,
+      }),
+      aabbHitMat: new THREE.LineBasicMaterial({
+        color: '#ef4444',
+        transparent: true,
+        opacity: 1,
+      }),
+      rayMat: new THREE.MeshBasicMaterial({ color: '#fde047' }),
+      hitMat: new THREE.MeshStandardMaterial({
+        color: '#ef4444',
+        emissive: '#ef4444',
+        emissiveIntensity: 1.6,
+      }),
+      planeXMat: new THREE.MeshBasicMaterial({
+        color: '#38bdf8',
+        transparent: true,
+        opacity: 0.09,
+        side: THREE.DoubleSide,
+        depthWrite: false,
+      }),
+      planeYMat: new THREE.MeshBasicMaterial({
+        color: accentColor,
+        transparent: true,
+        opacity: 0.08,
+        side: THREE.DoubleSide,
+        depthWrite: false,
+      }),
+      planeZMat: new THREE.MeshBasicMaterial({
+        color: '#f59e0b',
+        transparent: true,
+        opacity: 0.07,
+        side: THREE.DoubleSide,
+        depthWrite: false,
+      }),
+      ellipsoidMats: SPATIAL_ELLIPSOIDS.map(
+        (e) =>
+          new THREE.MeshStandardMaterial({
+            color: e.color,
+            roughness: 0.35,
+            metalness: 0.18,
+          }),
+      ),
+      originVec: new THREE.Vector3(),
+      targetVec: new THREE.Vector3(),
+      dirVec: new THREE.Vector3(),
+      midVec: new THREE.Vector3(),
+      upVec: new THREE.Vector3(0, 1, 0),
+    };
+  }, [accentColor]);
+
+  useEffect(() => {
+    return () => {
+      disposeResources({
+        rootEdges: shared.rootEdges,
+        unitEdges: shared.unitEdges,
+        sphereGeo: shared.sphereGeo,
+        rayGeo: shared.rayGeo,
+        rootLineMat: shared.rootLineMat,
+        aabbIdleMat: shared.aabbIdleMat,
+        aabbHitMat: shared.aabbHitMat,
+        rayMat: shared.rayMat,
+        hitMat: shared.hitMat,
+        planeXMat: shared.planeXMat,
+        planeYMat: shared.planeYMat,
+        planeZMat: shared.planeZMat,
+      });
+      shared.ellipsoidMats.forEach((m) => m.dispose());
+    };
+  }, [shared]);
+
+  const updateRay = useMemo(
+    () => (t) => {
+      const cycleLen = SPATIAL_TARGET_ORDER.length;
+      const step = (t * 0.52) % cycleLen;
+      const idx = Math.floor(step);
+      const frac = step - idx;
+      const hitIdx = SPATIAL_TARGET_ORDER[idx];
+      const nextIdx = SPATIAL_TARGET_ORDER[(idx + 1) % cycleLen];
+      const ease = frac < 0.72 ? 0 : (frac - 0.72) / 0.28;
+      const smooth = ease * ease * (3 - 2 * ease);
+
+      const cur = SPATIAL_ELLIPSOIDS[hitIdx];
+      const nxt = SPATIAL_ELLIPSOIDS[nextIdx];
+
+      shared.targetVec.set(
+        THREE.MathUtils.lerp(cur.pos[0], nxt.pos[0], smooth),
+        THREE.MathUtils.lerp(cur.pos[1], nxt.pos[1], smooth),
+        THREE.MathUtils.lerp(cur.pos[2], nxt.pos[2], smooth),
+      );
+      shared.originVec.set(-1.95, 0.95 + Math.sin(t * 0.8) * 0.2, 1.65);
+
+      shared.dirVec.subVectors(shared.targetVec, shared.originVec);
+      const dist = shared.dirVec.length();
+      if (dist > 0.001) {
+        shared.dirVec.divideScalar(dist);
+      }
+
+      if (rayRef.current) {
+        shared.midVec.copy(shared.originVec).addScaledVector(shared.dirVec, dist * 0.5);
+        rayRef.current.position.copy(shared.midVec);
+        rayRef.current.scale.set(1, dist, 1);
+        rayRef.current.quaternion.setFromUnitVectors(shared.upVec, shared.dirVec);
+      }
+      if (originDotRef.current) {
+        originDotRef.current.position.copy(shared.originVec);
+      }
+      if (hitDotRef.current) {
+        hitDotRef.current.position.copy(shared.targetVec);
+      }
+
+      aabbRefs.current.forEach((line, i) => {
+        if (!line) return;
+        line.material = i === hitIdx && smooth < 0.3 ? shared.aabbHitMat : shared.aabbIdleMat;
+      });
+    },
+    [shared],
+  );
+
+  useEffect(() => {
+    updateRay(0.2);
+  }, [updateRay]);
+
+  useFrame((state) => {
+    if (reducedMotion) return;
+    const t = state.clock.elapsedTime;
+    if (stageRef.current) {
+      stageRef.current.rotation.y = Math.sin(t * 0.28) * 0.42;
+      stageRef.current.rotation.x = 0.24 + Math.cos(t * 0.22) * 0.08;
+    }
+    updateRay(t);
+  });
+
+  return (
+    <group ref={stageRef} rotation={[0.24, -0.32, 0]}>
+      {/* Outer root bounding volume */}
+      <lineSegments geometry={shared.rootEdges} material={shared.rootLineMat} />
+
+      {/* Translucent KD-Tree split planes (X, Y, Z axes) */}
+      <mesh position={[-0.08, 0, 0]} rotation={[0, Math.PI / 2, 0]} material={shared.planeXMat}>
+        <planeGeometry args={[2.4, 2.0]} />
+      </mesh>
+      <mesh position={[0.72, 0.08, 0]} rotation={[Math.PI / 2, 0, 0]} material={shared.planeYMat}>
+        <planeGeometry args={[1.42, 2.4]} />
+      </mesh>
+      <mesh position={[-0.82, 0, 0.06]} material={shared.planeZMat}>
+        <planeGeometry args={[1.46, 2.0]} />
+      </mesh>
+
+      {/* Ellipsoids with individual wireframe AABBs */}
+      {SPATIAL_ELLIPSOIDS.map((item, idx) => (
+        <group key={idx} position={item.pos}>
+          <mesh
+            geometry={shared.sphereGeo}
+            material={shared.ellipsoidMats[idx]}
+            scale={item.scale}
+          />
+          <lineSegments
+            ref={(el) => {
+              aabbRefs.current[idx] = el;
+            }}
+            geometry={shared.unitEdges}
+            material={shared.aabbIdleMat}
+            scale={[item.scale[0] * 2.06, item.scale[1] * 2.06, item.scale[2] * 2.06]}
+          />
+        </group>
+      ))}
+
+      {/* Sweeping raycast beam and hit-point marker */}
+      <mesh ref={rayRef} geometry={shared.rayGeo} material={shared.rayMat} />
+      <mesh ref={originDotRef} material={shared.rayMat}>
+        <sphereGeometry args={[0.065, 12, 12]} />
+      </mesh>
+      <mesh ref={hitDotRef} material={shared.hitMat}>
+        <sphereGeometry args={[0.105, 14, 14]} />
+      </mesh>
+    </group>
+  );
+}
+
 const HEATMAP_COLS = 16;
 const HEATMAP_ROWS = 9;
 const HEATMAP_COUNT = HEATMAP_COLS * HEATMAP_ROWS;

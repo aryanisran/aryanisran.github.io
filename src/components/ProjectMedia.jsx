@@ -78,6 +78,13 @@ function KineticFallback({ theme, title }) {
           <span className="kinetic-glyph">DDS · SECURITY</span>
         </div>
       );
+    case 'spatial-partitioning':
+      return (
+        <div className="kinetic-art kinetic-vr" aria-label={title}>
+          <div className="kinetic-ring" />
+          <span className="kinetic-glyph">KD-TREE · BVH</span>
+        </div>
+      );
     case 'venue':
       return (
         <div className="kinetic-art kinetic-vr" aria-label={title}>

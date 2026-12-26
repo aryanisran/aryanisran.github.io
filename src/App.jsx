@@ -204,7 +204,8 @@ function App() {
             <div>
               <h2>More projects</h2>
               <p className="section-subtitle">
-                Personal CLI tools, a VR project, Game Boy Advance homebrew, and game jam entries.
+                Networking, spatial partitioning, AI simulation, CLI tools, VR, Game Boy Advance
+                homebrew, and game jam entries.
               </p>
             </div>
           </div>

@@ -10,6 +10,7 @@ import {
   BeatEmUpStage,
   DdsArenaStage,
   FootballAIStage,
+  SpatialPartitioningStage,
   WeedWhackerStage,
 } from './ProjectStages';
 import githubContributions from '../data/githubContributions.json';
@@ -485,6 +486,14 @@ function StageContent({
       case 'stage-dds-arena':
         content = (
           <DdsArenaStage
+            accentColor={accentColor}
+            reducedMotion={reducedMotion}
+          />
+        );
+        break;
+      case 'stage-spatial-partitioning':
+        content = (
+          <SpatialPartitioningStage
             accentColor={accentColor}
             reducedMotion={reducedMotion}
           />
