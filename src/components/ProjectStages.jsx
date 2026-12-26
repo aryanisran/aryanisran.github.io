@@ -674,6 +674,296 @@ export function WeedWhackerStage({ accentColor, reducedMotion }) {
   );
 }
 
+const DDS_COLS = 16;
+const DDS_ROWS = 12;
+const DDS_ARENA_W = 3.6;
+const DDS_ARENA_D = 2.7;
+const DDS_CELL = DDS_ARENA_W / DDS_COLS;
+
+const DDS_PLAYERS = [
+  { color: '#ef4444', phase: 0, rx: 1.28, rz: 0.86 },
+  { color: '#3b82f6', phase: (Math.PI * 2) / 3, rx: 1.28, rz: 0.86 },
+  { color: '#22c55e', phase: (Math.PI * 4) / 3, rx: 1.28, rz: 0.86 },
+];
+
+const DDS_GRID_LINES = [
+  ...Array.from({ length: DDS_COLS - 1 }, (_, i) => ({
+    x: -DDS_ARENA_W * 0.5 + (i + 1) * DDS_CELL,
+    z: 0,
+    w: 0.01,
+    d: DDS_ARENA_D,
+  })),
+  ...Array.from({ length: DDS_ROWS - 1 }, (_, i) => ({
+    x: 0,
+    z: -DDS_ARENA_D * 0.5 + (i + 1) * DDS_CELL,
+    w: DDS_ARENA_W,
+    d: 0.01,
+  })),
+];
+
+export function DdsArenaStage({ accentColor = '#06b6d4', reducedMotion }) {
+  const stageRef = useRef();
+  const playerRefs = useRef([]);
+  const bulletRefs = useRef([]);
+  const trailRefs = useRef([]);
+  const hubRef = useRef();
+  const ringARef = useRef();
+  const ringBRef = useRef();
+
+  const shared = useMemo(
+    () => ({
+      wallMat: new THREE.MeshStandardMaterial({
+        color: '#334155',
+        roughness: 0.5,
+        metalness: 0.25,
+      }),
+      gridMat: new THREE.MeshBasicMaterial({
+        color: '#94a3b8',
+        transparent: true,
+        opacity: 0.18,
+      }),
+      playerGeo: new THREE.BoxGeometry(0.22, 0.22, 0.22),
+      barrelGeo: new THREE.BoxGeometry(0.24, 0.055, 0.055),
+      bulletGeo: new THREE.BoxGeometry(0.08, 0.06, 0.08),
+      trailGeo: new THREE.BoxGeometry(0.32, 0.025, 0.04),
+      playerMats: DDS_PLAYERS.map(
+        (p) =>
+          new THREE.MeshStandardMaterial({
+            color: p.color,
+            emissive: p.color,
+            emissiveIntensity: 0.42,
+            roughness: 0.32,
+            metalness: 0.25,
+          }),
+      ),
+      bulletMats: DDS_PLAYERS.map(
+        (p) =>
+          new THREE.MeshStandardMaterial({
+            color: p.color,
+            emissive: p.color,
+            emissiveIntensity: 1.45,
+          }),
+      ),
+      trailMats: DDS_PLAYERS.map(
+        (p) =>
+          new THREE.MeshBasicMaterial({
+            color: p.color,
+            transparent: true,
+            opacity: 0.42,
+          }),
+      ),
+    }),
+    [],
+  );
+
+  useEffect(() => {
+    return () => {
+      disposeResources({
+        wallMat: shared.wallMat,
+        gridMat: shared.gridMat,
+        playerGeo: shared.playerGeo,
+        barrelGeo: shared.barrelGeo,
+        bulletGeo: shared.bulletGeo,
+        trailGeo: shared.trailGeo,
+      });
+      shared.playerMats.forEach((m) => m.dispose());
+      shared.bulletMats.forEach((m) => m.dispose());
+      shared.trailMats.forEach((m) => m.dispose());
+    };
+  }, [shared]);
+
+  const updateArena = useMemo(
+    () => (t) => {
+      const samplePos = (p, time) => {
+        const a = time * 0.72 + p.phase;
+        const rad = 1 + 0.08 * Math.sin(time * 1.4 + p.phase);
+        return {
+          x: Math.cos(a) * p.rx * rad,
+          z: Math.sin(a) * p.rz * rad,
+        };
+      };
+
+      const positions = DDS_PLAYERS.map((p) => samplePos(p, t));
+
+      positions.forEach((pos, idx) => {
+        const target = positions[(idx + 1) % positions.length];
+        const dx = target.x - pos.x;
+        const dz = target.z - pos.z;
+        const yaw = -Math.atan2(dz, dx);
+
+        const group = playerRefs.current[idx];
+        if (group) {
+          group.position.set(pos.x, 0.18, pos.z);
+          group.rotation.y = yaw;
+        }
+
+        const bullet = bulletRefs.current[idx];
+        if (bullet) {
+          const prog = (t * 0.9 + idx * 0.33) % 1;
+          bullet.position.set(
+            THREE.MathUtils.lerp(pos.x, target.x, prog),
+            0.19,
+            THREE.MathUtils.lerp(pos.z, target.z, prog),
+          );
+          bullet.rotation.y = yaw;
+        }
+
+        const trail = trailRefs.current[idx];
+        if (trail) {
+          const prev = samplePos(DDS_PLAYERS[idx], t - 0.28);
+          const dashOn = Math.sin(t * 2.2 + idx * 2.1) > 0.45;
+          trail.visible = dashOn;
+          if (dashOn) {
+            trail.position.set((pos.x + prev.x) * 0.5, 0.12, (pos.z + prev.z) * 0.5);
+            trail.rotation.y = -Math.atan2(pos.z - prev.z, pos.x - prev.x);
+          }
+        }
+      });
+
+      if (hubRef.current) {
+        hubRef.current.position.y = 1.02 + Math.sin(t * 2.2) * 0.08;
+        hubRef.current.rotation.y = t * 0.85;
+      }
+      if (ringARef.current) {
+        const s = 0.72 + ((t * 0.55) % 1) * 0.95;
+        ringARef.current.scale.setScalar(s);
+        ringARef.current.material.opacity = Math.max(0, 0.7 - ((t * 0.55) % 1) * 0.7);
+      }
+      if (ringBRef.current) {
+        const f = (t * 0.55 + 0.5) % 1;
+        ringBRef.current.scale.setScalar(0.72 + f * 0.95);
+        ringBRef.current.material.opacity = Math.max(0, 0.7 - f * 0.7);
+      }
+    },
+    [],
+  );
+
+  useEffect(() => {
+    updateArena(0.8);
+  }, [updateArena]);
+
+  useFrame((state) => {
+    if (reducedMotion) return;
+    const t = state.clock.elapsedTime;
+    if (stageRef.current) {
+      stageRef.current.rotation.y = Math.sin(t * 0.42) * 0.28;
+    }
+    updateArena(t);
+  });
+
+  return (
+    <group rotation={[0.52, 0, 0]}>
+      <group ref={stageRef}>
+        {/* Arena floor slab */}
+        <mesh position={[0, -0.02, 0]}>
+          <boxGeometry args={[DDS_ARENA_W + 0.16, 0.14, DDS_ARENA_D + 0.16]} />
+          <meshStandardMaterial color="#0f172a" roughness={0.62} metalness={0.35} />
+        </mesh>
+        <mesh position={[0, 0.055, 0]}>
+          <boxGeometry args={[DDS_ARENA_W, 0.015, DDS_ARENA_D]} />
+          <meshStandardMaterial color="#1e293b" roughness={0.78} metalness={0.12} />
+        </mesh>
+
+        {/* Floor grid lines */}
+        {DDS_GRID_LINES.map((line, idx) => (
+          <mesh key={idx} position={[line.x, 0.066, line.z]} material={shared.gridMat}>
+            <boxGeometry args={[line.w, 0.004, line.d]} />
+          </mesh>
+        ))}
+
+        {/* Perimeter frame */}
+        <mesh position={[0, 0.12, -DDS_ARENA_D * 0.5 - 0.04]} material={shared.wallMat}>
+          <boxGeometry args={[DDS_ARENA_W + 0.16, 0.18, 0.08]} />
+        </mesh>
+        <mesh position={[0, 0.12, DDS_ARENA_D * 0.5 + 0.04]} material={shared.wallMat}>
+          <boxGeometry args={[DDS_ARENA_W + 0.16, 0.18, 0.08]} />
+        </mesh>
+        <mesh position={[-DDS_ARENA_W * 0.5 - 0.04, 0.12, 0]} material={shared.wallMat}>
+          <boxGeometry args={[0.08, 0.18, DDS_ARENA_D]} />
+        </mesh>
+        <mesh position={[DDS_ARENA_W * 0.5 + 0.04, 0.12, 0]} material={shared.wallMat}>
+          <boxGeometry args={[0.08, 0.18, DDS_ARENA_D]} />
+        </mesh>
+        <mesh position={[0, 0.05, DDS_ARENA_D * 0.5 + 0.085]}>
+          <boxGeometry args={[DDS_ARENA_W + 0.16, 0.04, 0.025]} />
+          <meshStandardMaterial
+            color={accentColor}
+            emissive={accentColor}
+            emissiveIntensity={1.25}
+          />
+        </mesh>
+
+        {/* Players, dash trails, and bullets */}
+        {DDS_PLAYERS.map((player, idx) => (
+          <group key={player.color}>
+            <group
+              ref={(el) => {
+                playerRefs.current[idx] = el;
+              }}
+              position={[0, 0.18, 0]}
+            >
+              <mesh geometry={shared.playerGeo} material={shared.playerMats[idx]} />
+              <mesh
+                geometry={shared.barrelGeo}
+                material={shared.bulletMats[idx]}
+                position={[0.16, 0.01, 0]}
+              />
+            </group>
+            <mesh
+              ref={(el) => {
+                trailRefs.current[idx] = el;
+              }}
+              geometry={shared.trailGeo}
+              material={shared.trailMats[idx]}
+              visible={false}
+            />
+            <mesh
+              ref={(el) => {
+                bulletRefs.current[idx] = el;
+              }}
+              geometry={shared.bulletGeo}
+              material={shared.bulletMats[idx]}
+              position={[0, 0.19, 0]}
+            />
+          </group>
+        ))}
+
+        {/* Central DDS Security hub & pub/sub rings */}
+        <mesh ref={hubRef} position={[0, 1.02, 0]}>
+          <octahedronGeometry args={[0.24, 0]} />
+          <meshStandardMaterial
+            color="#e0f2fe"
+            emissive={accentColor}
+            emissiveIntensity={1.35}
+            roughness={0.22}
+            metalness={0.55}
+          />
+        </mesh>
+        <mesh ref={ringARef} position={[0, 0.92, 0]} rotation={[Math.PI / 2, 0, 0]}>
+          <torusGeometry args={[0.85, 0.018, 10, 48]} />
+          <meshStandardMaterial
+            color={accentColor}
+            emissive={accentColor}
+            emissiveIntensity={1.2}
+            transparent
+            opacity={0.5}
+          />
+        </mesh>
+        <mesh ref={ringBRef} position={[0, 0.92, 0]} rotation={[Math.PI / 2, 0, 0]}>
+          <torusGeometry args={[0.85, 0.016, 10, 48]} />
+          <meshStandardMaterial
+            color="#38bdf8"
+            emissive="#38bdf8"
+            emissiveIntensity={1.1}
+            transparent
+            opacity={0.35}
+          />
+        </mesh>
+      </group>
+    </group>
+  );
+}
+
 const HEATMAP_COLS = 16;
 const HEATMAP_ROWS = 9;
 const HEATMAP_COUNT = HEATMAP_COLS * HEATMAP_ROWS;

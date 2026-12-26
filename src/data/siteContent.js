@@ -59,7 +59,7 @@ export const ABOUT_PAGE_CONTENT = {
       bullets: [
         '3D graphics and rendering: Built a C++20, Vulkan, and Slang 3D engine in Rovue with Vulkan Memory Allocator memory management that renders 10,006 objects at 144 FPS and 1.44 ms GPU time, plus a cross-platform OpenGL and GLSL rendering stack with framebuffers, camera and GUI systems, and FreeType font rendering.',
         'Engine and pipeline tooling: Built in-editor C++, Qt6, and C# tools, including Sightline Check heatmaps, Resource Browsers with OS FileWatcher hot-reloading, Spritesheet Editors, Animator and State-Machine Editors, Animation Sequencers, and Build Size Analyzers.',
-        'Systems, algorithms, and handheld hardware: Built a C++17 seam carving engine with Dynamic Programming, Greedy, and Dinic and Edmonds-Karp Graph Cut solvers, Python CLI API pipelines, and bare-metal C and C++ Game Boy Advance games using TONC and Butano.',
+        'Systems, algorithms, and handheld hardware: Built a C++17 seam carving engine with Dynamic Programming, Greedy, and Dinic and Edmonds-Karp Graph Cut solvers, a C multiplayer arena with Cyclone DDS Security, Python CLI API pipelines, and bare-metal C and C++ Game Boy Advance games using TONC and Butano.',
       ],
     },
     {
@@ -71,6 +71,7 @@ export const ABOUT_PAGE_CONTENT = {
         'Rovue (GAM300, team of 7): As Technical Lead, built the initial Vulkan graphics pipeline, VMA memory management, the EnTT scene layer, the UUID ResourceManager with OS FileWatcher hot-reloading, the Sightline Check BVH and heatmap tool, spatial FMOD speaker emitters, CI, and Windows installers.',
         'Beat Em Up! (GAM250, team of 8): As Programmer and Graphics Champion, built the cross-platform OpenGL and GLSL rendering stack, MPEG video playback, and 2D animation editor tools.',
         'Content-Aware Seam Carving (team of 5): Built the C++17 resizing engine and Graph Cut solver, CLI benchmarks, and unit tests alongside an interactive web visualizer.',
+        'Secure DDS Multiplayer Arena (team of 3): Built the OMG DDS Security key and governance setup, salted SHA-256 password checks, join and leave rate limiting, forge.c adversarial tests, the 60 Hz fixed-timestep server loop, and the arena collision map.',
         'TFT Match Notes (solo): Built a Python CLI that pulls Riot Games API data, enriches IDs with CommunityDragon, and syncs schema-adaptive Notion databases with pytest tests.',
         'Game jams and Game Boy Advance ports: Shipped Ludum Dare 49 entry Unstable Rocket and GMTK Game Jam 2020 entry WeedWhacker in WebGL, plus native Game Boy Advance projects Unstable Rocket Advance and Snake GBA.',
       ],

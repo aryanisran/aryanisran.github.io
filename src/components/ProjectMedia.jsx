@@ -71,6 +71,13 @@ function KineticFallback({ theme, title }) {
           <span className="kinetic-glyph">OUT OF CONTROL</span>
         </div>
       );
+    case 'dds-arena':
+      return (
+        <div className="kinetic-art kinetic-vr" aria-label={title}>
+          <div className="kinetic-ring" />
+          <span className="kinetic-glyph">DDS · SECURITY</span>
+        </div>
+      );
     case 'venue':
       return (
         <div className="kinetic-art kinetic-vr" aria-label={title}>

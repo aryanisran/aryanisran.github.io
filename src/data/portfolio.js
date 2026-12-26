@@ -180,6 +180,36 @@ export const PROJECTS = [
     links: [],
   },
   {
+    id: 'dds-arena',
+    tier: 'more',
+    title: 'Secure DDS Multiplayer Arena',
+    role: 'Security and Systems Programmer',
+    team: 'Team of 3 · C and Cyclone DDS',
+    accentColor: '#06b6d4',
+    tagline:
+      'A C multiplayer arena game built with Eclipse Cyclone DDS, OMG DDS Security, client-side prediction, and an adversarial test tool.',
+    description:
+      'Secure DDS Multiplayer Arena is a 5-player real-time C arena game built with Eclipse Cyclone DDS, OMG DDS Security, and a GLFW and OpenGL client. Players move, dash with afterimages, and shoot with client-side prediction and server reconciliation over authenticated DDS topics.',
+    contribution:
+      'I built the OMG DDS Security key setup and authentication, the forge.c security test tool, the 60 Hz server loop, and the arena collision map.',
+    highlights: [
+      'Wrote gen_keys.sh to generate Identity and Permissions CAs and signed governance.p7s and permissions.p7s files, and added per-identity salted SHA-256 password checks in security.c.',
+      'Added username anti-impersonation checks, join and leave rate limiting, and the forge.c adversarial test tool run by test_security.sh to check rogue certificates, bad passwords, topic permissions, and input floods.',
+      'Replaced the server busy-wait loop with a 60 Hz fixed-timestep loop and built the grid collision map in map.c shared by server checks and client-side prediction.',
+    ],
+    tags: ['C', 'Cyclone DDS', 'OpenGL', 'Networking', 'Security'],
+    media: {
+      video: '/media/dds-arena.mp4',
+      animatedImage: null,
+      poster: '/media/dds-arena-poster.webp',
+      fallbackTheme: 'dds-arena',
+    },
+    model3d: {
+      type: 'stage-dds-arena',
+    },
+    links: [],
+  },
+  {
     id: 'takopaki-vr',
     tier: 'more',
     title: 'Takopaki VR',

@@ -123,6 +123,7 @@ test('homepage dist/index.html contains valid JSON-LD and discoverable keywords'
   }
 
   assert.match(html, /id="rovue"/);
+  assert.match(html, /id="dds-arena"/);
   assert.doesNotMatch(html, /id="demolition"/);
   assert.match(html, /href="\/rovue\/"/);
   assert.match(html, /May 2028/);
@@ -130,6 +131,7 @@ test('homepage dist/index.html contains valid JSON-LD and discoverable keywords'
   assert.match(html, /144 FPS/);
   assert.match(html, /10,006/);
   assert.doesNotMatch(html, /Glutinous_Green/i);
+  assert.doesNotMatch(html, /CSD3116_Group_Assignment/i);
 
   const rovueHtml = await fs.readFile(path.join(DIST_DIR, 'rovue', 'index.html'), 'utf8');
   assert.match(rovueHtml, /rovue-frame-time\.png/);
@@ -139,7 +141,7 @@ test('homepage dist/index.html contains valid JSON-LD and discoverable keywords'
   assert.match(rovueHtml, /8\.187 ms/);
 
   const contributionMatches = html.match(/class="project-contribution"/g) ?? [];
-  assert.equal(contributionMatches.length, 6, 'Expected 6 team projects with visible I built lines');
+  assert.equal(contributionMatches.length, 7, 'Expected 7 team projects with visible I built lines');
 
   const expectedPublicRepos = [
     'https://github.com/aryanisran/Seam-Carving',
@@ -239,10 +241,23 @@ test('accessibility, reduced-motion CSS, and optimized media poster checks', asy
     'No unoptimized .gif files should remain in dist/media/',
   );
 
+  const expectedPosters = [
+    'dds-arena-poster.webp',
+  ];
+  for (const posterName of expectedPosters) {
+    const stat = await fs.stat(path.join(mediaDir, posterName));
+    assert.ok(stat.size > 0, `${posterName} is empty`);
+    assert.ok(
+      stat.size < 600 * 1024,
+      `${posterName} exceeds 600 KB (${Math.round(stat.size / 1024)} KB)`,
+    );
+  }
+
   const expectedVideos = [
     'rovue.mp4',
     'beat-em-up.mp4',
     'seam-carving.mp4',
+    'dds-arena.mp4',
     'takopaki-vr.mp4',
     'unstable-rocket.mp4',
     'unstable-rocket-advance.mp4',
